@@ -1,0 +1,77 @@
+# Stemgedrag- en Groen Dashboard Rotterdam
+
+Interactief dashboard over hoe de Rotterdamse gemeenteraad en het college van burgemeester en wethouders (B&W) stemmen over voorstellen met invloed op groen, bomen en ruimtelijke ontwikkeling. Het dashboard laat per voorstel zien wie voor, tegen of onthoudend stemt, vergelijkt stemgedrag met partijstandpunten en de standpunten van Stichting Rotterdam Natuurlijk!, toont of voorstellen strijdig of conform zijn met de Natuurherstelverordening (NHV), volgt de bomenstand en kapvergunningen, en bundelt juridische uitspraken over Rotterdamse groenzaken.
+
+## Inhoud van deze repository
+
+| Bestand | Beschrijving |
+| --- | --- |
+| `dashboard.html` | Complete standalone-versie. Te openen in elke moderne browser, geen installatie nodig. Self-contained: React, grafieken en stijlen zitten erin verwerkt. |
+| `RotterdamGroenDashboard.tsx` | Hetzelfde dashboard als React-component (TypeScript) voor wie het wil integreren in een eigen React-app. |
+| `laad-raadsdata.py` | Datapijplijn: haalt moties en individuele stemmen op uit de OpenBesluitvorming API en zet ze om naar de datastructuur van het dashboard. Optie `--offline` hergebruikt een bestaande snapshot. |
+| `compensatiemodel-controle.py` | Controle op de boomcompensatie-scenario's die in het dashboard staan. |
+
+## Dashboard gebruiken
+
+### Direct openen
+
+Open `dashboard.html` in een browser (dubbelklikken is voldoende). Vanuit GitHub: klik op het bestand en gebruik de download- of preview-optie.
+
+### Op een website integreren (iframe)
+
+Zet `dashboard.html` op je eigen webserver en embed het:
+
+```html
+<iframe
+  src="https://jouw-domein.nl/pad/naar/dashboard.html"
+  width="100%"
+  height="900"
+  style="border:0"
+  title="Stemgedrag- en Groen Dashboard Rotterdam">
+</iframe>
+```
+
+Het dashboard is responsive en werkt op mobiel en desktop.
+
+### Als React-component
+
+Kopieer `RotterdamGroenDashboard.tsx` naar je React-project (TypeScript, React 18). De component is self-contained; hij haalt live bomen- en kapvergunningdata op bij het openen van het kaartoverzicht en valt terug op een ingebouwde momentopname als die API's niet bereikbaar zijn.
+
+## Data en bronnen
+
+**Automatisch opgehaald (live):**
+- Rotterdamse moties, voorstellen en individuele stemmen: OpenBesluitvorming (Open State Foundation, CC0), geraadpleegd via de export-API voor gemeente Rotterdam.
+- Bomenregister gemeente Rotterdam (ArcGIS, circa 194.000 geregistreerde bomen).
+- Kapvergunningen voor openbare bomen (ArcGIS FeatureServer, incl. locaties).
+
+**Dagelijks vernieuwd:** de raadsdata wordt elke werkdag om 08:00 uur Nederlandse tijd ververst met `laad-raadsdata.py`. Het dashboard toont de datum en tijd van de laatste actualisatie.
+
+**Vaste bronnen met datum van meting:**
+- Jaarlijkse bomenbalans gemeente Rotterdam (2024: +536; 2025: +1.155).
+- Verleende kapvergunningen uit officiële gemeentebladpublicaties.
+- Klimaateffectatlas: bomen per buurt (meting april 2025).
+- Natuur & Milieu Groenmonitor (2024).
+- PBL-nulmeting stedelijk groen en boomkroonbedekking (vastgesteld 18 februari 2026, definitieve versie over startjaar 2024: 25 augustus 2026). De EU gebruikt Copernicus-satellietdata voor de officiële beoordeling van de boomkroonbedekking onder de Natuurherstelverordening (hermeting vanaf 2030).
+- Natuurherstelverordening (Verordening (EU) 2024/1991): [Cobra Groeninzicht](https://cobra-groeninzicht.nl/producten/natuurherstelverordening/) en de [kaartviewer](https://kaartviewers.cobra360.nl/natuurherstelverordening/).
+
+**Handmatig gecureerd (met bron per punt):**
+- Standaarden van Stichting Rotterdam Natuurlijk!, partijstandpunten en NHV-conformiteit per voorstel.
+- 28 juridische uitspraken (Raad van State en rechtbank) inclusief de vier gepubliceerde zaken waarin Stichting Rotterdam Natuurlijk! partij was, plus een apart blok voor de lopende procedure rond de kapvergunning Parkhaven 19.
+- Bomenspotter-meldingen (de site heeft geen openbare API, dus dit is een handmatig bij te werken lijst). Burgermeldingen kunnen via [bomenspotter.nl](https://bomenspotter.nl/).
+
+## Raadsdata verversen
+
+```bash
+python3 laad-raadsdata.py            # haalt nieuwe data op en controleert tellingen
+python3 laad-raadsdata.py --offline  # draait op een bestaande snapshot
+```
+
+Elke run controleert of alle gedecodeerde tellingen exact overeenkomen met de uitslag in de bron (aantal voor/tegen). Wijzigingen belanden in de datablokken van beide dashboardbestanden en kunnen daarna worden gecommit.
+
+## Toegankelijkheid
+
+Betekenisvolle kleuren naast voor/tegen (iconen en tekstlabels), kleurcontrast volgens WCAG-richtlijnen en toetsenbordnavigatie op filters en uitklapbare panelen.
+
+## Status
+
+Laatste data-actualisatie: 19 november 2026. Initiële versie: 23 november 2026.
