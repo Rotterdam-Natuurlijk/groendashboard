@@ -1,0 +1,436 @@
+{
+ "BOMEN_TREND": [
+  {
+   "jaar": "2021",
+   "geplant": 3210,
+   "gekapt": 2491,
+   "stand": 164082
+  },
+  {
+   "jaar": "2022",
+   "geplant": 2946,
+   "gekapt": 2781,
+   "stand": 165972
+  },
+  {
+   "jaar": "2023",
+   "geplant": null,
+   "gekapt": null,
+   "stand": 168061
+  },
+  {
+   "jaar": "2024",
+   "geplant": 3050,
+   "gekapt": 1223,
+   "stand": 168597
+  },
+  {
+   "jaar": "2025",
+   "geplant": null,
+   "gekapt": 2959,
+   "stand": 169752
+  }
+ ],
+ "NETTO_TOENAME_2025": 1155,
+ "NHV_NULPUNT": {
+  "datum": "18 augustus 2024",
+  "start": 168061,
+  "mutatie2024": 536,
+  "mutatie2025": 1155,
+  "stand": 169752,
+  "nettoSinds": 1691,
+  "voortgangPct": 35
+ },
+ "BOMEN_KAP_2025": 2959,
+ "BOMEN_TOTAAL_INCL_BOS": 683700,
+ "INWONERS": 672565,
+ "KROON_OPP_M2": 29533306,
+ "KROON_OPP_HA": 2953,
+ "GEMEENTE_OPP_M2": 294298579,
+ "KROON_PCT_GEMEENTE": "10,0",
+ "KROON_BRON": "https://www.klimaateffectatlas.nl/nl/boomkroonbedekking",
+ "KROON_M2_PER_INWONER": "43,9",
+ "KROON_PER_TYPE": [
+  {
+   "label": "Openbaar gebied (parken, plantsoenen, straatbomen)",
+   "ha": 2139,
+   "deel": 72
+  },
+  {
+   "label": "Particulier terrein (tuinen, bedrijfsterreinen)",
+   "ha": 516,
+   "deel": 17
+  },
+  {
+   "label": "Boven water (Maas, singels, vijvers)",
+   "ha": 204,
+   "deel": 7
+  },
+  {
+   "label": "Overig (bebouwd, in transitie, agrarisch)",
+   "ha": 94,
+   "deel": 3
+  }
+ ],
+ "KROON_PER_WIJK": [
+  {
+   "wijk": "Kralingen-Crooswijk",
+   "pct": 30.9,
+   "ha": 395
+  },
+  {
+   "wijk": "Charlois",
+   "pct": 26.5,
+   "ha": 315
+  },
+  {
+   "wijk": "Oud-Noord",
+   "pct": 22.8,
+   "ha": 122
+  },
+  {
+   "wijk": "Hoogvliet",
+   "pct": 22.5,
+   "ha": 233
+  },
+  {
+   "wijk": "Pernis",
+   "pct": 22.1,
+   "ha": 36
+  },
+  {
+   "wijk": "Hillegersberg-Schiebroek",
+   "pct": 21.8,
+   "ha": 289
+  },
+  {
+   "wijk": "IJsselmonde",
+   "pct": 20.2,
+   "ha": 264
+  },
+  {
+   "wijk": "Prins Alexander",
+   "pct": 19.9,
+   "ha": 370
+  },
+  {
+   "wijk": "Rotterdam West",
+   "pct": 16.8,
+   "ha": 100
+  },
+  {
+   "wijk": "Rotterdam Centrum",
+   "pct": 15.4,
+   "ha": 75
+  },
+  {
+   "wijk": "Overschie",
+   "pct": 13.8,
+   "ha": 217
+  },
+  {
+   "wijk": "Feijenoord",
+   "pct": 11.6,
+   "ha": 99
+  },
+  {
+   "wijk": "Rozenburg (incl. havenweg)",
+   "pct": 6.8,
+   "ha": 126
+  },
+  {
+   "wijk": "Haven- en bedrijventerreinen",
+   "pct": 2,
+   "ha": 310
+  }
+ ],
+ "WIJK_INFO": {
+  "10": {
+   "naam": "Feijenoord",
+   "pct": 11.6,
+   "ha": 99,
+   "opp": "8,5 km2"
+  },
+  "12": {
+   "naam": "IJsselmonde",
+   "pct": 20.2,
+   "ha": 264,
+   "opp": "13,1 km2"
+  },
+  "13": {
+   "naam": "Pernis",
+   "pct": 22.1,
+   "ha": 36,
+   "opp": "1,6 km2"
+  },
+  "14": {
+   "naam": "Prins Alexander",
+   "pct": 19.9,
+   "ha": 370,
+   "opp": "18,6 km2"
+  },
+  "15": {
+   "naam": "Charlois",
+   "pct": 26.5,
+   "ha": 315,
+   "opp": "11,9 km2",
+   "mutatie": "+170 bomen"
+  },
+  "16": {
+   "naam": "Hoogvliet",
+   "pct": 22.5,
+   "ha": 233,
+   "opp": "10,4 km2"
+  },
+  "17": {
+   "naam": "Rozenburg",
+   "pct": 6.8,
+   "ha": 126,
+   "opp": "18,7 km2"
+  },
+  "01": {
+   "naam": "Rotterdam Centrum",
+   "pct": 15.4,
+   "ha": 75,
+   "opp": "4,9 km2"
+  },
+  "03": {
+   "naam": "Rotterdam West",
+   "pct": 16.8,
+   "ha": 100,
+   "opp": "6,0 km2"
+  },
+  "04": {
+   "naam": "Overschie",
+   "pct": 13.8,
+   "ha": 217,
+   "opp": "15,9 km2",
+   "mutatie": "+325 bomen"
+  },
+  "05": {
+   "naam": "Oud-Noord",
+   "pct": 22.8,
+   "ha": 122,
+   "opp": "5,3 km2"
+  },
+  "06": {
+   "naam": "Hillegersberg-Schiebroek",
+   "pct": 21.8,
+   "ha": 289,
+   "opp": "13,3 km2",
+   "mutatie": "+290 bomen"
+  },
+  "08": {
+   "naam": "Kralingen-Crooswijk",
+   "pct": 30.9,
+   "ha": 395,
+   "opp": "12,8 km2",
+   "mutatie": "-80 bomen (177 dode/gevaarlijke bomen verwijderd)"
+  },
+  "HAV": {
+   "naam": "Haven- en bedrijventerreinen",
+   "pct": 2,
+   "ha": 310,
+   "opp": "153,3 km2"
+  }
+ },
+ "WIJK_INWONERS": {
+  "10": 80723,
+  "12": 63358,
+  "13": 4900,
+  "14": 97807,
+  "15": 70483,
+  "16": 36369,
+  "17": 12550,
+  "01": 42082,
+  "03": 76883,
+  "04": 20693,
+  "05": 52306,
+  "06": 44887,
+  "08": 55885,
+  "HAV": 0
+ },
+ "GEM_KROON_PER_BOOM": 43,
+ "BOMEN_REGISTER": {
+  "aanwezigN": 193988,
+  "aanwezigHa": 998.5,
+  "gemKroonM2": 52.2
+ },
+ "LIVE_SNAPSHOT": {
+  "bomen": 194000,
+  "kapTotaal": 339,
+  "verwijderen": 332,
+  "snoei": 7,
+  "verleend": 228,
+  "aangevraagd": 111,
+  "laatste": "11 november 2026",
+  "dag": "17 november 2026"
+ },
+ "KAP_2026_REG": {
+  "n": 5307,
+  "ha": 24.37,
+  "gemKroonM2": 46.9,
+  "gemBreedteM": 6.26
+ },
+ "AANPLANT_REG": [
+  {
+   "jaar": 2022,
+   "n": 2971,
+   "ha": 1.24
+  },
+  {
+   "jaar": 2023,
+   "n": 2685,
+   "ha": 1.23
+  },
+  {
+   "jaar": 2024,
+   "n": 3698,
+   "ha": 1.28
+  },
+  {
+   "jaar": 2025,
+   "n": 2295,
+   "ha": 0.36
+  },
+  {
+   "jaar": 2026,
+   "n": 2695,
+   "ha": 0.8
+  }
+ ],
+ "AANPLANT_5JAAR": {
+  "n": 14344,
+  "ha": 4.91
+ },
+ "ITREE": {
+  "co2KgPerM2": 1.32,
+  "co2JongKgPerM2": 1.46,
+  "waterLPerM2": 21.2,
+  "waterJongLPerM2": 8.9,
+  "luchtGPerM2": 8.7,
+  "luchtJongGPerM2": 3.7,
+  "eurPerM2": 15.97,
+  "eurJongPerM2": 8.19,
+  "kwhPerL": 0.68
+ },
+ "PARKHAVEN": {
+  "kapN": 159,
+  "bosplantsoenM2": 550,
+  "registerN": 179,
+  "registerHa": 1,
+  "registerGemM2": 56,
+  "hoogBomen": 21,
+  "verwijderd2026N": 4,
+  "herplantN": 1,
+  "herplantHa": 0.00008,
+  "verplichtN": 236,
+  "verplichtKlassen": [
+   {
+    "n": 40,
+    "dMin": 8,
+    "dMax": 12,
+    "naam": "grote",
+    "label": "8-12 m"
+   },
+   {
+    "n": 99,
+    "dMin": 4,
+    "dMax": 8,
+    "naam": "middelgrote",
+    "label": "4-8 m"
+   },
+   {
+    "n": 97,
+    "dMin": 2,
+    "dMax": 4,
+    "naam": "kleine",
+    "label": "tot 4 m"
+   }
+  ],
+  "verplichtKroonM2": 6626,
+  "verplichtCo2JrKg": 9099,
+  "verplichtWaterJrL": 140317,
+  "verplichtLuchtJrKg": 58,
+  "verplichtEurJr": 118830,
+  "verplichtAanplantJaren": 12,
+  "vergunningLink": "https://zoek.officielebekendmakingen.nl/gmb-2025-470477.html",
+  "bsN": 159,
+  "bsKroonM2": 9301,
+  "bsGemM2": 58.5,
+  "bsKroonvolumeM3": 61513,
+  "bsCo2JrKg": 10627,
+  "bsCo2VoorraadKg": 112791,
+  "bsWaterJrL": 157454,
+  "bsLuchtJrKg": 64.9,
+  "bsEurJr": 155013,
+  "bsWaarde": 980519
+ },
+ "BOOM_GROEI": [
+  {
+   "leeftijd": 0,
+   "m2": 1.3
+  },
+  {
+   "leeftijd": 5,
+   "m2": 3.4
+  },
+  {
+   "leeftijd": 10,
+   "m2": 6.3
+  },
+  {
+   "leeftijd": 15,
+   "m2": 14
+  },
+  {
+   "leeftijd": 20,
+   "m2": 22.1
+  },
+  {
+   "leeftijd": 25,
+   "m2": 34.1
+  },
+  {
+   "leeftijd": 30,
+   "m2": 49.1
+  },
+  {
+   "leeftijd": 35,
+   "m2": 57.3
+  }
+ ],
+ "MONUMENTAAL": {
+  "kapDatum": "2 november 2026",
+  "memoDatum": "9 november 2026",
+  "locatie": "Parkkade, aan de zijde van de Euromast",
+  "gekaptN": 18,
+  "criteriumCm": 115,
+  "bomen": [
+   {
+    "id": "A",
+    "naam": "Boom A",
+    "metingen": "stamdiameter 141 cm (gemeten op 115 cm boven maaiveld) en circa 125 cm (circa 130 cm boven maaiveld)",
+    "monumentaal": "wel",
+    "vastgelegdeCo2Kg": 9708,
+    "waterJrL": 9200,
+    "co2JrKg": 385,
+    "luchtJrG": 3795,
+    "eurJr": 10407.6,
+    "link": "https://bomenspotter.nl/?boom=84f3ca1f-1eb3-4149-92e1-b232807e4230"
+   },
+   {
+    "id": "B",
+    "naam": "Boom B",
+    "metingen": "stamdiameter circa 115 cm (geschat op circa 130 cm boven maaiveld)",
+    "monumentaal": "grensgeval",
+    "vastgelegdeCo2Kg": 3909,
+    "waterJrL": 3700,
+    "co2JrKg": 244,
+    "luchtJrG": 1540,
+    "eurJr": 4208.4,
+    "link": "https://bomenspotter.nl/?boom=ea3c9e30-8a59-4311-a664-c63822684b36"
+   }
+  ]
+ }
+}
