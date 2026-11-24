@@ -62,3 +62,27 @@ ArcGIS bomenregister + kapvergunningen ──(live query in browser)──▶ ka
 Vaste bronnen (bomenbalans, atlas, PBL, gemeenteblad, rechtspraak) ──(handmatig gecureerd)──▶ tabbladen & bronvermelding per punt
 Rekenmethodes (i-Tree NL, EuroTrees, TU Delft) ──(constanten in code, geverifieerd door compensatiemodel-controle.py)──▶ compensatie- & Parkhaven-tab
 ```
+
+## 4. Traceerbaarheid per kerncijfer (wetenschappelijk-objectieve verificatie)
+
+Elk kerncijfer dat het dashboard toont is tot op de bron te herleiden: waarde → bron → hoe opgehaald → hoe te verifiëren. Dezelfde karakters staan in de datablokken van `dashboard.html` / `RotterdamGroenDashboard.tsx` (zoek op de constante-naam).
+
+| Kerncijfer in dashboard | Waarde | Bron (link) | Ophalen | Verifiëren |
+|---|---|---|---|---|
+| Laatst bijgewerkt | 19-11-2026 08:00 | OpenBesluitvorming export | `laad-raadsdata.py` (constante `We`) | run script, vergelijk timestamp |
+| Aantal moties / voorstellen | 668 / 44 | [OpenBesluitvorming API](https://openbesluitvorming.nl/api/export/snapshot?source=rotterdam&cursor={}&limit=200) | API-export; tellingen gecheckt tegen officiële uitslag | `python3 laad-raadsdata.py --offline` valideert elke stemtelling |
+| Stemmen per motie (v/t/x/−) | per zetel | OpenBesluitvorming + RIS | API + handmatige bronlink per besluit | idem; bronlink in datablok |
+| Partijen / zetels / coalitie | 17 partijen; coalitie PRO+D66+VVD+CDA+Volt | Raadsledenlijst (constante `yt`/`Lt`) | RIS Rotterdam | gemeenteraad.rotterdam.nl |
+| Bomen in register | ca. 194.000 | [Bomenregister ArcGIS](https://diensten.rotterdam.nl/arcgis/rest/services/SB_Infra/Bomen/MapServer/0) | live count-query in browser | query zelf: `.../query?where=AANWEZIGHEID='Aanwezig'&returnCountOnly=true&f=json` |
+| Kapvergunningen (kaart) | laatste 500 | [FeatureServer](https://services.arcgis.com/zP1tGdLpGvt2qNJ6/arcgis/rest/services/Kapvergunningen_bomen_openbaar/FeatureServer/0) | live query in browser | idem met `resultRecordCount=500` |
+| Bomenbalans | 2024 +536, 2025 +1.155 | [Bomenbalans gemeente](https://rotterdamraad.bestuurlijkeinformatie.nl/Document/View/81a7e53e-072d-461e-98c0-c6dae0140864) | handmatig overgenomen met datum | document openen en totalen vergelijken |
+| Boomkroonbedekking gemeente | 10,0% (29.533.306 m² / 294.298.579 m²) | [Klimaateffectatlas](https://www.klimaateffectatlas.nl/nl/boomkroonbedekking) (meting apr 2025) | constanten `KROON_OPP_M2`, `GEMEENTE_OPP_M2` | atlas-kaart + deling herberekenen |
+| Kroon per inwoner | 43,9 m² (29.533.306 / 672.565) | Klimaateffectatlas + `INWONERS` | constante in code | deling herberekenen |
+| Bomen per deelgebied | West 19.763 · Centrum 17.635 · Oost 44.030 · Charlois 16.667 · Zuid 12.285 · IJsselmonde 17.304 | Bomenregister + wijkindeling | momentopname in code | ArcGIS-query per deelgebied |
+| Juridische uitspraken | 28 zaken | [Raad van State](https://www.raadvanstate.nl) + [rechtspraak.nl](https://uitspraken.rechtspraak.nl) | handmatig gecureerd, ECLI/@-link per zaak | elke link in datablok volgen |
+| Parkhaven 19: kap | 159 bomen, 550 m² bosplantsoen, 9.301 m² kroon | Kapvergunning 30-10-2025 (GMB-2025-470477) + [Bomenspotter](https://bomenspotter.nl/) | handmatig; 159 gekoppelde bomen | gemeenteblad + bomenspotter-links |
+| Parkhaven 19: herplantplicht | 236 bomen (Opa 5.1.1), 6.626 m² volgroeid |zelfde vergunning | drie klassen; volgroeid kroon = π×d²/4 per klasse | `compensatiemodel-controle.py` |
+| Compensatie-indicatoren | zie BEREKENINGEN.md §1–§4 | i-Tree NL + EuroTrees + TU Delft | constanten `ITREE` in code | `python3 compensatiemodel-controle.py` (OK/FOUT per check) |
+| NHV-label per voorstel | conform/strijdig/neutraal | [Verordening (EU) 2024/1991](https://cobra-groeninzicht.nl/producten/natuurherstelverordening/), art. 8 | handmatige classificatie per voorstel | tekst art. 8 + kaartviewer vergelijken |
+
+**Ondergrens van objectiviteit:** geen enkel cijfer in het dashboard komt uit een ongedocumenteerde bron — elke rij hierboven heeft een bronlink én een manier om het zelf opnieuw op te halen/berekenen.
