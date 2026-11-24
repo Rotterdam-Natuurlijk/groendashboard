@@ -81,7 +81,7 @@ Elk kerncijfer dat het dashboard toont is tot op de bron te herleiden: waarde �
 | Bomen per deelgebied | West 19.763 · Centrum 17.635 · Oost 44.030 · Charlois 16.667 · Zuid 12.285 · IJsselmonde 17.304 | Bomenregister + wijkindeling | momentopname in code | ArcGIS-query per deelgebied |
 | Juridische uitspraken | 28 zaken | [Raad van State](https://www.raadvanstate.nl) + [rechtspraak.nl](https://uitspraken.rechtspraak.nl) | handmatig gecureerd, ECLI/@-link per zaak | elke link in datablok volgen |
 | Parkhaven 19: kap | 159 bomen, 550 m² bosplantsoen, 9.301 m² kroon | Kapvergunning 30-10-2025 (GMB-2025-470477) + [Bomenspotter](https://bomenspotter.nl/) | handmatig; 159 gekoppelde bomen | gemeenteblad + bomenspotter-links |
-| Parkhaven 19: herplantplicht | 236 bomen (Opa 5.1.1), 6.626 m² volgroeid |zelfde vergunning | drie klassen; volgroeid kroon = π×d²/4 per klasse | `compensatiemodel-controle.py` |
+| Parkhaven 19: herplantplicht | 236 bomen (Opa 5.1.1), 6.626 m² volgroeid | zelfde vergunning | drie klassen; volgroeid kroon = π×d²/4 per klasse | `compensatiemodel-controle.py` |
 | Compensatie-indicatoren | zie BEREKENINGEN.md §1–§4 | i-Tree NL + EuroTrees + TU Delft | constanten `ITREE` in code | `python3 compensatiemodel-controle.py` (OK/FOUT per check) |
 | NHV-label per voorstel | conform/strijdig/neutraal | [Verordening (EU) 2024/1991](https://cobra-groeninzicht.nl/producten/natuurherstelverordening/), art. 8 | handmatige classificatie per voorstel | tekst art. 8 + kaartviewer vergelijken |
 
