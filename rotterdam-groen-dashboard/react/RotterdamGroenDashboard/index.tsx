@@ -117,7 +117,7 @@ function Legend({ items }: { items: { label: string; value?: number; color: stri
   );
 }
 
-interface Series { naam: string; kleur: string; type?: "line" | "bar"; punten: { x: string; y: number | null }[] }
+interface Series { naam: string; kleur: string; type?: "line" | "bar"; punten: { x: string; y: number | null; missing?: string }[] }
 
 function LineChart({ labels, series, width = 640, height = 280, zeroBase = false }: { labels: string[]; series: Series[]; width?: number; height?: number; zeroBase?: boolean }) {
   const padL = 56, padR = 16, padT = 18, padB = 34;
@@ -154,10 +154,23 @@ function LineChart({ labels, series, width = 640, height = 280, zeroBase = false
           return (
             <g key={si}>
               {s.punten.map((p, i) => {
-                if (p.y === null) return null;
+                const cx = xAt(i) + off;
+                if (p.y === null) {
+                  return (
+                    <g key={i}>
+                      <line x1={cx - barW / 2} x2={cx + barW / 2} y1={yAt(0)} y2={yAt(0)} stroke="#94a3b8" strokeWidth={2} strokeDasharray="3 2" />
+                      <text x={cx} y={yAt(0) - 6} textAnchor="middle" className="bar-label missing-label"><title>{`${s.naam} ${labels[i]}: ${p.missing || "nog geen cijfer beschikbaar"}`}</title>n.n.b.</text>
+                    </g>
+                  );
+                }
                 const y = p.y as number;
                 const h = Math.abs(yAt(y) - yAt(0));
-                return <rect key={i} x={xAt(i) + off - barW / 2} y={y >= 0 ? yAt(y) : yAt(0)} width={barW} height={Math.max(h, 1)} rx={3} fill={s.kleur} className="seg"><title>{`${s.naam} ${labels[i]}: ${fmt(y)}`}</title></rect>;
+                return (
+                  <g key={i}>
+                    <rect x={cx - barW / 2} y={y >= 0 ? yAt(y) : yAt(0)} width={barW} height={Math.max(h, 1)} rx={3} fill={s.kleur} className="seg"><title>{`${s.naam} ${labels[i]}: ${fmt(y)}`}</title></rect>
+                    <text x={cx} y={y >= 0 ? yAt(y) - 5 : yAt(0) + Math.max(h, 1) + 12} textAnchor="middle" className="bar-label">{fmt(Math.abs(y))}</text>
+                  </g>
+                );
               })}
             </g>
           );
@@ -483,8 +496,8 @@ function Bomen({ data }: { data: Data }) {
         <h2>Bomenbestand: geplant, gekapt en bomen in beheer (2021–2025)</h2>
         <h3>Geplant vs gekapt en netto mutatie per jaar (openbaar gebied)</h3>
         <LineChart labels={labels} zeroBase series={[
-          { naam: "Geplant (aanplant OG)", kleur: "#3fbf6f", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.aanplant })) },
-          { naam: "Gekapt/geroiod", kleur: "#e5484d", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.kap ? -j.kap : null })) },
+          { naam: "Geplant (aanplant OG)", kleur: "#3fbf6f", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.aanplant, missing: j.aanplant === null ? "nog niet gepubliceerd — Bomenbalans 2025 (tabel 1) volgt; expres geen schatting" : undefined })) },
+          { naam: "Gekapt/geroiod", kleur: "#e5484d", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.kap ? -j.kap : null, missing: j.kap ? undefined : "niet apart gepubliceerd in bron" })) },
           { naam: "Netto mutatie", kleur: "#4da3ff", type: "line", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.netto })) }
         ]} />
         <Legend items={[
@@ -721,7 +734,7 @@ function Overzicht({ data }: { data: Data }) {
         <div className="paneel">
           <h2>Bomen &amp; groen in de tijd</h2>
           <LineChart labels={labels} width={520} height={200} series={[
-            { naam: "Aangeplant", kleur: "#3fbf6f", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.aanplant })) },
+            { naam: "Aangeplant", kleur: "#3fbf6f", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.aanplant, missing: j.aanplant === null ? "nog niet gepubliceerd" : undefined })) },
             { naam: "Netto", kleur: "#4da3ff", type: "line", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.netto })) }
           ]} />
         </div>

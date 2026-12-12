@@ -85,11 +85,20 @@ const Charts = (() => {
       if (s.type === "bar") {
         const off = (si - (series.filter(x => x.type === "bar").length - 1) / 2) * (barW + 4);
         s.punten.forEach((p, i) => {
-          if (p.y === null || p.y === undefined) return;
+          const cx = xAt(i) + off;
+          if (p.y === null || p.y === undefined) {
+            el("line", { x1: cx - barW / 2, x2: cx + barW / 2, y1: yAt(0), y2: yAt(0), stroke: "#94a3b8", "stroke-width": 2, "stroke-dasharray": "3 2" }, svg);
+            const mt = el("text", { x: cx, y: yAt(0) - 6, "text-anchor": "middle", class: "bar-label missing-label" }, svg);
+            mt.textContent = "n.n.b.";
+            mt.appendChild(Object.assign(document.createElementNS(NS, "title"), { textContent: `${s.naam} ${xLabels[i]}: ${p.missing || "nog geen cijfer beschikbaar"}` }));
+            return;
+          }
           const h = Math.abs(yAt(p.y) - yAt(0));
           const y = p.y >= 0 ? yAt(p.y) : yAt(0);
-          el("rect", { x: xAt(i) + off - barW / 2, y: y, width: barW, height: Math.max(h, 1), rx: 3, fill: s.kleur, class: "seg" }, svg)
+          el("rect", { x: cx - barW / 2, y: y, width: barW, height: Math.max(h, 1), rx: 3, fill: s.kleur, class: "seg" }, svg)
             .appendChild(Object.assign(document.createElementNS(NS, "title"), { textContent: `${s.naam} ${xLabels[i]}: ${fmt(p.y)}` }));
+          const lbl = el("text", { x: cx, y: p.y >= 0 ? y - 5 : y + Math.max(h, 1) + 12, "text-anchor": "middle", class: "bar-label" }, svg);
+          lbl.textContent = fmt(Math.abs(p.y));
         });
       } else {
         const pts = s.punten.map((p, i) => p.y === null || p.y === undefined ? null : `${xAt(i)},${yAt(p.y)}`).filter(Boolean);

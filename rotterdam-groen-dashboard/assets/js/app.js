@@ -276,8 +276,8 @@
     chartBox.innerHTML = "";
     const labels = b.jaren.map(j => String(j.jaar));
     Charts.lineChart(chartBox, labels, [
-      { naam: "Geplant (aanplant OG)", kleur: "#3fbf6f", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.aanplant })) },
-      { naam: "Gekapt/geroiod", kleur: "#e5484d", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.kap ? -j.kap : null })) },
+      { naam: "Geplant (aanplant OG)", kleur: "#3fbf6f", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.aanplant, missing: j.aanplant === null ? "nog niet gepubliceerd — Bomenbalans 2025 (tabel 1) volgt; expres geen schatting" : undefined })) },
+      { naam: "Gekapt/geroiod", kleur: "#e5484d", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.kap ? -j.kap : null, missing: j.kap ? undefined : "niet apart gepubliceerd in bron" })) },
       { naam: "Netto mutatie", kleur: "#4da3ff", type: "line", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.netto })) }
     ], { zeroBase: true });
     Charts.legend(chartBox, [
@@ -386,7 +386,7 @@
     mini.innerHTML = "";
     const labels = b.jaren.map(j => String(j.jaar));
     Charts.lineChart(mini, labels, [
-      { naam: "Aangeplant", kleur: "#3fbf6f", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.aanplant })) },
+      { naam: "Aangeplant", kleur: "#3fbf6f", type: "bar", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.aanplant, missing: j.aanplant === null ? "nog niet gepubliceerd" : undefined })) },
       { naam: "Netto", kleur: "#4da3ff", type: "line", punten: b.jaren.map(j => ({ x: String(j.jaar), y: j.netto })) }
     ], { width: 520, height: 200 });
     const top = $("#ov-top-partijen");
