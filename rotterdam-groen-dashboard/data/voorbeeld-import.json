@@ -1,0 +1,40 @@
+{
+  "_uitleg": "Voorbeeldformaat voor de data-import in het dashboard (tabblad 'Kaarten, BomenSpotter & data'). Bij import worden items met een bestaand id overgeslagen. Neem per-fractie- en per-persoonstemmen over uit RotterdamRaad iBabs (Stemmingen).",
+  "moties": [
+    {
+      "id": "M2024-voorbeeld",
+      "titel": "Voorbeeld: motie met per-fractie stemmen (uit iBabs)",
+      "datum": "2024-10-03",
+      "gremium": "raad",
+      "onderwerp": "bomenkap",
+      "indiener": "Voorbeeldfractie",
+      "status": "verworpen",
+      "richting": "groen",
+      "votes": { "GL-PvdA": "voor", "PvdD": "voor", "VVD": "tegen", "LR": "tegen", "D66": "voor", "DENK": "onthouden" },
+      "unaniem": false,
+      "notitie": "Vul hier de tekst/uitslag in zoals gepubliceerd in iBabs.",
+      "bron": "rotterdamraad.bestuurlijkeinformatie.nl — stemming <BB-nummer>",
+      "link": "https://rotterdamraad.bestuurlijkeinformatie.nl/"
+    }
+  ],
+  "uitspraken": [
+    {
+      "id": "RVS-XXXX-voorbeeld",
+      "datum": "2025-01-01",
+      "instantie": "Raad van State (Afdeling bestuursrechtspraak)",
+      "type": "uitspraak",
+      "zaak": "ECLI:NL:RVS:20XX:XXXX",
+      "titel": "Voorbeeld: zaak met impact op groen",
+      "samenvatting": "Korte samenvatting van de uitspraak.",
+      "impact": ["ontwikkelaar", "groen_impact"],
+      "voordeel": "In voordeel van …",
+      "link": "https://uitspraken.rechtspraak.nl/",
+      "bron": "raadvanstate.nl / uitspraken.rechtspraak.nl"
+    }
+  ],
+  "bomen": {
+    "jaren": [
+      { "jaar": 2025, "aanplant": 3100, "kap": 2959, "kapVergunningen": 3000, "totaalBeheer": 169752, "netto": 1155, "bron": "Bomenbalans 2025, tabel 1/3 (RotterdamRaad)" }
+    ]
+  }
+}
