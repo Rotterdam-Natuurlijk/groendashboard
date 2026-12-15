@@ -9,6 +9,7 @@ import { LIVE_BOMEN_URL, LIVE_KAP_URL, KAP_SVG } from "@/model/live";
 export function useLiveData() {
   const [live, setLive] = useState<LiveData | null>(null);
   const [liveOk, setLiveOk] = useState(false);
+  const [laden, setLaden] = useState(true);
 
   useEffect(() => {
     let actief = true;
@@ -52,6 +53,8 @@ export function useLiveData() {
         setLiveOk(true);
       } catch {
         /* momentopname blijft staan */
+      } finally {
+        if (actief) setLaden(false);
       }
     })();
     return () => {
@@ -59,5 +62,5 @@ export function useLiveData() {
     };
   }, []);
 
-  return { live, liveOk };
+  return { live, liveOk, laden };
 }

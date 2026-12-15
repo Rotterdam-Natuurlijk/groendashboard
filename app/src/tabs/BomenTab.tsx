@@ -7,6 +7,7 @@ import { ClickTooltip, IcoonInfo } from "@/components/common";
 import { KaartTip, MeldingenKaart, WijkTipInhoud } from "@/components/kaart/MeldingenKaart";
 import { useCountUp } from "@/hooks/useCountUp";
 import { useLiveData } from "@/hooks/useLiveData";
+import { SkeletonBadge, SkeletonList, SkeletonMap } from "@/components/common/Skeleton";
 import type { Melding, ZoekFocus } from "@/types";
 import { THEME, LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER, BOMENSPOTTER } from "@/model/config";
 import { nf } from "@/model/raads";
@@ -57,6 +58,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
   const [hoverWijk, setHoverWijk] = useState<string | null>(null);
   const [wijkTip, setWijkTip] = useState<{ x: number; y: number } | null>(null);
   const [kaartTypes, setKaartTypes] = useState<Record<string, boolean>>({ geplant: true, gekapt: true, ziek: true, kapVerleend: true, kapAangevraagd: true });
+  const [kaartGeladen, setKaartGeladen] = useState(false);
   const countUp = useCountUp(KROON_OPP_M2);
 
   /* Zoekresultaat uit de globale zoekbalk openen (melding op de kaart tonen) */
@@ -73,8 +75,9 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
     }
   }, [focus]);
 
-  /* LIVE: bomenregister en kapvergunningenregister direct bij de gemeente ophalen */
-  const { live, liveOk } = useLiveData();
+  /* LIVE: bomenregister en kapvergunningenregister direct bij de gemeente ophalen.
+     laden = fetch bezig (skeletons tonen); liveOk = gelukt; anders momentopname. */
+  const { live, liveOk, laden } = useLiveData();
 
   /* Live kapvergunningen als punten op de kaart, met exacte positie */
   const livePunten: Melding[] = useMemo(
@@ -847,7 +850,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           <CardTitle className="flex flex-wrap items-center gap-2">
             <IconMapPin className="h-4 w-4 text-emerald-700" /> Bomen en kapvergunningen op de kaart
             <span className={liveOk ? "rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-800" : "rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500"}>
-              {liveOk ? "Live opgehaald" : `Momentopname ${LIVE_SNAPSHOT.dag}`}
+              {liveOk ? "Live opgehaald" : laden ? "Live ophalen…" : `Momentopname ${LIVE_SNAPSHOT.dag}`}
             </span>
             <a href={BOMENSPOTTER} target="_blank" rel="noreferrer" className="ml-auto text-xs font-medium text-emerald-700 underline-offset-2 hover:underline">bomenspotter.nl ↗</a>
           </CardTitle>
@@ -857,8 +860,17 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
             <Badge className="bg-emerald-100 text-emerald-800"><IconLeaf className="mr-1 h-3 w-3" /> {typeTelling.geplant} meldingen: bomen erbij</Badge>
             <Badge className="bg-red-100 text-red-800"><IconXmark className="mr-1 h-3 w-3" /> {typeTelling.gekapt} meldingen: bomen weg</Badge>
             <Badge className="bg-amber-100 text-amber-800"><IconClock className="mr-1 h-3 w-3" /> {typeTelling.ziek} melding: zieke of dode bomen</Badge>
-            <Badge className="border border-emerald-300 bg-white text-emerald-800"><IconLeaf className="mr-1 h-3 w-3" /> {nf.format(liveBomen)} bomen in het gemeentelijk register</Badge>
-            <Badge className="border border-red-500 bg-white text-red-800"><IconXmark className="mr-1 h-3 w-3" /> {liveKapAantal} bomen met kapvergunning: {liveKapVerleend} verleend · {liveKapAangevraagd} aangevraagd</Badge>
+            {laden ? (
+              <>
+                <SkeletonBadge />
+                <SkeletonBadge />
+              </>
+            ) : (
+              <>
+                <Badge className="border border-emerald-300 bg-white text-emerald-800"><IconLeaf className="mr-1 h-3 w-3" /> {nf.format(liveBomen)} bomen in het gemeentelijk register</Badge>
+                <Badge className="border border-red-500 bg-white text-red-800"><IconXmark className="mr-1 h-3 w-3" /> {liveKapAantal} bomen met kapvergunning: {liveKapVerleend} verleend · {liveKapAangevraagd} aangevraagd</Badge>
+              </>
+            )}
             <div className="ml-auto inline-flex overflow-hidden rounded-lg border border-slate-300" role="tablist" aria-label="Weergave">
               <button
                 className={`px-3 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 ${view === "kaart" ? "bg-emerald-700 text-white" : "bg-white text-slate-700 hover:bg-slate-50"}`}
@@ -908,7 +920,12 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
                     </button>
                   );
                 })}
-                {liveOk && (["kapVerleend", "kapAangevraagd"] as const).map((t) => {
+                {laden ? (
+                  <>
+                    <SkeletonBadge />
+                    <SkeletonBadge />
+                  </>
+                ) : liveOk && (["kapVerleend", "kapAangevraagd"] as const).map((t) => {
                   const aan = kaartTypes[t];
                   const aantal = t === "kapVerleend" ? liveKapVerleend : liveKapAangevraagd;
                   return (
@@ -989,7 +1006,9 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
                   </li>
                 ))}
               </ul>
-              {live ? (
+              {laden ? (
+                <SkeletonList label="Kapvergunningen laden…" rijen={5} />
+              ) : live ? (
                 <div>
                   <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Kapvergunningen per aanvraag (live, {live.kap.length} bomen)</p>
                   <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
@@ -1009,13 +1028,17 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
             </div>
           ) : (
             <div className="space-y-2">
-              <iframe
-                src={LIVE_KAP_MINI}
-                title="Officiële kaart van kapvergunningen van de gemeente Rotterdam"
-                loading="lazy"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50"
-                style={{ height: 760 }}
-              />
+              <div className="relative">
+                <iframe
+                  src={LIVE_KAP_MINI}
+                  title="Officiële kaart van kapvergunningen van de gemeente Rotterdam"
+                  loading="lazy"
+                  onLoad={() => setKaartGeladen(true)}
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50"
+                  style={{ height: 760 }}
+                />
+                {!kaartGeladen && <SkeletonMap label="Gemeentekaart laden…" hoogte={760} className="absolute inset-0" />}
+              </div>
               <p className="text-xs text-slate-500">
                 Dit is de officiële kaart van de gemeente met alle openbare bomen met een kapvergunning, en de kaart vult nu de volledige breedte van dit dashboard (brongegevens: GISSB Rotterdam). De uitgebreide gemeenteversie met legenda en toelichting:{" "}
                 <a href={LIVE_KAP_KAART} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">volledige gemeentekaart openen ↗</a>.
