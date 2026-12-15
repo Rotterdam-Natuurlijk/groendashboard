@@ -34,7 +34,7 @@
   ],
   "bomen": {
     "jaren": [
-      { "jaar": 2025, "aanplant": 3100, "kap": 2959, "kapVergunningen": 3000, "totaalBeheer": 169752, "netto": 1155, "bron": "Bomenbalans 2025, tabel 1/3 (RotterdamRaad)" }
+      { "jaar": 2025, "aanplant": null, "kap": 2959, "kapVergunningen": null, "totaalBeheer": 169752, "netto": 1155, "bron": "VOORBEELD-formaat — aanplant 2025 volgt uit Bomenbalans 2025 tabel 1 (nog niet gepubliceerd); vul hier pas het echte gepubliceerde cijfer in" }
     ]
   }
 }
