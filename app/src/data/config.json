@@ -1,0 +1,59 @@
+{
+ "THEME": {
+  "primair": "#15803d",
+  "primairZacht": "#dcfce7",
+  "voor": "#16a34a",
+  "tegen": "#dc2626",
+  "onthouding": "#d97706",
+  "afwezig": "#94a3b8",
+  "bg": "#f8faf7"
+ },
+ "LAATST_BIJGEWERKT": "16 november 2026, 08:00 uur",
+ "NHV_BRON": "https://cobra-groeninzicht.nl/producten/natuurherstelverordening/",
+ "NHV_KAARTVIEWER": "https://kaartviewers.cobra360.nl/natuurherstelverordening/",
+ "BOMENSPOTTER": "https://bomenspotter.nl/",
+ "ONDERWERP_NL": {
+  "G": "Groen & bomen",
+  "K": "Klimaat & energie",
+  "R": "Ruimte & bouwen",
+  "W": "Wonen",
+  "V": "Verkeer & mobiliteit",
+  "Z": "Zorg & samenleven",
+  "F": "Financiën",
+  "H": "Haven & economie",
+  "O": "Overig"
+ },
+ "RAADSPERIODES": [
+  "2026-2030",
+  "2022-2026",
+  "2018-2022"
+ ],
+ "UITKOMST_FILTERS": [
+  {
+   "key": "burgersGelijk",
+   "label": "Burgers in het gelijk"
+  },
+  {
+   "key": "ontwikkelaarGelijk",
+   "label": "Ontwikkelaars in het gelijk"
+  }
+ ],
+ "ZOEK_SOORT_INFO": {
+  "lid": {
+   "label": "Raadsleden & wethouders",
+   "tab": "stemgedrag"
+  },
+  "voorstel": {
+   "label": "Voorstellen & moties",
+   "tab": "stemgedrag"
+  },
+  "uitspraak": {
+   "label": "Juridische uitspraken",
+   "tab": "juridisch"
+  },
+  "melding": {
+   "label": "Bomen & kapmeldingen",
+   "tab": "bomen"
+  }
+ }
+}

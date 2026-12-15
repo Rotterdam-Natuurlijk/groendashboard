@@ -1,0 +1,6096 @@
+{
+ "RAADS_GELADEN": "19 november 2026",
+ "RAADS_P": [
+  "50PLUS",
+  "BIJ1",
+  "CDA",
+  "ChristenUnie",
+  "D66",
+  "DENK",
+  "FVD",
+  "GroenLinks",
+  "Groep De Jong",
+  "Groep Van der Velden",
+  "Groep Verkoelen",
+  "Leefbaar Rotterdam",
+  "PRO",
+  "Partij voor de Dieren",
+  "PvdA",
+  "SP",
+  "VVD",
+  "Volt"
+ ],
+ "RAADS_L": [
+  [
+   "René Segers-Hoogendoorn",
+   "CDA",
+   "w",
+   "2022-03-16",
+   "2026-06-25",
+   "Zorg, Welzijn en Sociale Basis",
+   1,
+   1
+  ],
+  [
+   "Chantal Zeegers",
+   "D66",
+   "w",
+   "2026-03-18",
+   "2026-06-25",
+   "Bouwen en Mobiliteit",
+   1,
+   5
+  ],
+  [
+   "Joan Nunnely",
+   "D66",
+   "w",
+   "2022-03-16",
+   "2026-06-25",
+   "Cultuur, Samenleven en taal",
+   1,
+   5
+  ],
+  [
+   "Astrid Kockelkoren",
+   "PRO",
+   "w",
+   "2022-03-16",
+   "2026-06-25",
+   "Wonen, NPRZ en dakloosheid",
+   1,
+   11
+  ],
+  [
+   "Jeroen Postma",
+   "PRO",
+   "w",
+   "2026-03-18",
+   "2026-06-25",
+   "Jeugdzorg, Onderwijs en Sport",
+   1,
+   11
+  ],
+  [
+   "Sabine Biesheuvel",
+   "PRO",
+   "w",
+   null,
+   null,
+   "Klimaat, Circulair en Buitenruimte",
+   1,
+   11
+  ],
+  [
+   "Diederik van Dommelen",
+   "VVD",
+   "w",
+   "2022-03-16",
+   "2026-06-25",
+   "Financiën, Organisatie en Grote Projecten",
+   1,
+   5
+  ],
+  [
+   "Tim Versnel",
+   "VVD",
+   "w",
+   "2026-03-18",
+   "2026-06-25",
+   "Haven, Economie en Kleine Kernen",
+   1,
+   5
+  ],
+  [
+   "Luuc Dekkers",
+   "Volt",
+   "w",
+   "2022-03-16",
+   "2026-06-25",
+   "Digitalisering, Dienstverlening en Europa",
+   1,
+   1
+  ],
+  [
+   "Sjef Siemons",
+   "50PLUS",
+   "r",
+   "2026-03-18",
+   "2026-10-01",
+   null,
+   0,
+   1
+  ],
+  [
+   "Amara van der Elst",
+   "BIJ1",
+   "r",
+   "2022-03-16",
+   "2023-12-21",
+   null,
+   0,
+   2
+  ],
+  [
+   "M.M. Vlasblom",
+   "BIJ1",
+   "r",
+   "2022-03-16",
+   "2024-04-04",
+   null,
+   0,
+   2
+  ],
+  [
+   "M.S.S. de Jong",
+   "BIJ1",
+   "r",
+   "2022-03-16",
+   "2023-06-22",
+   null,
+   0,
+   2
+  ],
+  [
+   "Marchiano van Campenhout",
+   "BIJ1",
+   "r",
+   "2022-03-16",
+   "2025-10-02",
+   null,
+   0,
+   2
+  ],
+  [
+   "Precious Sadhoe",
+   "BIJ1",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   2
+  ],
+  [
+   "Tikhoe Isaack",
+   "BIJ1",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   1
+  ],
+  [
+   "Ellen Verouden",
+   "CDA",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   1
+  ],
+  [
+   "Gerben van Dijk",
+   "ChristenUnie",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   1
+  ],
+  [
+   "Tjalling Vonk",
+   "ChristenUnie",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   1
+  ],
+  [
+   "Agnes Maassen",
+   "D66",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   1,
+   5
+  ],
+  [
+   "Eyasu Balcha",
+   "D66",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   1,
+   5
+  ],
+  [
+   "Fatih Elbay",
+   "D66",
+   "r",
+   "2022-03-16",
+   "2025-07-17",
+   null,
+   1,
+   5
+  ],
+  [
+   "Ingrid van Wifferen",
+   "D66",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   1,
+   5
+  ],
+  [
+   "Loes Rojer",
+   "D66",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   5
+  ],
+  [
+   "Nicky Kattenbroek",
+   "D66",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   5
+  ],
+  [
+   "Pelle Meurink",
+   "D66",
+   "r",
+   "2026-03-18",
+   "2026-10-15",
+   null,
+   1,
+   5
+  ],
+  [
+   "Tim de Haan",
+   "D66",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   1,
+   5
+  ],
+  [
+   "Willem van Lanschot",
+   "D66",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   5
+  ],
+  [
+   "Burak Doğan",
+   "DENK",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   4
+  ],
+  [
+   "Elika Rehim Zadeh",
+   "DENK",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   4
+  ],
+  [
+   "Faouzi Achbar",
+   "DENK",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   4
+  ],
+  [
+   "Meriem Laamairi",
+   "DENK",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   4
+  ],
+  [
+   "N.D.Z.R. Mohamed-Hoesein",
+   "DENK",
+   "r",
+   "2022-03-16",
+   "2023-07-07",
+   null,
+   0,
+   4
+  ],
+  [
+   "Naoufal Akhatab",
+   "DENK",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   4
+  ],
+  [
+   "Rashied Dahoe",
+   "DENK",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   4
+  ],
+  [
+   "Serkan Soytekin",
+   "DENK",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   0,
+   4
+  ],
+  [
+   "T. Kuzu",
+   "DENK",
+   "r",
+   "2022-03-16",
+   "2022-12-02",
+   null,
+   0,
+   4
+  ],
+  [
+   "Ardi Oostdijk",
+   "FVD",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   1
+  ],
+  [
+   "Daan Hamhuis",
+   "FVD",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   2
+  ],
+  [
+   "Nic Redelinghuys",
+   "FVD",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   2
+  ],
+  [
+   "Judith Bokhove",
+   "GroenLinks",
+   "r",
+   "2022-03-16",
+   "2025-06-05",
+   null,
+   0,
+   2
+  ],
+  [
+   "Larissa Vlieger",
+   "GroenLinks",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   2
+  ],
+  [
+   "Michantely de Jong",
+   "Groep De Jong",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   1
+  ],
+  [
+   "Ruud van der Velden",
+   "Groep Van der Velden",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   2,
+   "2022-03-16:Partij voor de Dieren|2026-02-25:Groep Van der Velden"
+  ],
+  [
+   "Sabrina van de Peppel",
+   "Groep Van der Velden",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   2,
+   "2022-03-16:Partij voor de Dieren|2026-02-25:Groep Van der Velden"
+  ],
+  [
+   "Ellen Verkoelen",
+   "Groep Verkoelen",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   1,
+   "2022-03-16:50PLUS|2026-02-25:Groep Verkoelen"
+  ],
+  [
+   "Bart van Drunen",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2024-06-13",
+   null,
+   1,
+   10
+  ],
+  [
+   "Benvenido van Schaik",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   1,
+   10
+  ],
+  [
+   "Caroline Aafjes-van Aalst",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   1,
+   10
+  ],
+  [
+   "David Monge Vega",
+   "Leefbaar Rotterdam",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   11
+  ],
+  [
+   "Geert Koster",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Gerben Vreugdenhil",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   1,
+   10
+  ],
+  [
+   "Ilse van der Meer",
+   "Leefbaar Rotterdam",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   11
+  ],
+  [
+   "Iman Pieter van Duin",
+   "Leefbaar Rotterdam",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   11
+  ],
+  [
+   "Ingrid Coenradie",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2024-06-13",
+   null,
+   1,
+   10
+  ],
+  [
+   "Joey de Waard",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Manon van Dijk",
+   "Leefbaar Rotterdam",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   11
+  ],
+  [
+   "Manuel Crielaard",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   1,
+   10
+  ],
+  [
+   "Marcel Verhoef",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Ronald Buijt",
+   "Leefbaar Rotterdam",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   11
+  ],
+  [
+   "Sebastiaan Bonte",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Simon Ceulemans",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2025-12-04",
+   null,
+   1,
+   10
+  ],
+  [
+   "Thomas Roskam",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Vanessa Bruin",
+   "Leefbaar Rotterdam",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Amy de Bruijn",
+   "PRO",
+   "r",
+   "2022-03-16",
+   "2026-10-01",
+   null,
+   0,
+   11
+  ],
+  [
+   "Jelle Jaspar",
+   "PRO",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Josephine Baán",
+   "PRO",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Kevin van Eikeren",
+   "PRO",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Marvin Biljoen",
+   "PRO",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   0,
+   11
+  ],
+  [
+   "Mina Morkoç",
+   "PRO",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   0,
+   11
+  ],
+  [
+   "Nadir Baali",
+   "PRO",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Pieter Boshuizen",
+   "PRO",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Quen van Meer",
+   "PRO",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Sarah Reitema",
+   "PRO",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   0,
+   11
+  ],
+  [
+   "Stephan Leewis",
+   "PRO",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   0,
+   11
+  ],
+  [
+   "Ömer Kaya",
+   "PRO",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   11
+  ],
+  [
+   "Pinar Coşkun",
+   "Partij voor de Dieren",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   1
+  ],
+  [
+   "Co Engberts",
+   "PvdA",
+   "r",
+   "2022-03-16",
+   "2025-05-15",
+   null,
+   0,
+   3
+  ],
+  [
+   "Dennis Tak",
+   "PvdA",
+   "r",
+   "2022-03-16",
+   "2025-07-17",
+   null,
+   0,
+   3
+  ],
+  [
+   "Duygu Yildirim",
+   "PvdA",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   3
+  ],
+  [
+   "Merel Vogelaar",
+   "PvdA",
+   "r",
+   "2022-03-16",
+   "2025-10-02",
+   null,
+   0,
+   3
+  ],
+  [
+   "N. Balwantsingh",
+   "PvdA",
+   "r",
+   "2022-03-16",
+   "2022-12-16",
+   null,
+   0,
+   3
+  ],
+  [
+   "Richard Moti",
+   "PvdA",
+   "r",
+   "2022-03-16",
+   "2023-12-21",
+   null,
+   0,
+   3
+  ],
+  [
+   "Steven Lammering Varela",
+   "PvdA",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   3
+  ],
+  [
+   "Emin Başoğlu",
+   "SP",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   0,
+   1
+  ],
+  [
+   "Theo Coşkun",
+   "SP",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   0,
+   1
+  ],
+  [
+   "Bradley van der Hoeven",
+   "VVD",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   5
+  ],
+  [
+   "Caroline Engels",
+   "VVD",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   5
+  ],
+  [
+   "Dieke van Groningen",
+   "VVD",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   1,
+   6
+  ],
+  [
+   "Erik Verweij",
+   "VVD",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   1,
+   5
+  ],
+  [
+   "Joey Engelen",
+   "VVD",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   5
+  ],
+  [
+   "Jordi Vicario",
+   "VVD",
+   "r",
+   "2022-03-16",
+   "2025-12-18",
+   null,
+   1,
+   6
+  ],
+  [
+   "Marike Abrahamse",
+   "VVD",
+   "r",
+   "2022-03-16",
+   "2026-11-12",
+   null,
+   1,
+   5
+  ],
+  [
+   "Pascal Lansink-Bastemeijer",
+   "VVD",
+   "r",
+   "2022-03-16",
+   "2024-06-13",
+   null,
+   1,
+   6
+  ],
+  [
+   "Simon Becker",
+   "VVD",
+   "r",
+   "2022-03-16",
+   "2026-02-26",
+   null,
+   1,
+   6
+  ],
+  [
+   "Hilgo Wempe",
+   "Volt",
+   "r",
+   "2026-03-18",
+   "2026-11-12",
+   null,
+   1,
+   1
+  ],
+  [
+   "Imane Elfilali",
+   "Volt",
+   "r",
+   "2022-03-16",
+   "2025-02-20",
+   null,
+   0,
+   2
+  ],
+  [
+   "Tim Kind",
+   "Volt",
+   "r",
+   "2022-03-16",
+   "2026-01-29",
+   null,
+   0,
+   2
+  ]
+ ],
+ "RAADS_M": [
+  [
+   "De Rottemeren is natuur",
+   "220623",
+   "G",
+   "vvvvvvvv---vvvvvvv",
+   "8x10x13x14x20x22x29x33x34x40x50x51x54x57x60x64x74x78x79x80x82x83x91x97x"
+  ],
+  [
+   "Gelijk speelveld voor alle bomen",
+   "220623",
+   "O",
+   "vvtttttv---tvvvvtv",
+   "8x10x13x14x20x22x29x33x34x40x50x51x54x57x60x64x74x78x79x80x82x83x91x97x"
+  ],
+  [
+   "Maximale inzet om groen te realiseren!",
+   "220623",
+   "G",
+   "vtvvvvvv---vvttvvv",
+   "73t8x10x13x14x20x22x29x33x34x40x50x51x54x57x60x64x74x78x79x80x82x83x91x97x"
+  ],
+  [
+   "Netto vergroening van de buitenruimte",
+   "220623",
+   "G",
+   "vvvvvvvv---vvvtvvv",
+   "73t8x10x13x14x20x22x29x33x34x40x50x51x54x57x60x64x74x78x79x80x82x83x91x97x"
+  ],
+  [
+   "Biodiversiteitsplan voor de Rottemeren",
+   "220629",
+   "G",
+   "vvvvtttv---tvvtvtt",
+   "73t8x10x13x14x20x22x29x33x34x40x50x51x54x57x60x64x74x78x79x80x82x83x91x97x"
+  ],
+  [
+   "Compensatie groen in de Esch",
+   "221020",
+   "G",
+   "vt-vvvvv---vvvvtvv",
+   "8x10x13x14x20x32x33x34x36x48x50x51x57x64x74x78x79x80x81x83x91x96x"
+  ],
+  [
+   "Burgerwetenschap voor meer kennis over biodiversiteit",
+   "221110",
+   "G",
+   "tvvvtttv---tvvvvtv",
+   "8x10x12x13x14x20x33x34x48x50x51x57x64x74x78x79x80x83x91x"
+  ],
+  [
+   "Een inclusieve gemeente is natuurinclusief",
+   "221110",
+   "G",
+   "vvvvvvtv---tvvvvvv",
+   "8x10x12x13x14x20x33x34x48x50x51x57x64x74x78x79x80x83x91x"
+  ],
+  [
+   "Meer informatieborden over biodiversiteit in Rotterdam",
+   "221110",
+   "G",
+   "vvvvvvvv---vvvvvvv",
+   "8x10x12x13x14x20x33x34x48x50x51x57x64x74x78x79x80x83x91x"
+  ],
+  [
+   "Taakstelling voor bomenplant",
+   "221110",
+   "O",
+   "vvvvvvvv---vvvvvvv",
+   "8x10x12x13x14x20x33x34x48x50x51x57x64x74x78x79x80x83x91x"
+  ],
+  [
+   "Vergroen de Holland - Amerika kade!",
+   "221202",
+   "G",
+   "v-vvtttv---tvvvvtv",
+   "8x20x33x34x41x48x50x51x54x57x62x64x74x78x79x80x82x83x91x93x"
+  ],
+  [
+   "Zo groen als maar kan",
+   "221202",
+   "G",
+   "t-vvtttv---tvvvvtv",
+   "8x20x33x34x41x48x50x51x54x57x62x64x74x78x79x80x82x83x91x93x"
+  ],
+  [
+   "Bescherm de Strekkade als drager hoofdgroenstructuur",
+   "221216",
+   "G",
+   "vvvvtttv---tvvvvtv",
+   "8x10x12x13x14x20x26x34x50x51x57x64x69x74x78x79x80x83x91x92x"
+  ],
+  [
+   "Groene barrière voor meer woongenot",
+   "221216",
+   "G",
+   "vvvvvvvv---vvvvvvv",
+   "8x10x12x13x14x20x26x34x50x51x57x64x69x74x78x79x80x83x91x92x"
+  ],
+  [
+   "Een parkhaven waar iedereen kan parkeren",
+   "230202",
+   "G",
+   "vttvvvvv---vvtvttv",
+   "8x10x12x13x14x20x34x47x50x51x57x58x64x68x74x78x79x80x83x89x91x92x97x"
+  ],
+  [
+   "Groen voor alle Rotterdammers",
+   "230202",
+   "G",
+   "tvttttvv---tvvvvtv",
+   "8x10x12x13x14x20x34x47x50x51x57x58x64x68x74x78x79x80x83x89x91x92x97x"
+  ],
+  [
+   "Groene Parkhavenkade",
+   "230202",
+   "G",
+   "vvvvvvvv---vvvvvvv",
+   "8x10x12x13x14x20x34x47x50x51x57x58x64x68x74x78x79x80x83x89x91x92x97x"
+  ],
+  [
+   "Hou je aan je groene afspraken",
+   "230202",
+   "G",
+   "vvvvvvvv---vvvvvvv",
+   "8x10x12x13x14x20x34x47x50x51x57x58x64x68x74x78x79x80x83x89x91x92x97x"
+  ],
+  [
+   "Met een biertje bij het water, geef biodiversiteit geen kater!",
+   "230202",
+   "G",
+   "tvtvtttv---tvvvvtv",
+   "8x10x12x13x14x20x34x47x50x51x57x58x64x68x74x78x79x80x83x89x91x92x97x"
+  ],
+  [
+   "Parkhaven parkeren: eerlijk is eerlijk",
+   "230202",
+   "G",
+   "vtvvttvv---tvtvvtv",
+   "8x10x12x13x14x20x34x47x50x51x57x58x64x68x74x78x79x80x83x89x91x92x97x"
+  ],
+  [
+   "De Nieuwe Binnenweg gers groener",
+   "230413",
+   "G",
+   "tv-tvv-t---vtvtvvv",
+   "8x10x11x13x14x20x34x50x51x54x57x64x74x78x80x83x91x"
+  ],
+  [
+   "Transparant en volledig onderzoek lijn 25 over de Groene Hilledijk",
+   "230413",
+   "G",
+   "vv-vtt-v---tvvvvtv",
+   "63v8x10x11x13x14x20x34x50x51x54x57x64x74x78x80x83x91x"
+  ],
+  [
+   "Voor een leefbaar Groene Hilledijk voor bewoners en ondernemers",
+   "230413",
+   "G",
+   "vv-vvv-v---vvvvvvv",
+   "8x10x11x13x14x20x34x50x51x54x57x64x74x78x80x83x91x"
+  ],
+  [
+   "Benut kade-randen met groen voor minder afval",
+   "230602",
+   "G",
+   "t--vtttv---tvvvvtt",
+   "6x8x20x34x50x51x57x63x64x74x77x78x80x83x88x91x"
+  ],
+  [
+   "Groene wijkinitiatieven als bestemmingsreserve",
+   "230620",
+   "G",
+   "vvvvtttv---tvvvvtv",
+   "8x10x11x13x14x20x34x35x40x43x50x51x57x63x64x74x78x80x83x91x"
+  ],
+  [
+   "Maak ruimte voor groen, spel, sport en ontspanning!",
+   "230622",
+   "G",
+   "vvvvvvvv---vvvvvvv",
+   "8x10x11x13x14x20x34x50x51x57x61x64x74x78x80x83x91x"
+  ],
+  [
+   "Met spoed een groennorm bij de nieuwbouw van woningen",
+   "230622",
+   "G",
+   "vvvvtttv---tvvtvtv",
+   "73t8x10x11x13x14x20x34x50x51x57x61x64x74x78x80x83x91x"
+  ],
+  [
+   "Voedselbos in de Merwehaven",
+   "230622",
+   "G",
+   "vvvvtttv---tvvvvtv",
+   "8x10x11x13x14x20x34x50x51x57x61x64x74x78x80x83x91x"
+  ],
+  [
+   "Bomen voor een babyboom",
+   "230706",
+   "G",
+   "v-vvvvvv---vvvvvvv",
+   "8x20x29x34x35x50x51x57x64x74x78x80x83x91x"
+  ],
+  [
+   "Investeer in onze speeltuinen en pleinprogrammering",
+   "230706",
+   "G",
+   "v-tvtttv---tvvvvtv",
+   "8x20x29x34x35x50x51x57x64x74x78x80x83x91x"
+  ],
+  [
+   "Verdubbel budget groenblauwe schoolpleinen",
+   "230706",
+   "G",
+   "v-vvtttv---tvvvvtv",
+   "8x20x29x34x35x50x51x57x64x74x78x80x83x91x"
+  ],
+  [
+   "Zo zeker als de Groenbank",
+   "230706",
+   "G",
+   "v-vvvvtv---tvvtvvv",
+   "73t8x20x29x34x35x50x51x57x64x74x78x80x83x91x"
+  ],
+  [
+   "Er ligt groen geld",
+   "230707",
+   "G",
+   "t-vvtttv---tvvvvtv",
+   "8x20x29x34x35x50x51x57x64x74x78x80x83x91x"
+  ],
+  [
+   "Een groen dak op zorgcomplex Meerweide",
+   "230928",
+   "G",
+   "vvvvvvvv---vvvvvtv",
+   "8x11x13x14x20x34x50x51x57x64x73x74x78x80x83x88x91x"
+  ],
+  [
+   "Neem een groennorm mee in de gebiedsontwikkeling Oostflank",
+   "230928",
+   "G",
+   "vvvvvttv---tvvvvvv",
+   "8x11x13x14x20x34x50x51x57x64x73x74x78x80x83x88x91x"
+  ],
+  [
+   "Vermijd oeveraanpassing, vermijd schade aan de natuur in de Eschpolder",
+   "230928",
+   "G",
+   "vvvvvvtv---tvvvvvv",
+   "8x11x13x14x20x34x50x51x57x64x73x74x78x80x83x88x91x"
+  ],
+  [
+   "Viva la volkstuin",
+   "230928",
+   "G",
+   "vvvvvvvv---vvvvvvv",
+   "8x11x13x14x20x34x50x51x57x64x73x74x78x80x83x88x91x"
+  ],
+  [
+   "Volkstuin City",
+   "230928",
+   "G",
+   "vvvvvvvv---vvvvvvv",
+   "8x11x13x14x20x34x50x51x57x64x73x74x78x80x83x88x91x"
+  ],
+  [
+   "Natuurinclusief vastgoed",
+   "230929",
+   "G",
+   "vvvvvvvv---vvvvvvv",
+   "8x11x13x14x20x34x50x51x57x64x73x74x78x80x83x88x91x"
+  ],
+  [
+   "Ruimte voor behoud volkstuinen, golfbaan mee inschuifpuzzel",
+   "230929",
+   "G",
+   "vvvvtttv---tvvvvtv",
+   "8x11x13x14x20x34x50x51x57x64x73x74x78x80x83x88x91x"
+  ],
+  [
+   "Sturen op behoud natuur in de Esch en volledige compensatie",
+   "230929",
+   "G",
+   "vvvvtttv---tvvvvtv",
+   "8x11x13x14x20x34x50x51x57x64x73x74x78x80x83x88x91x"
+  ],
+  [
+   "Volkstuinders blijven volkstuinders",
+   "230929",
+   "G",
+   "vvtvtttv---tvvvvtv",
+   "8x11x13x14x20x34x50x51x57x64x73x74x78x80x83x88x91x"
+  ],
+  [
+   "Biodiversiteitsmaatregelen bij kadermuren",
+   "231012",
+   "G",
+   "vv-vvvvv---tvvvvvv",
+   "8x11x13x14x20x29x50x51x55x57x64x68x74x78x80x83x88x91x"
+  ],
+  [
+   "Maak ecologisch maaien de norm waar dit kan",
+   "231012",
+   "G",
+   "vv-vvvtv---tvvvvvv",
+   "8x11x13x14x20x29x50x51x55x57x64x68x74x78x80x83x88x91x"
+  ],
+  [
+   "Natuurverordening",
+   "231012",
+   "G",
+   "vv-vtttv---tvvvvtv",
+   "8x11x13x14x20x29x50x51x55x57x64x68x74x78x80x83x88x91x"
+  ],
+  [
+   "Studenten betrekken bij biodiversiteit",
+   "231012",
+   "G",
+   "vv-vvvtv---tvvvvvv",
+   "8x11x13x14x20x29x50x51x55x57x64x68x74x78x80x83x88x91x"
+  ],
+  [
+   "Biodiversiteit integraal in grondbeleid",
+   "231013",
+   "G",
+   "vv-vtttv---tvvtvtv",
+   "73t8x11x13x14x20x29x50x51x55x57x64x68x74x78x80x83x88x91x"
+  ],
+  [
+   "Communicatie met bewoners in groenprojecten",
+   "231013",
+   "G",
+   "vv-vtttv---tvvvvtv",
+   "8x11x13x14x20x29x50x51x55x57x64x68x74x78x80x83x88x91x"
+  ],
+  [
+   "Klimaatverandering ontwricht de natuur",
+   "231013",
+   "G",
+   "tv-ttttv---tvvvvtv",
+   "8x11x13x14x20x29x50x51x55x57x64x68x74x78x80x83x88x91x"
+  ],
+  [
+   "Natuur meten in De Esch",
+   "231013",
+   "G",
+   "vv-vtttv---tvvvvtv",
+   "8x11x13x14x20x29x50x51x55x57x64x68x74x78x80x83x88x91x"
+  ],
+  [
+   "Natuur waarderen zoals natuur zelf wil zijn",
+   "231013",
+   "G",
+   "vv-vtttv---tvvvvtv",
+   "8x11x13x14x20x29x50x51x55x57x64x68x74x78x80x83x88x91x"
+  ],
+  [
+   "Natuurvriendelijke groene rode loper",
+   "231013",
+   "G",
+   "tv-vttvv---tvvvvtv",
+   "8x11x13x14x20x29x50x51x55x57x64x68x74x78x80x83x88x91x"
+  ],
+  [
+   "Gebruik gemeentelijke belastingen slim en groen",
+   "231109",
+   "G",
+   "tvvvtttt---tt-tvtv",
+   "43t44v8x11x13x14x20x21x41x50x51x55x57x64x74x78x80x83x91x"
+  ],
+  [
+   "Groene ammoniak voor een groene toekomst",
+   "231109",
+   "G",
+   "tvvvtttv---tvvvvtv",
+   "8x11x13x14x20x21x41x50x51x55x57x64x74x78x80x83x91x"
+  ],
+  [
+   "Alles van natuurwaarde ( De Esch ) is weerloos",
+   "231221",
+   "G",
+   "vv-vtttv---tvvvvtv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "Bestaanszekerheid voor de volkstuinen",
+   "231221",
+   "G",
+   "vv-ttttv---tvvvvtv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "Bouwen op Groen? Nee niet doen!",
+   "231221",
+   "G",
+   "vv-ttttv---tvvvvtv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "De volkstuin is een bijzonder onderdeel van stadsnatuur",
+   "231221",
+   "G",
+   "vv-vtttv---tvvvvtv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "De volkstuin is stadslandbouw",
+   "231221",
+   "G",
+   "vv-vtttv---tvvvvtv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "Een Gers Groene Corridor in Kralingen",
+   "231221",
+   "G",
+   "vv-vvvvv---vvvvvvv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "Groen voor groen",
+   "231221",
+   "G",
+   "vv-vtttv---tvvvvtv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "Ik heb een tuintje in mijn organisatie",
+   "231221",
+   "G",
+   "vv-vvvvv---vvvvvvv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "Ruimte voor volkstuinen en sport gelijk wegen",
+   "231221",
+   "G",
+   "vv-vtttv---tvvvvtv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "Stop ecocide in De Esch met echte compensatie van natuurwaarden",
+   "231221",
+   "G",
+   "vv-vtttv---tvvvvtv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "Wachtlijst-tuinieren: alvast een zaadje planten",
+   "231221",
+   "G",
+   "vv-vvvtv---tvvvvvv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "Zekerheid voor Volkstuinders!",
+   "231221",
+   "G",
+   "vv-ttttv---tvvvvtv",
+   "2x8x11x13x14x20x41x48x50x51x57x58x63x64x69x74x78x79x80x83x88x91x92x97x"
+  ],
+  [
+   "Geen trap voor mij, via een natuurvriendelijke oever kan ik er beter bij",
+   "240314",
+   "G",
+   "tvvvtttv---tvvvvtv",
+   "8x14x20x50x51x57x64x74x80x83x91x92x97x"
+  ],
+  [
+   "Co-creatie voor Lloydpark",
+   "240404",
+   "G",
+   "vvvvtttv---tvvvvtv",
+   "8x14x20x50x51x57x62x64x69x74x80x83x91x"
+  ],
+  [
+   "Een container hier en een boompje daar, de wijkraden krijgen het voor elkaar",
+   "240404",
+   "G",
+   "vvvvvvvv---vvvvvtv",
+   "8x14x20x50x51x57x62x64x69x74x80x83x91x"
+  ],
+  [
+   "Er komt een Lloydpark",
+   "240404",
+   "G",
+   "tvtttttt---ttvtvtv",
+   "8x14x20x50x51x57x62x64x69x74x80x83x91x"
+  ],
+  [
+   "Meer groen als uitgangspunt voor Schiehaven-Noord",
+   "240404",
+   "G",
+   "vvvvtttv---tvvvvtv",
+   "8x14x20x50x51x57x62x64x69x74x80x83x91x"
+  ],
+  [
+   "Zorg voor groene pleinen en parkjes in Masterplan Schiehaven-Noord",
+   "240404",
+   "G",
+   "vvvvvvvv---vvvvvvv",
+   "8x14x20x50x51x57x62x64x69x74x80x83x91x"
+  ],
+  [
+   "Pleidooi voor natuur als natuur",
+   "240530",
+   "G",
+   "vvvvvvtvv--tvvvvvv",
+   "8x14x20x41x48x50x51x57x60x64x74x79x80x83x91x"
+  ],
+  [
+   "Stadswarmte zonder zorgen, voor een groen en beter morgen",
+   "240530",
+   "G",
+   "tvvvvvtvv--tvvvvtv",
+   "8x14x20x41x48x50x51x57x60x64x74x79x80x83x91x"
+  ],
+  [
+   "Niet bezuinigen op groen",
+   "240613",
+   "G",
+   "vvvvtttvv--tvvvvtv",
+   "8x14x20x29x50x51x57x64x74x79x80x83x91x"
+  ],
+  [
+   "Compensatie van openbaar groen in Carnisse",
+   "240711",
+   "G",
+   "vvvvvvvvv--vvvvvvv",
+   "8x14x20x40x48x51x64x74x80x83x"
+  ],
+  [
+   "Kostendekking in 2030 geeft de volkstuinders ruimte",
+   "240711",
+   "G",
+   "vvtvtttvv--tvvvvtv",
+   "8x14x20x40x48x51x64x74x80x83x"
+  ],
+  [
+   "Menselijke Maat voor volkstuinen",
+   "240711",
+   "G",
+   "vvvvtttvv--tvvvvtv",
+   "8x14x20x40x48x51x64x74x80x83x"
+  ],
+  [
+   "Red de Voedseltuin!",
+   "240711",
+   "G",
+   "vvvvtttvv--tvvvvtv",
+   "8x14x20x40x48x51x64x74x80x83x"
+  ],
+  [
+   "Voedselbos op het Ommoordse veld",
+   "240711",
+   "G",
+   "vvvvvvvvv--vvvvvvv",
+   "8x14x20x40x48x51x64x74x80x83x"
+  ],
+  [
+   "Voorkom sluipverkeer op de Groenezoom!",
+   "240912",
+   "G",
+   "vvvvvvtvv--vvvvvvv",
+   "8x14x20x21x40x50x51x61x64x74x79x80x83x96x"
+  ],
+  [
+   "Grensoverschrijdende biodiversiteit",
+   "241003",
+   "G",
+   "tvvvtttvv--tvvvvtv",
+   "8x14x20x33x44x51x64x74x79x83x"
+  ],
+  [
+   "Groen is er ook voor de biodiversiteit",
+   "241003",
+   "G",
+   "tvvvvvtvv--tvvvvvv",
+   "8x14x20x33x44x51x64x74x79x83x"
+  ],
+  [
+   "Hoeveel mag de Museumtuin kosten?",
+   "241003",
+   "G",
+   "tvvvvvtvv--tvvvvvv",
+   "8x14x20x33x44x51x64x74x79x83x"
+  ],
+  [
+   "Naambordjes voor vooroorlogse bomen",
+   "241003",
+   "O",
+   "vvvvtttvv--tvvvvtv",
+   "8x14x20x33x44x51x64x74x79x83x"
+  ],
+  [
+   "Stimuleren van natuurlijke paden ( olifanten ) met duurzame materialen",
+   "241003",
+   "G",
+   "vvvvvvvvv--vvvvvvv",
+   "8x14x20x33x44x51x64x74x79x83x"
+  ],
+  [
+   "De BIZ wil wel, maar mag niet vergroenen",
+   "241017",
+   "G",
+   "vvvvvvvvv--vvvvvvv",
+   "8x14x20x51x64x74x79x83x"
+  ],
+  [
+   "Oost-West, Tweebos Best",
+   "241017",
+   "G",
+   "vvvvvvtvv--vvvvvvv",
+   "8x14x20x51x64x74x79x83x"
+  ],
+  [
+   "Dierenleedvrij natuureducatie",
+   "241112",
+   "G",
+   "tvttttttv--ttvtttt",
+   "8x14x20x51x58x64x74x78x79x83x"
+  ],
+  [
+   "Dierenleedvrije natuureducatie",
+   "241112",
+   "G",
+   "tvttttttv--ttvtttt",
+   "8x14x20x51x58x64x74x78x79x83x"
+  ],
+  [
+   "Groene connectie op Zuid",
+   "241128",
+   "G",
+   "vv-vvvvvv--vvvvvvv",
+   "8x14x20x47x51x64x69x74x79x83x92x"
+  ],
+  [
+   "Groene corridor in West",
+   "241128",
+   "G",
+   "vv-vvvvvv--vvvvvvv",
+   "8x14x20x47x51x64x69x74x79x83x92x"
+  ],
+  [
+   "Groen aan de Maas",
+   "250220",
+   "G",
+   "vvvvttvv---tvvvvtv",
+   "8x14x20x33x51x64x74x79x80x83x89x"
+  ],
+  [
+   "Natuur is geen loze belofte",
+   "250409",
+   "G",
+   "vvvvvv-v---vvvvvvv",
+   "14x20x48x51x64x74x79x83x"
+  ],
+  [
+   "Schiehaven Noord: steen is geen groen",
+   "250410",
+   "G",
+   "vvvvvv-v---vvvvvvv",
+   "14x20x48x51x64x74x79x83x"
+  ],
+  [
+   "Jaarlijkse herdenking aankomst Molukse KNIL-militairen op de Lloydkade",
+   "250515",
+   "O",
+   "vvvvvvvvv--vvvvvvv",
+   "14x20x51x64x74x80x83x91x"
+  ],
+  [
+   "Bodem eerst: fundament voor stadsnatuur",
+   "250605",
+   "G",
+   "tvvvtttvv--tvvvvtv",
+   "6x14x20x41x48x51x64x74x83x97x"
+  ],
+  [
+   "Een container hier en een boompje daar, de wijkraden krijgen het dit keer wel voor elkaar!",
+   "250605",
+   "G",
+   "vvvvvvvvv--vvvvvvv",
+   "6x14x20x41x48x51x64x74x83x97x"
+  ],
+  [
+   "GFE-containers: Groen, Futureproof, Efficiënt",
+   "250605",
+   "G",
+   "vvvvvvtvv--tvvvvvv",
+   "6x14x20x41x48x51x64x74x83x97x"
+  ],
+  [
+   "Modulaire bomen tegen hittestress",
+   "250605",
+   "O",
+   "vvvvttvvv--tvvvvtv",
+   "6x14x20x41x48x51x64x74x83x97x"
+  ],
+  [
+   "Niet snoeien in het bomenaantal",
+   "250605",
+   "G",
+   "vvvvtttvv--tvvvvtv",
+   "6x14x20x41x48x51x64x74x83x97x"
+  ],
+  [
+   "Geen kerncentrales zonder beloofde natuurcompensatie",
+   "250626",
+   "G",
+   "tttvtttv---tvvvttv",
+   "14x20x21x29x51x64x69x79x83x94x"
+  ],
+  [
+   "Rotterdams biodiversiteits keurmerk",
+   "250715",
+   "G",
+   "tvvvtttvv--tvvvvtv",
+   "14x20x51x64x79x83x94x"
+  ],
+  [
+   "Beslisboom ja of nee? vraag het ervaringsdeskundigen",
+   "250717",
+   "G",
+   "vvttttvvv--tvvvvtv",
+   "14x20x51x64x79x83x94x"
+  ],
+  [
+   "Geen gratis parkeren maar in groen investeren",
+   "250717",
+   "G",
+   "vtttttttv--ttvtttv",
+   "14x20x51x64x79x83x94x"
+  ],
+  [
+   "NAVO-gelden voor bloeiende maakindustrie",
+   "250717",
+   "G",
+   "vtvvvvvtt--vttvtvv",
+   "19t73v14x20x51x64x79x83x94x"
+  ],
+  [
+   "Tegenbegroting: speeltuinverenigingen weer open",
+   "250717",
+   "G",
+   "vvtvtttvv--tvvvvtv",
+   "14x20x51x64x79x83x94x"
+  ],
+  [
+   "Natuurwaarde volks- en nutstuinen",
+   "250911",
+   "G",
+   "vvtvttt----tvtvttt",
+   "2x14x29x51x79x83x88x"
+  ],
+  [
+   "Taal als hefboom",
+   "250911",
+   "G",
+   "vvvvvvv----vvvvvvv",
+   "2x14x29x51x79x83x88x"
+  ],
+  [
+   "Meer dan 5% ambitie voor biodiversiteit",
+   "251002",
+   "G",
+   "tv-vtttvt--tvtvvtv",
+   "14x22x51x62x68x79x83x88x91x97x"
+  ],
+  [
+   "Prikkel de verbeelding voor een groen Merwehaven",
+   "251002",
+   "G",
+   "vv-vvvvvv--vvvvvvv",
+   "14x22x51x62x68x79x83x88x91x97x"
+  ],
+  [
+   "Suze Groenewegweg",
+   "251002",
+   "G",
+   "vt-vvvvvv--vvvvvvv",
+   "14x22x51x62x68x79x83x88x91x97x"
+  ],
+  [
+   "Met een tonnetjes erbij, maken we speeltuinen blij",
+   "251111",
+   "G",
+   "v-vvvvvvv--vvvvvvv",
+   "51x92x"
+  ],
+  [
+   "Flexibele vergroening met mobiele bossen",
+   "251113",
+   "G",
+   "v-vvtttvv--tvvvvtv",
+   "51x92x"
+  ],
+  [
+   "Geen speeltuin zonder toezicht",
+   "251113",
+   "G",
+   "v-vvtttvv--tvvvvtv",
+   "51x92x"
+  ],
+  [
+   "Goede informatievoorzieningen voor speeltuinen",
+   "251113",
+   "G",
+   "v-vvttvvv--tvvvvtv",
+   "51x92x"
+  ],
+  [
+   "Iedereen speelt mee - inclusieve speeltuinen in Rotterdam",
+   "251113",
+   "G",
+   "v-vvvvvvv--vvvvvvv",
+   "51x92x"
+  ],
+  [
+   "Met een tonnetje erbij, maken we speeltuinen blij",
+   "251113",
+   "G",
+   "v-vvvvvvv--vvvvvvv",
+   "51x92x"
+  ],
+  [
+   "Met een tonnetjes erbij, maken we speeltuinen blij",
+   "251113",
+   "G",
+   "v-vvvvvvv--vvvvvvv",
+   "51x92x"
+  ],
+  [
+   "Bredere boomspiegels",
+   "251204",
+   "G",
+   "t-vvttvvv--tvvvvtv",
+   "48x51x64x74x88x91x"
+  ],
+  [
+   "Groene buurtinitiatieven structureel ondersteunen",
+   "251204",
+   "G",
+   "v-vvvvvvv--vvvvvvv",
+   "48x51x64x74x88x91x"
+  ],
+  [
+   "Openbaar groen voor alle Rotterdammers",
+   "251204",
+   "G",
+   "t-vvtttvv--tvvvvtv",
+   "48x51x64x74x88x91x"
+  ],
+  [
+   "Ecologisch herstel voor het havengebied",
+   "251218",
+   "G",
+   "v-vvvvvvv--vvvvvvv",
+   "44x83x89x94x"
+  ],
+  [
+   "Natuur kan niet nog eens zo lang wachten",
+   "251218",
+   "G",
+   "v-vvvvvvv--vvvvvvv",
+   "44x83x89x94x"
+  ],
+  [
+   "Stop hardrijden Oranjeboomstraat",
+   "260129",
+   "G",
+   "vvvvvv-vv--vvvv-vv",
+   "47x79x89x"
+  ],
+  [
+   "Van asfalt naar groene oase 2.0",
+   "260129",
+   "G",
+   "vvvvtt-vv--tvvv-tv",
+   "47x79x89x"
+  ],
+  [
+   "Niet snoeien, maar bloeien",
+   "260225",
+   "G",
+   "-vvvvvvvvvvvv-vvvv",
+   "50x64x"
+  ],
+  [
+   "Groene corridor en natuurcompensatie in de Esch",
+   "260226",
+   "G",
+   "-vvvvvvvvvvvv-vvvv",
+   "50x64x"
+  ],
+  [
+   "Laat de geveltuinen bloeien",
+   "260226",
+   "G",
+   "-vvvvvvvvvvvv-vvvv",
+   "50x64x"
+  ],
+  [
+   "Niet snoeien, maar bloeien",
+   "260226",
+   "G",
+   "-vvvvvvvvvvvv-vvvv",
+   "50x64x"
+  ],
+  [
+   "Dierenwelzijn en samenleven",
+   "260401",
+   "G",
+   "tvttttt----ttv-vtt",
+   "16x24x25x27x70x71x72x86x90x95x"
+  ],
+  [
+   "Benoeming informateur",
+   "260408",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x27x70x71x72x86x90x95x"
+  ],
+  [
+   "Blijvende aandacht voor de opkomst",
+   "260408",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x27x70x71x72x86x90x95x"
+  ],
+  [
+   "Geen woorden maar daken",
+   "260408",
+   "O",
+   "vvvvvvv----tvv-vvv",
+   "16x24x25x27x70x71x72x86x90x95x"
+  ],
+  [
+   "Attractiepark uit de rails, een nieuwe kans voor zuid",
+   "260416",
+   "G",
+   "vvvvvvv----vvv-vvv",
+   "1x16x24x25x27x70x71x72x86x90x95x"
+  ],
+  [
+   "Een zetje in de goede richting!",
+   "260416",
+   "O",
+   "tvvtttt----ttv-vtv",
+   "16x24x25x27x30x70x71x72x86x90x95x"
+  ],
+  [
+   "Eerlijke verdeling van lasten rondom havenbereikbaarheid",
+   "260416",
+   "H",
+   "vtvvvvv----vvt-tvv",
+   "16x24x25x27x70x71x72x86x90x95x"
+  ],
+  [
+   "Handen af van onze chauffeurs",
+   "260416",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x27x70x71x72x86x90x95x"
+  ],
+  [
+   "Hou samen de Rotterdamse Haven na 2035 bereikbaar",
+   "260416",
+   "H",
+   "vtvvvvv----vvt-vvv",
+   "16x24x25x27x70x71x72x86x90x95x"
+  ],
+  [
+   "Regeren is vooruitzien",
+   "260416",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Rotterdam spreekt zich uit",
+   "260416",
+   "O",
+   "tvtvvtt----tvv-vtv",
+   "16x24x25x27x70x71x72x86x90x95x"
+  ],
+  [
+   "Bescherm onze lokale ondernemers in Carnisse",
+   "260521",
+   "H",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Busje 35 komt zo",
+   "260521",
+   "O",
+   "vtvvvvv----vvv-tvv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Carnisse kan de bus niet missen",
+   "260521",
+   "O",
+   "vvvvttt----ttv-vtv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Communicatie over alternatief vervoer",
+   "260521",
+   "O",
+   "vtvvvvv----vvv-tvv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "De groenten uit Rietveld",
+   "260521",
+   "G",
+   "tvvvttt----tvv-vtv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Gewoon de bus behouden voor dorpskern Heijplaat",
+   "260521",
+   "W",
+   "vvvvttv----tvv-vtv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Heijplaat als casus voor balans tussen efficiëntie en dienstbaarheid in het OV",
+   "260521",
+   "O",
+   "vvvvttt----tvv-ttv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Hondenveldje voor Hordijkerveld",
+   "260521",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Houd het Oude Dorp bereikbaar",
+   "260521",
+   "O",
+   "vtvvvvv----vvv-tvv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Kwartiertje voor je biertje",
+   "260521",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Laat Rotterdam samen juichen",
+   "260521",
+   "O",
+   "vvvvvvv----vvt-vvv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Laat bewoners ook bijtanken door weekendsluiting RTHA",
+   "260521",
+   "O",
+   "tvtvttt----tvv-vtv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Meer studentenhuizen graag!",
+   "260521",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Normen voor klimaat, gezondheid en piekgeluid",
+   "260521",
+   "K",
+   "vtvvvtt----tvt-vtv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Ommoord is geen proeftuin",
+   "260521",
+   "G",
+   "tvvvttt----ttv-vtv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Onafhankelijk onderzoek ov er toekomst RTHA terrein",
+   "260521",
+   "O",
+   "tvtvttt----tvv-vtv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Onderzoek de toekomst van RTHA",
+   "260521",
+   "O",
+   "tvtvttt----tvv-vtv",
+   "2v16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Onderzoek mogelijkheden voor schoner openbaar vervoer",
+   "260521",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Rotterdam Zuid - meer woningen zonder verdringing",
+   "260521",
+   "W",
+   "vvvvvvv----vvv-vtv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Samen tuinieren in 110-morgen",
+   "260521",
+   "G",
+   "vvvvttt----tvv-vtv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Slopen met zorg voor alle bewoners",
+   "260521",
+   "Z",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x27x28x39x62x67x70x71x72x86x90x95x"
+  ],
+  [
+   "Taylor Swift in Business Class",
+   "260521",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Rotterdam vooruit; voorstel benoeming informateurs",
+   "260528",
+   "O",
+   "ttvvvtt----tvt-tvv",
+   "16x24x25x27x28x50x58x62x64x65x67x70x71x72x74x86x90x95x"
+  ],
+  [
+   "Alle aanbevelingen Rekenkamer volledig uitvoeren",
+   "260611",
+   "O",
+   "vvvvvvv----vtv-vvv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Betrokkenheid gemeenteraad bij crisisbesluitvorming",
+   "260611",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Corporaties structureel aan tafel in de stadiondriehoek",
+   "260611",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "De bal bij de buurt",
+   "260611",
+   "O",
+   "ttttttv----ttt-ttt",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "De steenmarter woont ook graag in Sportdorp",
+   "260611",
+   "W",
+   "vvtvttv----tvv-vtv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Een toekomstbestendig Sportdorp",
+   "260611",
+   "Z",
+   "vtvvvvt----vvt-ttv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Een veilige thuishaven in de stadiondriehoek",
+   "260611",
+   "H",
+   "vtvvvvv----vvt-vvv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Geen woorden, maar banen voor Hillesluis en Feijenoord",
+   "260611",
+   "O",
+   "tvvvvvv----vvv-vtv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Keti Koti Vergadervrij",
+   "260611",
+   "O",
+   "tvvvvvt----tvv-vtv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Laten we de gok niet wagen",
+   "260611",
+   "O",
+   "tvvvttt----tvv-vtt",
+   "30v16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Maximale inzet voor een minimale wereld",
+   "260611",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Meer studentenhuizen graag deel 2",
+   "260611",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Meer woningen in Zevenkamp",
+   "260611",
+   "W",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Oude bomen met zijden handschoenen verplanten",
+   "260611",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Plak een concreet aantal aan de ambitie",
+   "260611",
+   "O",
+   "ttvtvvv----vvv-ttt",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Schansweg ook ecologische hoofdweg",
+   "260611",
+   "G",
+   "vvvvvvv----vvv-vtv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Sluit de Meent om 7 uur",
+   "260611",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Sportdorp Wil zorgvuldig om wooncrisis aan te pakken",
+   "260611",
+   "W",
+   "vtvvvvv----vvt-tvv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Sportdorp slopen is bezopen!",
+   "260611",
+   "Z",
+   "tvttttv----ttv-vtt",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Sportdorp: eerst bouwen, dan slopen",
+   "260611",
+   "R",
+   "vtvvvvt----vvt-tvv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Veranker de Rotterdamse culturele identiteit in de Stadiondriehoek",
+   "260611",
+   "O",
+   "vvvtvvv----vvv-vtv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Zuid en Sportdorp krachtig uit de startblokken",
+   "260611",
+   "Z",
+   "vtvvvvv----vvt-tvv",
+   "16x24x25x26x27x64x70x71x72x86x90x95x"
+  ],
+  [
+   "Alvast een gelukkig nieuwjaar!",
+   "260625",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Alvast een keuze een gelukkig nieuwjaar!",
+   "260625",
+   "O",
+   "tttvttv----ttt-vtt",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Beter door Rotterdam",
+   "260625",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Duurzaamheidsverslag, ook door concern Rotterdam",
+   "260625",
+   "O",
+   "vvttttt----tvv-vtv",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Energie besparen, sport versterken",
+   "260625",
+   "K",
+   "vvvvvvt----vvv-vvv",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Geef scholen een plek in de Rotterdamse aanpak van suïcidepreventie",
+   "260625",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Geen studievertraging door stagediscriminatie",
+   "260625",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Gezondheid van Rotterdammers eerst. Geen Windturbines bij woonwijken!",
+   "260625",
+   "W",
+   "vttttvv----vtt-vtt",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Hoeveel kost dat gratis miljoen?",
+   "260625",
+   "F",
+   "ttvvvvv----vvv-vvv",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Houd de huisarts in Feijenoord / Entrepotgebied",
+   "260625",
+   "O",
+   "vtvvvvv----vvv-tvv",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Meer inzicht in psychische oorzaken van onderwijsuitval",
+   "260625",
+   "Z",
+   "vvtvttv----ttv-vtt",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Omwonenden Tramhuis volwaardig aan tafel",
+   "260625",
+   "V",
+   "vvvvvvv----vvv-vvv",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Ook de Molukse vlag hoort thuis aan de Boompjes",
+   "260625",
+   "G",
+   "tvvvvvv----vvv-vvv",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Taxicontroles hebben geen topprioriteit",
+   "260625",
+   "O",
+   "vvtttvt----ttt-vtt",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Tramhuis in ere herstellen",
+   "260625",
+   "V",
+   "vtvvvvv----vvv-tvv",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Veilig en inclusief naar 2035",
+   "260625",
+   "O",
+   "tvvvvvt----tvv-vvv",
+   "16x24x25x27x53x56x66x69x70x71x72x75x86x89x90x95x"
+  ],
+  [
+   "Aanpak van lekken naar de media",
+   "260716",
+   "O",
+   "vvtttvv----vt--ttt",
+   "24x71x89x"
+  ],
+  [
+   "Begrip valt niet te delegeren",
+   "260716",
+   "O",
+   "vttttvv----vt--ttt",
+   "24x71x89x"
+  ],
+  [
+   "Benoem de genocide door Israël",
+   "260716",
+   "O",
+   "tvtttvt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Betrouwbare overheid biedt ruimte aan ondernemerschap op Zuid",
+   "260716",
+   "H",
+   "vttvtvv----vt--ttt",
+   "24x71x89x"
+  ],
+  [
+   "Bezuinig niet op docenten!",
+   "260716",
+   "F",
+   "vvtvtvv----vt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Breng de Voedselbank Rotterdam dichterbij",
+   "260716",
+   "O",
+   "vvvvvvv----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Dashboard integriteit van meten naar sturen",
+   "260716",
+   "O",
+   "vvvvvvv----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "De toekomst echt aan tafel",
+   "260716",
+   "O",
+   "tvtvtvt----vt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Deadline voor het 100-dagenplan woningbouw",
+   "260716",
+   "R",
+   "vvtttvv----vt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Echt betaalbaar OV voor Rotterdammers",
+   "260716",
+   "O",
+   "vvtttvv----vt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Een evenwichtigere samenstelling van de Cultuurhaven",
+   "260716",
+   "Z",
+   "vtvvvtv----vt--tvv",
+   "24x71x89x"
+  ],
+  [
+   "Een realistisch beeld van netcongestie in de Spaanse polder",
+   "260716",
+   "O",
+   "vtvvvvv----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Eer de Blauwe Haaien ( Tubaroes Azuis )",
+   "260716",
+   "O",
+   "tvvvvvt----tv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Geef migrantengemeenschappen ruimte in Rotterdam",
+   "260716",
+   "O",
+   "tvtvtvt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Geen AZC in Lombardijen",
+   "260716",
+   "O",
+   "vttttvv----vt--ttt",
+   "24x71x89x"
+  ],
+  [
+   "Geen Rotterdammer van het kastje naar de muur",
+   "260716",
+   "O",
+   "vvvvvvv----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Geen preventiebeleid zonder preventiebudget",
+   "260716",
+   "F",
+   "vvtttvv----vt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Geen publiek geld, zonder publieke voorwaarden",
+   "260716",
+   "F",
+   "vvtvtvt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Geen stadsburg tussen de Esch en IJsselmonde",
+   "260716",
+   "O",
+   "tvttttv----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Gratis OV voor ouderen met een smalle beurs",
+   "260716",
+   "Z",
+   "------------------",
+   ""
+  ],
+  [
+   "Gratis naamswijziging voor geadopteerde kinderen",
+   "260716",
+   "Z",
+   "tvtvtvt----vt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Greater alternatieven",
+   "260716",
+   "O",
+   "vvvvvvv----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Houd Rotterdam Fit'R",
+   "260716",
+   "O",
+   "vvtttvt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Hup hup circulair",
+   "260716",
+   "O",
+   "tvvvvvv----tv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Kleine makers, grote waarde",
+   "260716",
+   "O",
+   "vvvvvvv----tv--vtv",
+   "24x71x89x"
+  ],
+  [
+   "Laat bomen bomen zijn",
+   "260716",
+   "O",
+   "vvttttv----tt--ttt",
+   "24x71x89x"
+  ],
+  [
+   "Laat de nachtcultuur met rust",
+   "260716",
+   "Z",
+   "tttvtvt----tt--ttt",
+   "24x71x89x"
+  ],
+  [
+   "Luister naar Rotterdammers van kleur",
+   "260716",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Maak etnisch profileren zichtbaar",
+   "260716",
+   "O",
+   "tvtttvt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Maatwerk is niet altijd great",
+   "260716",
+   "H",
+   "vvvvvvv----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Meer MBO-ers in de polder",
+   "260716",
+   "O",
+   "vvvvvvv----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Meer doen dan alleen bouwen",
+   "260716",
+   "R",
+   "------------------",
+   ""
+  ],
+  [
+   "Meer studentenhuizen graag! Deel 3",
+   "260716",
+   "O",
+   "tvvvvvv----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Meet you at the Dance Parade",
+   "260716",
+   "O",
+   "vvvtvvv----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Niet alleen met Kerst",
+   "260716",
+   "O",
+   "tvtttvt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Noem het beestje bij de naam",
+   "260716",
+   "O",
+   "tvtvtvt----vt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Onderwijs begint bij onderwijzers",
+   "260716",
+   "Z",
+   "vvvvvvv----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Ook met geldzorgen heb je je diploma verdiend",
+   "260716",
+   "Z",
+   "tvvvvvt----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Publieke belangen zijn great",
+   "260716",
+   "O",
+   "vvvvvvv----vv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Red de UvV",
+   "260716",
+   "O",
+   "vvtvtvv----vt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Rotterdam spreekt zich over genocide in Gaza",
+   "260716",
+   "O",
+   "tvttvvt----tv--vtv",
+   "24x71x89x"
+  ],
+  [
+   "Ruim baan voor nachtrust en schone lucht",
+   "260716",
+   "O",
+   "tvtvttt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Seksuele gezondheidszorg is een recht",
+   "260716",
+   "Z",
+   "tvvtvvt----tv--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Senioren OV behouden",
+   "260716",
+   "O",
+   "vvtttvv----vt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Slacht de kip met gouden eieren niet",
+   "260716",
+   "O",
+   "tttvtvv----vt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Solidariteit kent geen grenzen",
+   "260716",
+   "O",
+   "tvtttvt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Spreek je uit over Gaza, het mag, het moet",
+   "260716",
+   "O",
+   "tvvvvvv----tv--vtv",
+   "24x71x89x"
+  ],
+  [
+   "Steek een stok voor de wapenstok",
+   "260716",
+   "O",
+   "tvtvtvt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Stop de oorlog tegen de automobilist",
+   "260716",
+   "V",
+   "vttttvv----vt--ttt",
+   "24x71x89x"
+  ],
+  [
+   "Stop hitteongelijkheid",
+   "260716",
+   "O",
+   "tvtvtvt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Stoppen bij aanzuigende werking",
+   "260716",
+   "H",
+   "vtttttv----vt--ttt",
+   "24x71x89x"
+  ],
+  [
+   "Teken plant based treaty",
+   "260716",
+   "O",
+   "tvtttvt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Tijd voor Rotterdamse Route naar herstel",
+   "260716",
+   "O",
+   "tvtvtvt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Vaart maken? Ja, met een autovrije zondag",
+   "260716",
+   "V",
+   "vttvttt----tt--vtt",
+   "24x71x89x"
+  ],
+  [
+   "Vrijwillig is niet vrijblijvend: verantwoording over functioneren is vereist",
+   "260716",
+   "O",
+   "ttvvvvv----vt--vvv",
+   "24x71x89x"
+  ],
+  [
+   "Zonder draagvlak geen AZC",
+   "260716",
+   "O",
+   "vtttttv----vt--ttt",
+   "24x71x89x"
+  ],
+  [
+   "Actievere handhaving voor naastplaatsingen",
+   "260910",
+   "O",
+   "vtttttv----vtt-ttt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Bel de frettenbrigade",
+   "260910",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Bescherm kinderrechten nu",
+   "260910",
+   "Z",
+   "vvvvvvt----tvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Breid de piloot voor statiegeldbakken uit",
+   "260910",
+   "F",
+   "------------------",
+   ""
+  ],
+  [
+   "Breid wijkontwikkeling+ uit",
+   "260910",
+   "O",
+   "tvtttvv----vtv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Breng afval in beeld met scanauto's",
+   "260910",
+   "V",
+   "vttttvv----vtt-ttt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Containeradoptanten als wijkexperts",
+   "260910",
+   "O",
+   "tvtttvv----ttv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "De Tweebosprijs redt mens, dier en boom",
+   "260910",
+   "G",
+   "vvttttv----ttv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "De beste containeradoptant van Rotterdam",
+   "260910",
+   "O",
+   "tvvvvvv----vvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "De gemeente doet zelf wat ze van anderen vraagt",
+   "260910",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Duidelijkheid over wat gezond is",
+   "260910",
+   "Z",
+   "tvvvvvv----tvt-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Een taalbarrière mag nooit levens kosten",
+   "260910",
+   "O",
+   "vvtttvt----ttv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Een voedsel voor alle Rotterdammers",
+   "260910",
+   "O",
+   "tvtttvv----ttv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Geen schimmelwoningen voor gemeentelijk huisvesting",
+   "260910",
+   "W",
+   "vvvvvvv----vvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Geen stempel op onze wijken",
+   "260910",
+   "O",
+   "vvtttvv----ttv-ttt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Geen woorden maar schone straten",
+   "260910",
+   "O",
+   "vvtttvv----ttt-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Geld voor senioren OV",
+   "260910",
+   "F",
+   "vvtttvv----vtv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Gratis reizen voor ouderen in de daluren",
+   "260910",
+   "Z",
+   "vvtvtvv----vtv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Haal kennis op bij Zero Waste Europe",
+   "260910",
+   "O",
+   "vvvvtvt----tvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Hogere afvalstoffenheffing? Dan ook investeren in een schone stad!",
+   "260910",
+   "O",
+   "vvtttvv----vtt-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Iedere container een adoptant",
+   "260910",
+   "O",
+   "tvvvvvv----vvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Investeer liever in onze ouderen",
+   "260910",
+   "Z",
+   "vvtttvv----vtv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Kinderen en jongeren beschermen tegen een ongezonde omgeving",
+   "260910",
+   "Z",
+   "------------------",
+   ""
+  ],
+  [
+   "Kinderen leren koken",
+   "260910",
+   "Z",
+   "------------------",
+   ""
+  ],
+  [
+   "Klik! Ja staat erop",
+   "260910",
+   "O",
+   "ttttttv----vtt-ttt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Lobby mee! Wij zeggen Nee tegen statiegeld",
+   "260910",
+   "F",
+   "vttttvv----vtt-ttt",
+   "31t24x25x58x62x67x71x74x"
+  ],
+  [
+   "Lokale crisislijn voor huisdieren van slachtoffers van geweld",
+   "260910",
+   "G",
+   "vvvvvvv----vvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "M4H aanpak afvaldumping",
+   "260910",
+   "O",
+   "ttvvvvv----vvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Maak menswaardige opvang de norm",
+   "260910",
+   "O",
+   "vvtvvvt----tvv-vtv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Meetbaar target voor een schone stad",
+   "260910",
+   "O",
+   "vvtttvv----vtt-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Monitor uitvoeringsstrategie en -agenda omgevingsvisie",
+   "260910",
+   "R",
+   "------------------",
+   ""
+  ],
+  [
+   "Motie van afkeuring",
+   "260910",
+   "O",
+   "vvtttvv----vtv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Ook duurzame reclame",
+   "260910",
+   "O",
+   "tvvvvvt----tvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Ouderen moeten mobiel blijven",
+   "260910",
+   "Z",
+   "vvtttvv----vtt-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Ouderen moeten mobiel blijven II",
+   "260910",
+   "Z",
+   "vvtttvv----vtt-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Pak femicide en vrouwenhaat aan bij de wortel",
+   "260910",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Planeetproof lunchen",
+   "260910",
+   "O",
+   "vvttttt----ttv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Prioriteer bij uitplaatsing van de Silja",
+   "260910",
+   "O",
+   "tvvvvvt----tvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Probleemcontainers in beeld",
+   "260910",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Schoon en goed onderhouden openbare ruimte in alle wijken",
+   "260910",
+   "O",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Singapore aan de maas",
+   "260910",
+   "O",
+   "ttttttv----vtt-tvt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Sluit de Silja in 2027",
+   "260910",
+   "O",
+   "tvtttvt----ttv-vtv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Smakelijk eten, smakelijk drinken",
+   "260910",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Spoedberaad voor eens schone stad",
+   "260910",
+   "O",
+   "vvtttvv----vtt-ttt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Stoffenmarkten diervriendelijk en schoon",
+   "260910",
+   "G",
+   "tvtvtvt----ttv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Stop geweld tegen vrouwen",
+   "260910",
+   "O",
+   "vvtvtvt----ttv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Tot hier en niet verder: geen nieuwe bewoners op de Silja",
+   "260910",
+   "O",
+   "tvtttvt----ttv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Verantwoorden voor de vuiligheid",
+   "260910",
+   "O",
+   "vvtttvv----ttt-ttt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Versterk de sociale basis",
+   "260910",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Vrijgekomen budget van kinder OV voor senioren OV",
+   "260910",
+   "Z",
+   "vvtttvv----vtv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Wil je een afvalbak adopteren?",
+   "260910",
+   "O",
+   "tvvvvvv----vvv-vvv",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Zekerheid over diervriendelijke opvang",
+   "260910",
+   "G",
+   "vvtvtvv----vtv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "1 zone voor Hoogvliet",
+   "261001",
+   "O",
+   "vvtvtvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "2e vergunning? Niet zo duur!",
+   "261001",
+   "O",
+   "tvtttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Adviescommissie Koloniaal en Slavernijverleden",
+   "261001",
+   "O",
+   "tvtttvt----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Alle kosten in beeld voor keuze oeververbinding",
+   "261001",
+   "O",
+   "vvvvvvv----tvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Auto per persoon",
+   "261001",
+   "V",
+   "vvtttvv----vtt-ttt",
+   "24x64x"
+  ],
+  [
+   "Bedrijventerrein is geen woonwijk",
+   "261001",
+   "W",
+   "vvvvvvv----vvv-tvv",
+   "24x64x"
+  ],
+  [
+   "Beloon de Rotterdammer",
+   "261001",
+   "O",
+   "vvvvvvt----tvv-vtv",
+   "24x64x"
+  ],
+  [
+   "Bescherm cultuurhistorie in De Esch",
+   "261001",
+   "Z",
+   "vvvvvvv----vvt-tvv",
+   "24x64x"
+  ],
+  [
+   "Blauwe zone effectief",
+   "261001",
+   "O",
+   "vttvtvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Bring back draagvlak onderzoek",
+   "261001",
+   "O",
+   "vvtttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Communiceer helder en eenduidig over parkeerbeleid",
+   "261001",
+   "G",
+   "vvvvvvv----vvv-tvv",
+   "24x64x"
+  ],
+  [
+   "Daders van homointimidatie in kaart",
+   "261001",
+   "O",
+   "vtttttv----vtt-ttt",
+   "24x64x"
+  ],
+  [
+   "De deur dicht voor discriminatie",
+   "261001",
+   "O",
+   "vvtttvt----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "De tram dichtbij",
+   "261001",
+   "V",
+   "vvtvtvt----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Dit was de koudste zomer ooit, maar we willen de hotste evenementen",
+   "261001",
+   "O",
+   "vvttvvv----vvv-vtv",
+   "24x64x"
+  ],
+  [
+   "Doorbouw alleen gebruiken voor sociale huurwoningen",
+   "261001",
+   "R",
+   "vvtttvt----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Een Rotterdams actieplan tegen anti-Zwart racisme",
+   "261001",
+   "O",
+   "vvvvvvt----tvv-vtv",
+   "24x64x"
+  ],
+  [
+   "Een Rotterdamse funderingsdoorpakker!",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-ttt",
+   "24x64x"
+  ],
+  [
+   "Een halte bij het Sandelingplein als economische impuls voor Boulevard Zuid",
+   "261001",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Een sterke fundering voor klimaatverandering",
+   "261001",
+   "K",
+   "vvtvtvt----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Eerlijk en duidelijk over discriminatie door de politie",
+   "261001",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Eerst rekenen dan oversteken",
+   "261001",
+   "O",
+   "tvttttt----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Eerste uur gratis parkeren in Rotterdam",
+   "261001",
+   "G",
+   "vvtttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Eigen terrein, geen vrijplaats",
+   "261001",
+   "O",
+   "vtvvvvt----vvv-tvv",
+   "24x64x"
+  ],
+  [
+   "Erken Hoogvliet als kleine kern",
+   "261001",
+   "O",
+   "vvtvtvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Felroze lichtblauw",
+   "261001",
+   "O",
+   "ttvvvtt----tvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Festivals verdienen ook zorgvuldigheid",
+   "261001",
+   "Z",
+   "vvvvvvv----vvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Financiële risico's voor Rotterdam",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Funderingslabel naar voren!",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Garantie voor de kleine kernen",
+   "261001",
+   "O",
+   "tvtttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Geen aflaat bij wangedrag maar aanpakken",
+   "261001",
+   "O",
+   "vvvvvvv----vvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Geen gemeentelijke samenwerking met discriminerende bedrijven",
+   "261001",
+   "H",
+   "vvtttvt----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Geen parkeerdruk, geen betaald parkeren",
+   "261001",
+   "G",
+   "vvtttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Geen rem op ondernemerschap",
+   "261001",
+   "H",
+   "vvtttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Geen ruimte voor racisme",
+   "261001",
+   "O",
+   "vvtttvt----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Geen verrassingen bij tegenvallende kosten",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Geloof onder druk",
+   "261001",
+   "O",
+   "tvvvvvv----vvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Geloofgemeenschappen weer terug in huizen van de wijk",
+   "261001",
+   "O",
+   "vvtvtvv----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Gewoon een auto voor de deur: eerste bewonersvergunning gratis",
+   "261001",
+   "W",
+   "vvtttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Gratis reizen voor ouderen in de daluren",
+   "261001",
+   "Z",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Het convenant kent geen streng deurbeleid",
+   "261001",
+   "O",
+   "tvtttvt----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Homohaat = opvoedcursus",
+   "261001",
+   "O",
+   "vtvvvtt----vvt-tvv",
+   "19x24x64x"
+  ],
+  [
+   "Hoogvliet ook een kleine kern",
+   "261001",
+   "O",
+   "vvtvtvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Houd de Paal nat! (Het Schiereiland)",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-ttt",
+   "24x64x"
+  ],
+  [
+   "Houd parkeren sociaal",
+   "261001",
+   "G",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Huurders uit de vuurlinie bij proactief procedeerfonds",
+   "261001",
+   "W",
+   "tvvvvvv----vvv-vtv",
+   "24x64x"
+  ],
+  [
+   "Huurders verdienen onze steun",
+   "261001",
+   "W",
+   "vvtvvvv----vvv-vtv",
+   "24x64x"
+  ],
+  [
+   "Intersectionele discriminatie aanpakken",
+   "261001",
+   "O",
+   "vvvvvvt----tvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Inzet loksollicitaties en mystery guests",
+   "261001",
+   "O",
+   "tvvvvvt----vvv-vtt",
+   "24x64x"
+  ],
+  [
+   "Kijk ook naar de bankrekening van het pand",
+   "261001",
+   "O",
+   "vtvvtvv----vvv-tvv",
+   "24x64x"
+  ],
+  [
+   "Kleine kern Kralingseveer",
+   "261001",
+   "O",
+   "vvtvtvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Laagdrempelige communicatie in gebieden met beperkte taalvaardigheid",
+   "261001",
+   "O",
+   "vvtvtvt----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Logische en ruimere parkeerzones",
+   "261001",
+   "G",
+   "vvtttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Maak vaart met lobby voor betaalbare studentenhuizen",
+   "261001",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Maak vaart met meer rolstoelgeschikte woningen!",
+   "261001",
+   "W",
+   "vvvvvvv----vvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Maatwerk bij betaald parkeren",
+   "261001",
+   "G",
+   "vtvvvvv----vvv-tvv",
+   "24x64x"
+  ],
+  [
+   "Maatwerk dat werkt",
+   "261001",
+   "H",
+   "vvvvvvv----vvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Maatwerk zonder verkeersdrempel",
+   "261001",
+   "V",
+   "vvvvvvv----vvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Mobiliteit voor iedere Rotterdammer",
+   "261001",
+   "V",
+   "vvtvtvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Monitor homotolerantie",
+   "261001",
+   "O",
+   "vtttttv----vtt-tvt",
+   "24x64x"
+  ],
+  [
+   "Motie van wantrouwen",
+   "261001",
+   "O",
+   "vttttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Niet afwachten: nu duidelijkheid over financiering Stadsbrug",
+   "261001",
+   "O",
+   "tvtttvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Niet over transpersonen, zonder transpersonen",
+   "261001",
+   "O",
+   "vvvvvtt----tvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Onze dorpen verdienen maatwerk met opkoopbescherming",
+   "261001",
+   "H",
+   "vttvttv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Over prestatieafspraken: neem de Rotterdamse referentiewaarden mee!",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Over prestatieafspraken: van afspraak naar resultaat",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-vvv",
+   "24x64x"
+  ],
+  [
+   "Over prestatieafspraken: van klachten naar controle",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Pilot: funderingslabel in Rotterdam!",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Pride is ook cultuur!",
+   "261001",
+   "Z",
+   "vvvtvtt----vvv-vvv",
+   "24x64x"
+  ],
+  [
+   "RacismeRegister",
+   "261001",
+   "O",
+   "vvtttvt----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Ruimte voor festivals",
+   "261001",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Samen bouwen aan een stevige buurt",
+   "261001",
+   "R",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Samen bouwen aan het volkshuisvestingsprogramma",
+   "261001",
+   "R",
+   "------------------",
+   ""
+  ],
+  [
+   "Schoon en goed onderhouden openbare ruimte in alle wijken",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-vtt",
+   "24x25x58x62x67x71x74x"
+  ],
+  [
+   "Stadsbrede vergunning maatschappelijke organisaties",
+   "261001",
+   "O",
+   "vvtvtvv----ttt-vtt",
+   "24x64x"
+  ],
+  [
+   "Stadsdieren wonen graag in Rotterdam",
+   "261001",
+   "G",
+   "vvtttvv----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Stadsgesprekken inclusiever",
+   "261001",
+   "O",
+   "vvvvvvt----tvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Stop & Pray",
+   "261001",
+   "O",
+   "vvtvtvv----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Stop & werk",
+   "261001",
+   "H",
+   "vvtttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Stop betaald parkeren!",
+   "261001",
+   "G",
+   "vvtttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Stop de voorang aan statushouders op de woningmarkt",
+   "261001",
+   "W",
+   "vtttttv----vtt-ttt",
+   "24x64x"
+  ],
+  [
+   "Stop het gentrificeren van Rotterdam",
+   "261001",
+   "O",
+   "tvtttvt----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Uitbreiding goed huren en verhuren straatacties",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Verhoog het vergunningenaanbod en werk de wachtlijsten weg",
+   "261001",
+   "V",
+   "vvtttvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Verschaf duidelijkheid over oujderenhuisvesting!",
+   "261001",
+   "O",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Versterk voorlichting op scholen",
+   "261001",
+   "O",
+   "vvttvtt----vvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Vijf extra woonwagenstandplaatsen voor Bijenpark",
+   "261001",
+   "G",
+   "vvtttvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "Voorkom parkeerarmoede",
+   "261001",
+   "G",
+   "vvvvvvv----vvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Werken moet bereikbaar blijven",
+   "261001",
+   "H",
+   "vvtvtvv----vtt-vtt",
+   "24x64x"
+  ],
+  [
+   "Wie de huurwetten omzeilt, komt op de lijst",
+   "261001",
+   "W",
+   "vvvvvvv----vvv-vtv",
+   "24x64x"
+  ],
+  [
+   "Wie discrimineert, moet leren",
+   "261001",
+   "O",
+   "vvtttvt----ttv-vtt",
+   "24x64x"
+  ],
+  [
+   "Wie discrimineert, werkt niet voor Rotterdam",
+   "261001",
+   "H",
+   "vvvvvvt----tvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Wie voor Rotterdam werkt, moet discriminatie herkennen",
+   "261001",
+   "H",
+   "tvvvvvt----tvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Wijkgebonden discriminatie, wijkgebonden oplossing",
+   "261001",
+   "O",
+   "vvvvvvt----tvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Woningbouw en vertraging stadsbrug",
+   "261001",
+   "R",
+   "tvvvvvv----vvv-vvv",
+   "24x64x"
+  ],
+  [
+   "Woontypologieen in beeld bij woonbeleid",
+   "261001",
+   "W",
+   "vvvvvvv----vvv-vtv",
+   "24x64x"
+  ],
+  [
+   "Zekerheid over diervriendelijke opvang",
+   "261001",
+   "G",
+   "vvtvtvv----vtv-vtt",
+   "24x64x"
+  ],
+  [
+   "(INGETROKKEN) 7.1 Motie 01 Beoordeel je leidinggevende",
+   "261015",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "(INGETROKKEN) 7.1 Motie 02 Melders niet bestraffen",
+   "261015",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "(INGETROKKEN) 7.1 Motie 04 Op weg naar herstel",
+   "261015",
+   "V",
+   "------------------",
+   ""
+  ],
+  [
+   "1 aanspreekpunt voor ongedocumenteerde Rotterdammers",
+   "261015",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Benoem de genocide door Israël, poging 2",
+   "261015",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Beoordeel je leidinggevende",
+   "261015",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Bereikbaar en toegankelijk Wijkcentrum Het Lage Land",
+   "261015",
+   "O",
+   "-ttttvv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Betaalbare energie is de basis",
+   "261015",
+   "K",
+   "-vtttvv----vtt-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Borging van zorg en begeleiding bij de permanente winteropvang",
+   "261015",
+   "Z",
+   "-vtttvv----vtv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Brede samenwerking voor hulpverlening en dagbesteding",
+   "261015",
+   "H",
+   "-vvvvvt----tvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "De Duurzame Warmte Delta",
+   "261015",
+   "K",
+   "-vvvvvt----tvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "De Europese vlag in de Rotterdamse raadszaal",
+   "261015",
+   "O",
+   "-tvtvtt----tvt-tvv",
+   "24x58x64x"
+  ],
+  [
+   "De Europese vlag in de Rotterdamse raadzaal",
+   "261015",
+   "O",
+   "-tvtvtt----tvt-tvv",
+   "24x58x64x"
+  ],
+  [
+   "De dokter is voor iedereen",
+   "261015",
+   "O",
+   "-vvvvvt----tvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "De haven geen crisis verwijderd van stilstand",
+   "261015",
+   "H",
+   "-vvvvvv----vvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Disclose! Divest! We will not stop, we will not rest",
+   "261015",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Disclose! Divest! We will not stop, we will not rest!",
+   "261015",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Documentatie, humane behandeling en remigratie",
+   "261015",
+   "O",
+   "-tttttv----ttt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Duidelijkheid over de laadpaalplicht",
+   "261015",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Een Rotterdams stadpaspoort: basisrechten voor ongedocumenteerde Rotterdammers",
+   "261015",
+   "O",
+   "-vvvvvt----tvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Een Rotterdams stadspaspoort basisrechten: voor ongedocumenteerde Rotterdammers",
+   "261015",
+   "O",
+   "-vvvvvt----tvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Een digitale voorsprong moet je behouden",
+   "261015",
+   "O",
+   "-vvvvvt----vvt-tvv",
+   "24x58x64x"
+  ],
+  [
+   "Een menukaart voor woningbouw in elke wijk",
+   "261015",
+   "R",
+   "-vvvvvv----vvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Een team, een loket",
+   "261015",
+   "O",
+   "-vtvtvv----vtv-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Een volgende (pantoffel)stap in je eigen wijk",
+   "261015",
+   "O",
+   "-vvvvvv----vvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Energietransitie voor iedere Rotterdammer",
+   "261015",
+   "K",
+   "-vvvtvt----vvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Europese lessen voor de Rotterdamse winteropvang",
+   "261015",
+   "O",
+   "-vvvvvt----tvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Financiële noodhulp voor Gaza",
+   "261015",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Gas erop tegen netcongestie",
+   "261015",
+   "O",
+   "-ttttvv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Geef de wijkraad een stem in de toekomst van Boulevard Zuid",
+   "261015",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Geef natuurherstel een plek in de verduurzaming van de haven",
+   "261015",
+   "G",
+   "-vtttvt----vtv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Geen VIP-behandeling voor verdedigers van lsraëls bezetting en geweld in Gaza",
+   "261015",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Geen Vipbehandeling voor verdedigers van Israëls bezetting en geweld in Gaza",
+   "261015",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Geen containerfile op de Maasvlakte",
+   "261015",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Geen gemeentelijke steun voor handel uit Israëls illegale nederzettingen",
+   "261015",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "24x58x64x92x"
+  ],
+  [
+   "Geen gemeentelijke steun voor handel uit lsraëls illegale nederzettingen",
+   "261015",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "24x58x64x92x"
+  ],
+  [
+   "Geen loket zonder vervolg",
+   "261015",
+   "O",
+   "-vvvvvt----tvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Geen mandaat, remigratie beter dan de straat",
+   "261015",
+   "O",
+   "-tttttv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Geen plafond zonder perspectief",
+   "261015",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Geen wapenbeurs in Rotterdam",
+   "261015",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Geen wapenbeurs in Rotterdam!",
+   "261015",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Graag of niet",
+   "261015",
+   "O",
+   "-tttttv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Help de haven van Gaza",
+   "261015",
+   "H",
+   "-vtttvv----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Het klimaatbeleid is uit balans",
+   "261015",
+   "K",
+   "-ttttvv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Hoge betaalbaarheid in Het Lage Land",
+   "261015",
+   "O",
+   "-vvvvvv----vvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Hoge betaalbaarheid in het lage land",
+   "261015",
+   "O",
+   "-vvvvvv----vvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Interculturele Communicatie is the key",
+   "261015",
+   "O",
+   "-vtvtvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Interculturele communicatie is the key",
+   "261015",
+   "O",
+   "-vtvtvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Laat met NAZA zien wat er in Gaza gebeurt",
+   "261015",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Maak ook een parkeerplan voor Het Lage Land",
+   "261015",
+   "G",
+   "-tvvtvv----vtt-tvt",
+   "24x58x64x"
+  ],
+  [
+   "Maak plaats, maak plaats, we hebben ongelofelijke haast: deel je huis",
+   "261015",
+   "O",
+   "-vvvvvt----vvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Maak plaats, maak plaats, we hebben ongelofelijke haast; deel je huis",
+   "261015",
+   "O",
+   "-vvvvvt----vvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Mag je als ongedocumenteerde ook veilig thuis zijn?",
+   "261015",
+   "O",
+   "-vvvvvt----tvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Meet de aanzuigende werking",
+   "261015",
+   "H",
+   "-ttttvv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Melders niet bestraffen",
+   "261015",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Naar de Raad!",
+   "261015",
+   "O",
+   "-vtvtvv----vtv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Neem de voedselstrategie op in het Klimaatactieplan",
+   "261015",
+   "K",
+   "-vtvvvt----tvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Niet alleen wonen, ook werken",
+   "261015",
+   "H",
+   "-tvvvvv----vvt-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Onafhankelijk onderzoek bestuurlijke verantwoordelijkheid THPM",
+   "261015",
+   "O",
+   "-vtvttv----vtt-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Onderzoek naar compensatie voor schade door de Suurhoffbrug",
+   "261015",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Ongedocumenteerde Rotterdammers in beeld",
+   "261015",
+   "O",
+   "-vvvvvt----tvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Ontmoetingspel voor jongeren in Het Lage Land",
+   "261015",
+   "O",
+   "-vtvtvt----vtv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Ontmoetingsplek voor jongeren in Het Lage Land",
+   "261015",
+   "O",
+   "-vtvtvt----vtv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Oost - West - Thuis (land van herkomst) - Best",
+   "261015",
+   "O",
+   "-tttttv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Oost- West- Thuis (land van herkomst)- Best",
+   "261015",
+   "O",
+   "-tttttv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Op weg naar herstel",
+   "261015",
+   "V",
+   "------------------",
+   ""
+  ],
+  [
+   "Participatie Beneluxplein",
+   "261015",
+   "O",
+   "-vvvvvv----tvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Rotterdam als gaststad voor de Raad van de Europese Unie",
+   "261015",
+   "O",
+   "-tvvvvt----tvt-tvv",
+   "24x58x64x92x"
+  ],
+  [
+   "Rotterdam doet mee met de rechtszaak voor het beschermen van ongedocumenteerde",
+   "261015",
+   "O",
+   "-vtvtvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Rotterdam doet mee met de rechtszaak voor het beschermen van ongedocumenteerden",
+   "261015",
+   "O",
+   "-vtvtvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Rotterdam helpt Gaza weer opbouwen",
+   "261015",
+   "R",
+   "-vtttvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Rotterdam herdenkt de Nakba",
+   "261015",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Rotterdammer niet de dupe",
+   "261015",
+   "O",
+   "-tttttv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Rotterdamse dak- en thuislozen niet verder in het nauw",
+   "261015",
+   "O",
+   "-vvvvvt----tvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Rotterdamse dak-en thuislozen niet verder in het nauw",
+   "261015",
+   "O",
+   "-vvvvvt----tvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Rotterdamse gemeenschappen betrekken bij ongewenst buitenlandse inmenging",
+   "261015",
+   "O",
+   "-vvvvtv----vvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Rotterdamse gemeenschappen betrekken bij ongewenste buitenlandse inmening",
+   "261015",
+   "O",
+   "-vvvvtv----vvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Rotterdamse volkshuisvesting per gebied zoals het hoort",
+   "261015",
+   "O",
+   "-tvvvvv----vvv-ttv",
+   "24x58x64x"
+  ],
+  [
+   "Rotterdamse zorg over grenzen heen",
+   "261015",
+   "Z",
+   "-vvvvvt----tvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Ruimte voor warmtegemeenschappen in het Rotterdamse warmteprogramma",
+   "261015",
+   "K",
+   "-vvvvvt----tvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Samen maken we zorgverleners de weg wijs",
+   "261015",
+   "V",
+   "-vvvvvt----tvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Samen sterk, ook over grenzen heen",
+   "261015",
+   "O",
+   "-vvvvtv----vvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Standaard parkeervergunning bij optopwoningen",
+   "261015",
+   "G",
+   "-vtttvv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Stop Winter Wonderland - geen permanente winteropvang",
+   "261015",
+   "O",
+   "-tttttv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Stop Winter Wonderland- géén permanente winteropvang",
+   "261015",
+   "O",
+   "-tttttv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Tijd voor de trein",
+   "261015",
+   "O",
+   "-vtvttv----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Van Brussel naar de Maas: inzicht in EU-subsidies",
+   "261015",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Verdichten met hulp van onze Digital Twin",
+   "261015",
+   "R",
+   "-vvvvvv----vvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Verslavingszorg in winteropvang",
+   "261015",
+   "Z",
+   "-vvvvvv----vvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Versterk de positie van staatloze mensen, erken Palestina",
+   "261015",
+   "O",
+   "-vttvvt----tvv-vtv",
+   "24x58x64x"
+  ],
+  [
+   "Versterking ontwikkeling energiegemeenschappen",
+   "261015",
+   "K",
+   "-vvvvvt----tvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Vreemdeling, maak je bekend",
+   "261015",
+   "O",
+   "-tttttv----vtt-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Waarborg de bescherming van onze medewerkers",
+   "261015",
+   "H",
+   "-vvvvvv----vvv-vvv",
+   "24x58x64x"
+  ],
+  [
+   "Waarde(n) vol partnerschap",
+   "261015",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Waarde(n)vol partnerschap",
+   "261015",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Zorg voor ongedocumenteerde",
+   "261015",
+   "Z",
+   "-vtttvt----ttv-vtt",
+   "24x58x64x"
+  ],
+  [
+   "Één team, één loket",
+   "261015",
+   "O",
+   "-vtvtvv----vtv-ttt",
+   "24x58x64x"
+  ],
+  [
+   "Moties c7b37179-f32c-475a-ad12-27a8505c32dd",
+   "261026",
+   "O",
+   "----v-------v-----",
+   "23x24x25x26x27x64x65x66x67x68x69x70x71x72x73x74x"
+  ],
+  [
+   "(On)Veilige straten eerst",
+   "261110",
+   "O",
+   "-tvvvtv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "(On)Veilige straten eerst!",
+   "261110",
+   "O",
+   "-tvvvtv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "6. Amendement A Geen blanco cheques",
+   "261110",
+   "O",
+   "-vtvtvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "6. Amendement B1 Sterke schouders? Eerlijke lasten!",
+   "261110",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "6. Amendement C1 Asielzoekers ondersteunen in plaats van criminaliseren!",
+   "261110",
+   "O",
+   "-vvvvvt----tvv-vtv",
+   "25x64x"
+  ],
+  [
+   "6. Amendement D Doe maar 150",
+   "261110",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "6. Amendement E Investeer in onze ouderen met gratis OV",
+   "261110",
+   "Z",
+   "-vtttvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "6. Amendement F Red de Energiebank",
+   "261110",
+   "K",
+   "------------------",
+   ""
+  ],
+  [
+   "6. Amendement G Zorg is een basisrecht: ook voor ongedocumenteerde mensen",
+   "261110",
+   "Z",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "6. Amendement H Kwijtschelding afvalstoffenheffing",
+   "261110",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Abortuszorg voor elke Rotterdammer",
+   "261110",
+   "Z",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Actieplan inburgering",
+   "261110",
+   "O",
+   "-tvvvvv----vvt-tvv",
+   "25x64x"
+  ],
+  [
+   "Behoud de zorgrestaurant!",
+   "261110",
+   "Z",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Behoud de zorgrestaurants!",
+   "261110",
+   "Z",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Behoud gratis OV ouderen 1",
+   "261110",
+   "Z",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Behoud gratis OV ouderen 2",
+   "261110",
+   "Z",
+   "------------------",
+   ""
+  ],
+  [
+   "Behouden anti- drugscampagne",
+   "261110",
+   "O",
+   "-ttvtvv----vtt-ttt",
+   "25x64x"
+  ],
+  [
+   "Behouden anti-drugscampagne",
+   "261110",
+   "O",
+   "-ttvtvv----vtt-ttt",
+   "25x64x"
+  ],
+  [
+   "Behouden handgeld stadsmariniers",
+   "261110",
+   "F",
+   "-ttvtvv----vtv-ttt",
+   "25x64x"
+  ],
+  [
+   "Bereik armoederegelingen vergroten via geloofsgemeenschappen",
+   "261110",
+   "Z",
+   "-vvvvvv----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Bescherm bestaand groen en volwassen bomen",
+   "261110",
+   "G",
+   "-vvvvvv----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Bescherm onze kinderen tegen criminele ronselaars",
+   "261110",
+   "Z",
+   "-vtttvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Bescherm onze kinderen tegen criminele ronselaars!",
+   "261110",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Bestrijd eenzaamheid, geef ouderen meer bezoekruimte",
+   "261110",
+   "Z",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Bezuinig niet op een schone straat",
+   "261110",
+   "F",
+   "-vtttvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Bezuinigen op stadsmariniers is bezuinigen op veiligheid",
+   "261110",
+   "F",
+   "-ttvtvv----vtv-ttt",
+   "25x64x"
+  ],
+  [
+   "Bezuinigingen op stadsmariniers is bezuinigingen op veiligheid",
+   "261110",
+   "O",
+   "-ttvtvv----vtv-ttt",
+   "25x64x"
+  ],
+  [
+   "Bied jongeren gelijke kansen",
+   "261110",
+   "O",
+   "-vvvvvt----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Bouwen in onze wijk? Dan iedereen rijk!",
+   "261110",
+   "R",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Breng het goedkopere RET-jaarabonnement terug!",
+   "261110",
+   "O",
+   "-vtttvt----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Communiceer met maatschappelijke initiatieven",
+   "261110",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Dierenwelzijn begint bij een dierenarts voor iedereen",
+   "261110",
+   "G",
+   "-vvtvvt----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Doe maar 150",
+   "261110",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Doorbouwfonds alleen gebruiken voor sociale huurwoningen",
+   "261110",
+   "R",
+   "-vtttvt----ttt-vtt",
+   "60v25x64x"
+  ],
+  [
+   "Echt betaalbaar OV voor Rotterdammers",
+   "261110",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Een basistarief voor een doorgaande reis",
+   "261110",
+   "O",
+   "-vtvtvv----vtv-ttt",
+   "25x64x"
+  ],
+  [
+   "Eén basistarief voor één doorgaande reis",
+   "261110",
+   "F",
+   "-vtvtvv----vtv-ttt",
+   "25x64x"
+  ],
+  [
+   "Geef Rotterdam in de toekomst ook investeringskracht",
+   "261110",
+   "O",
+   "-tvvvvv----vvt-tvv",
+   "25x64x"
+  ],
+  [
+   "Geef betaalbare woningbouw voorrang bij vertraging",
+   "261110",
+   "R",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Geef duidelijkheid over de toekomst van de West-Kruiskade",
+   "261110",
+   "O",
+   "-vtvtvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Geef sekswerkers zonder vast adres een briefadres",
+   "261110",
+   "H",
+   "-vvvvtv----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Geen appels met peren",
+   "261110",
+   "O",
+   "-vtvtvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Geen geldzorgen, maar kansen voor mbo'ers!",
+   "261110",
+   "Z",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Geen geldzorgen, maar kansen voor mbo-ers!",
+   "261110",
+   "Z",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Geen plannen over de wijk zonder de wijk",
+   "261110",
+   "K",
+   "-vvvvvv----vvv-vtv",
+   "25x64x"
+  ],
+  [
+   "Geen tweede postkantoor",
+   "261110",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Gemeentelijke panden voor Wonen Eerst",
+   "261110",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Gevolgen ambtelijke reorganisatie inzichtelijk",
+   "261110",
+   "O",
+   "-vvvvvv----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Goud voor Oud",
+   "261110",
+   "O",
+   "-vvvtvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Gratis openbaar vervoer voor ouderen met een laag inkomen",
+   "261110",
+   "Z",
+   "-vtttvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Haal het maximale uit DIG",
+   "261110",
+   "O",
+   "-vvvvvt----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Help Rotterdammers de winter door",
+   "261110",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Help dakloze geloofsgemeenschappen een dak te vinden",
+   "261110",
+   "O",
+   "-vvvvvv----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Het paard bepaalt zijn eigen vaart",
+   "261110",
+   "O",
+   "-vttttt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Het stadhuis is van iedere Rotterdammer",
+   "261110",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Hoeveel is substantieel?",
+   "261110",
+   "O",
+   "-vtvtvt----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Hulp terwijl je wacht",
+   "261110",
+   "O",
+   "-ttttvv----ttt-ttt",
+   "25x64x"
+  ],
+  [
+   "INGETROKKEN 6. Amendement F Red de Energiebank",
+   "261110",
+   "K",
+   "------------------",
+   ""
+  ],
+  [
+   "INGETROKKEN 6. Motie 08 Rotterdams geld, Rotterdams rendement",
+   "261110",
+   "F",
+   "------------------",
+   ""
+  ],
+  [
+   "INGETROKKEN 6. Motie 12A Behoud gratis OV ouderen 2",
+   "261110",
+   "Z",
+   "------------------",
+   ""
+  ],
+  [
+   "INGETROKKEN 6. Motie 53 Seksuele gezondheid mag niet wachten",
+   "261110",
+   "Z",
+   "------------------",
+   ""
+  ],
+  [
+   "INGETROKKEN 6. Motie 64 Stop met Freddy",
+   "261110",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "INGETROKKEN 6. Motie 97 Maak vroegsignalering persoonlijk",
+   "261110",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Iconische wijk met iconisch OV",
+   "261110",
+   "O",
+   "-tvvvvv----vvv-tvv",
+   "25x64x"
+  ],
+  [
+   "Investeer gemeentebreed in een sterke sociale basis",
+   "261110",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Investeer in onze ouderen met gratis OV",
+   "261110",
+   "Z",
+   "-vtttvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Inzet uitzonderingsmogelijkheid Energiewet bij netcongestie",
+   "261110",
+   "K",
+   "-ttttvv----vtt-ttt",
+   "25x64x"
+  ],
+  [
+   "Je moet het op zijn minst proberen",
+   "261110",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Kleine festivals, grote betekenis",
+   "261110",
+   "O",
+   "-vtvtvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Kom niet aan de politie!",
+   "261110",
+   "O",
+   "-tvvvvv----vvv-vvv",
+   "19x25x64x"
+  ],
+  [
+   "Kruisplein op de schop? Even de rem erop!",
+   "261110",
+   "O",
+   "-vtvtvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Kwijtschelding afvalstoffenheffing",
+   "261110",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Laat begeleiding van nieuwe leraren niet verdwijnen",
+   "261110",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Laat de zij- instroom niet opdrogen",
+   "261110",
+   "O",
+   "-vtvtvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Laat gebedshuizen niet in de kou staan",
+   "261110",
+   "O",
+   "-vtvtvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Laat inkomensondersteunende maatregelen meestijgen met de prijzen!",
+   "261110",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Laat kunstenaars niet in de kou zitten",
+   "261110",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Lachgas is geen kinderspel",
+   "261110",
+   "Z",
+   "-ttttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Maak budget voor dierenwelzijn zichtbaar in de dierenwelzijnsnota",
+   "261110",
+   "G",
+   "-vvtvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Maak de gevolgen van ambtelijke reorganisatie inzichtelijk",
+   "261110",
+   "O",
+   "-vvvvvv----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Maak diversiteit en inclusie de norm",
+   "261110",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Maak ruimte voor maatschappelijke parkeertarieven",
+   "261110",
+   "G",
+   "-vtvtvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Maak vroegsignalering persoonlijk",
+   "261110",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Media van en voor alle Rotterdammers",
+   "261110",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Meet wat de verkeersmaatregelen in de praktijk opleveren",
+   "261110",
+   "V",
+   "-vvvvvv----vvv-vtv",
+   "25x64x"
+  ],
+  [
+   "Meetbaar sneller vergunnen",
+   "261110",
+   "O",
+   "-ttttvv----vtt-ttt",
+   "25x64x"
+  ],
+  [
+   "Met nieuwe energie aan tafel (deel 2): en rap een beetje!",
+   "261110",
+   "K",
+   "-ttttvv----vtv-ttt",
+   "25x64x"
+  ],
+  [
+   "Minder regels, meer ruimte voor ondernemers",
+   "261110",
+   "H",
+   "-vtttvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Onderhoud waar het hardst nodig is",
+   "261110",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Onderhoud waar het het hardst nodig is",
+   "261110",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Ondermijningsmiddelen inzetten waar preventie begint",
+   "261110",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Onderzoek P+R voorzieningen",
+   "261110",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Onderzoek P+R- voorzieningen",
+   "261110",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Onderzoek naar gratis openbaar vervoer voor alle Rotterdammers",
+   "261110",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Onderzoek woningbouw mogelijkheden aan de randen van Rotterdam",
+   "261110",
+   "R",
+   "-vtttvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Onderzoek woningbouwmogelijkheden aan de randen van Rotterdam",
+   "261110",
+   "R",
+   "-vtttvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "One Big Beautiful Bicycle Bill",
+   "261110",
+   "O",
+   "-vvvvtt----tvv-tvv",
+   "25x64x"
+  ],
+  [
+   "Op naar de nul!",
+   "261110",
+   "O",
+   "-ttttvv----vtt-ttt",
+   "25x64x"
+  ],
+  [
+   "Pak foute incassobureaus aan!",
+   "261110",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Pilot voor aanjagers van voorzorgcirkels",
+   "261110",
+   "Z",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Publiek geld, concreet resultaat en grip voor Rotterdam",
+   "261110",
+   "F",
+   "-ttvtvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Red de Energiebank",
+   "261110",
+   "K",
+   "------------------",
+   ""
+  ],
+  [
+   "Relatietherapie werkt",
+   "261110",
+   "H",
+   "-vtvtvv----ttt-vtt",
+   "25x64x"
+  ],
+  [
+   "Rotterdam als European Capital of Democracy",
+   "261110",
+   "O",
+   "-tvtvvt----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Rotterdam geen wegwerp- stad",
+   "261110",
+   "V",
+   "-vvvvvt----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Rotterdam geen wegwerp-stad",
+   "261110",
+   "V",
+   "-vvvvvt----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Rotterdam herdenkt de Nakba, poging 2",
+   "261110",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Rotterdams geld, Rotterdams rendement",
+   "261110",
+   "F",
+   "------------------",
+   ""
+  ],
+  [
+   "Ruimte voor groen, oog voor veiligheid",
+   "261110",
+   "G",
+   "-vvvvvt----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Schaf de behandelkosten voor nadeelcompensatie af",
+   "261110",
+   "O",
+   "-vtvtvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Schipper mag ik overvaren, ja of nee?",
+   "261110",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Schoon voor je geld",
+   "261110",
+   "F",
+   "-vtttvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Seksuele gezondheid mag niet wachten",
+   "261110",
+   "K",
+   "------------------",
+   ""
+  ],
+  [
+   "Sluit aan bij Den Haag voor gratis OV voor minima",
+   "261110",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Sneller van leeg pand naar levendige straat",
+   "261110",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Starten en scalen naar een groene toekomst",
+   "261110",
+   "G",
+   "-tvvvvt----tvv-tvv",
+   "25x64x"
+  ],
+  [
+   "Steun buurten en wijken om hun sociale basis te organiseren",
+   "261110",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Stop met Freddy",
+   "261110",
+   "O",
+   "------------------",
+   ""
+  ],
+  [
+   "Structurele aanpak grootschalige afvaldumpingen",
+   "261110",
+   "O",
+   "-ttttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Studentenpsychologen in het MBO",
+   "261110",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Transparante netto kosten- batenanalyse migratie en opvang",
+   "261110",
+   "O",
+   "-tttttv----vtt-ttt",
+   "25x64x"
+  ],
+  [
+   "Transparante netto kosten-batenanalyse migratie en opvang",
+   "261110",
+   "O",
+   "-tttttv----vtt-ttt",
+   "25x64x"
+  ],
+  [
+   "Van lijntje naar liquidatie",
+   "261110",
+   "O",
+   "-vtvtvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Van signalen naar inzicht",
+   "261110",
+   "O",
+   "-vvvvvv----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Veilig naar de sportclub, gewoon zoals het hoort",
+   "261110",
+   "W",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Vergroot de bekendheid van huurrechten via wijkcampagnes",
+   "261110",
+   "W",
+   "-vtvtvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Verrijk de cirkel om het kind met kennis",
+   "261110",
+   "Z",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Versnelling van de CO2- reductie",
+   "261110",
+   "K",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Versnelling van de CO2-reductie",
+   "261110",
+   "K",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Versterk de ondersteuning van Rotterdammers met funderingsproblemen",
+   "261110",
+   "O",
+   "-vtttvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Voedselvisie niet alleen op papier",
+   "261110",
+   "O",
+   "-vvvvvt----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Volg het Jeugdoffensief",
+   "261110",
+   "Z",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Voor kunst en kerk",
+   "261110",
+   "O",
+   "-vvvvvv----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Weg met de kliklijn, vertrouwen in elkaar!",
+   "261110",
+   "V",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Werk begint in de wijk!",
+   "261110",
+   "H",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Wie je bent, mag niets kosten",
+   "261110",
+   "O",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Wijken verdienen dezelfde prioriteit",
+   "261110",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Zicht op een veilige weg naar huis",
+   "261110",
+   "V",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Zorg is een basisrecht: ook voor ongedocumenteerde mensen",
+   "261110",
+   "Z",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Abortuszorg waarborgen voor ongedocumenteerde mensen",
+   "261112",
+   "Z",
+   "-vtttvt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Bezuinig niet op docenten op Zuid!",
+   "261112",
+   "F",
+   "-vtvtvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Burgerberaad NPRZ over Wonen!",
+   "261112",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "De Meent in stappen autoluw",
+   "261112",
+   "V",
+   "-vvvvtt----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "De segmen-tering naar de nering zetten!",
+   "261112",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Een breder fietspad op de Middellandstraat",
+   "261112",
+   "V",
+   "-vvvvtv----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Eerst de proef evalueren, dan besluiten over de blauwe lijnen",
+   "261112",
+   "O",
+   "-vvtvtv----tvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Geef duidelijkheid over de toekomst van de West-Kruiskade",
+   "261112",
+   "O",
+   "-vtvtvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Geen plannen over de wijk zonder de wijk",
+   "261112",
+   "O",
+   "-vvvvvv----vvv-vtv",
+   "25x64x"
+  ],
+  [
+   "Geen tweede postkantoor",
+   "261112",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Het paard bepaalt zijn eigen vaart",
+   "261112",
+   "O",
+   "-vttttt----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Iconische wijk met iconisch OV",
+   "261112",
+   "O",
+   "-tvvvvv----vvv-tvv",
+   "25x64x"
+  ],
+  [
+   "Informele organisaties volwaardig partner",
+   "261112",
+   "O",
+   "-vvvvvv----vvv-vvv",
+   "25x64x"
+  ],
+  [
+   "Kruisplein op de schop? Even de rem erop!",
+   "261112",
+   "O",
+   "-vtvtvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Meet wat de verkeersmaatregelen in de praktijk opleveren",
+   "261112",
+   "V",
+   "-vvvvvv----vvv-vtv",
+   "25x64x"
+  ],
+  [
+   "Met nieuwe energie aan tafel (deel2): en rap een beetje!",
+   "261112",
+   "K",
+   "-ttttvv----vtv-ttt",
+   "25x64x"
+  ],
+  [
+   "Naar een NPRZ 2.0: Samen met Zuid brengen we Zuid vooruit",
+   "261112",
+   "O",
+   "-tvvvvv----tvv-tvv",
+   "25x64x"
+  ],
+  [
+   "Pijnverzachter 1",
+   "261112",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Pijnverzachter 2",
+   "261112",
+   "O",
+   "-vtttvv----ttv-vtt",
+   "25x64x"
+  ],
+  [
+   "Schaf de behandelkosten voor nadeelcompensatie af",
+   "261112",
+   "O",
+   "-vtvtvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Schipper mag ik overvaren, ja of nee",
+   "261112",
+   "O",
+   "-vtttvv----vtv-vtt",
+   "25x64x"
+  ],
+  [
+   "Stop energiearmoede",
+   "261112",
+   "K",
+   "-vvvvvv----vvv-vtv",
+   "25x64x"
+  ],
+  [
+   "Treurnis",
+   "261112",
+   "O",
+   "-vtttvv----vtt-vtt",
+   "25x64x"
+  ],
+  [
+   "Wie komt naar Zuid?",
+   "261112",
+   "O",
+   "-tttttv----vtt-ttt",
+   "25x64x"
+  ]
+ ],
+ "RAADS_T": {
+  "16": {
+   "nhv": "conform",
+   "bev": "Art. 8 Verordening (EU) 2024/1991 (NHV) - geen afname boomkroonbedekking",
+   "toel": "Behoud en versterking van de groene Parkhavenkade past bij de NHV-eis dat natuur langs de Maasoever niet verder afneemt; direct relevant voor de kap bij de Parkkade."
+  },
+  "69": {
+   "nhv": "conform",
+   "bev": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+   "toel": "De aanleg van een nieuw park vergroot het stedelijk ecosysteem, conform het NHV-hersteldoel voor steden."
+  },
+  "99": {
+   "nhv": "conform",
+   "bev": "Art. 8 Verordening (EU) 2024/1991 (NHV) - geen afname boomkroonbedekking",
+   "toel": "Meer bomen tegen hittestress vergroot de boomkroonbedekking en verkoeling, conform de NHV-doelen."
+  },
+  "100": {
+   "nhv": "conform",
+   "bev": "Art. 8 Verordening (EU) 2024/1991 (NHV) - geen afname boomkroonbedekking",
+   "toel": "Behoud van het bomenaantal sluit direct aan op de NHV-eis dat de boomkroonbedekking in de stad niet verder afneemt."
+  },
+  "119": {
+   "nhv": "conform",
+   "bev": "Art. 8 Verordening (EU) 2024/1991 (NHV) - geen afname boomkroonbedekking",
+   "toel": "Bredere boomspiegels geven bomen meer wortelruimte en een betere overlevingskans, conform de NHV-doelen voor gezonde stadsbomen."
+  },
+  "128": {
+   "nhv": "conform",
+   "bev": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+   "toel": "Geveltuinen vergroenen de straat op kleine schaal en voeden bestuivers, in lijn met het NHV-hersteldoel voor stedelijke ecosystemen."
+  },
+  "129": {
+   "rn": "voor",
+   "rnm": "Meer bloei en minder maaien versterken de stadsnatuur, bijen en bestuivers, in lijn met de doelen van Stichting Rotterdam Natuurlijk!",
+   "nhv": "conform",
+   "bev": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+   "toel": "De NHV gebiedt dat natuur in steden niet verder afneemt en de boomkroonbedekking tot 2030 niet kleiner wordt; bloemrijk maaibeheer vergroot het voedsel voor bestuivers, waarvan de aantallen vanaf 2030 moeten toenemen.",
+   "ind": "T. de Haan (D66) en M.Y. Morkoç (PRO)",
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "Portefeuillehouder Biesheuvel (Klimaat, Circulair en Buitenruimte) houdt de motie aan om het effect van aangepast maaibeheer in de praktijk af te wachten."
+   },
+   "bron": "https://gemeenteraad.rotterdam.nl/Reports/Item/63a589b4-6718-4942-9e75-faaae4a7c136",
+   "bronlabel": "RIS Rotterdam (iBabs, besluit 26bb001803)"
+  },
+  "183": {
+   "rn": null,
+   "rnm": null,
+   "nhv": "neutraal",
+   "bev": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+   "toel": "Motie over de volgorde van bouwen en slopen in het Sportdorp (Zuid); voorkomt dat er tijdelijk groen en gebouwen verdwijnen zonder vervanging, maar borgt groen niet expliciet.",
+   "ind": null,
+   "college": null,
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-11-juni-2026/",
+   "bronlabel": "Persberichten Rotterdam, besluiten 11-6-2026"
+  },
+  "429": {
+   "rn": "tegen",
+   "rnm": "Stichting Rotterdam Natuurlijk! signaleert dat bouwprojecten in Rotterdam vaak 'met te weinig oog voor groen' verdichten en dat het areaal openbaar groen niet stadsbreed netto gemeten kan worden. Verdichting zonder harde groenborging wijst de stichting af.",
+   "nhv": "neutraal",
+   "bev": "Art. 8 Verordening (EU) 2024/1991 (NHV) - geen afname boomkroonbedekking in steden",
+   "toel": "Verdichting is onder de NHV alleen conform als de boomkroonbedekking en de stedelijke natuur niet afnemen. De motie borgt dit niet expliciet; de conformiteit volgt uit het omgevingsplan per wijk.",
+   "ind": null,
+   "college": null,
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-15-oktober-2026/",
+   "bronlabel": "Persberichten Rotterdam, besluiten 15-10-2026"
+  },
+  "463": {
+   "rn": null,
+   "rnm": null,
+   "nhv": "conform",
+   "bev": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+   "toel": "Een voedselstrategie met lokale, plantaardige productie vermindert landgebruik en klimaatimpact en ondersteunt de klimaat- en natuurdoelen die de NHV voor steden en landbouwgebieden stelt.",
+   "ind": null,
+   "college": null,
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-15-oktober-2026/",
+   "bronlabel": "Persberichten Rotterdam, besluiten 15-10-2026"
+  },
+  "525": {
+   "nhv": "conform",
+   "bev": "Art. 8 Verordening (EU) 2024/1991 (NHV) - geen afname boomkroonbedekking",
+   "toel": "Bescherming van volwassen bomen en bestaand groen bij gebiedsontwikkelingen is conform de NHV-doelen van geen afname van groen en boomkroonbedekking; de motie noemt expliciet methodieken zoals i-Tree."
+  }
+ },
+ "RAADS_C": [
+  {
+   "id": "p2",
+   "titel": "Motie: Rotterdam, stad van de kleine mantelmeeuw (Nota Dierenwelzijn)",
+   "datum": "2025-10-16",
+   "onderwerp": "Natuur",
+   "indieners": "M.Y. Morkoç ea (fractie GroenLinks, raadsperiode 2022-2026)",
+   "uitslag": "Aangenomen",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "nhv": {
+    "status": "conform",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "Het benoemen van de officiële stadsvogel in gemeentelijke kanalen versterkt de aandacht voor het stedelijk ecosysteem (haven, Maas, daken), passend bij het NHV-hersteldoel voor steden."
+   },
+   "bron": "https://gemeenteraad.rotterdam.nl/Reports/Item/b827e529-3e85-473f-81eb-c1b722d112fe",
+   "bronLabel": "RIS Rotterdam (iBabs, besluit 25bb007570)"
+  },
+  {
+   "id": "p3",
+   "titel": "Grondexploitatie Zonnepark Oranjeheuvel geopend",
+   "datum": "2026-01-29",
+   "onderwerp": "Energie",
+   "indieners": "College van B&W (raadsvoorstel)",
+   "uitslag": "Geopend",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "B&W leggen de raad de opening van de grondexploitatie voor, als start van de realisatie van het zonnepark."
+   },
+   "nhv": {
+    "status": "neutraal",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "Zonnepark op een bestaand terrein: het netto effect op de boomkroonbedekking en stedelijke natuur is in het besluit niet gerapporteerd; conformiteit volgt uit omgevingsplan en herstelmaatregelen."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-29-januari-2026/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 29-1-2026"
+  },
+  {
+   "id": "p4",
+   "titel": "Herstelbesluit bestemmingsplan Parkhaven: 650 woningen in acht woontorens bij de Euromast",
+   "datum": "2025-12-04",
+   "onderwerp": "Ruimtelijke ontwikkeling",
+   "indieners": "Raad van de gemeente Rotterdam, na de tussenuitspraak van de Raad van State (9 juli 2025)",
+   "uitslag": "Vastgesteld",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "rn": "tegen",
+   "rnMotivatie": "Stichting Rotterdam Natuurlijk! voerde beroep tegen het plan: bij Parkhaven 19 verdwijnen volgens de kapvergunning 159 bomen en 550 m2 bosplantsoen. De stichting strijdt al jaren tegen het verlies van volwassen bomen zonder geborgde, gelijkwaardige herplant.",
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "Raad en college herstellen het plan conform de eisen van de Raad van State, waaronder borging van de hoogwaardige groene inrichting van de kade, de oever en de omgeving van de Euromast."
+   },
+   "nhv": {
+    "status": "strijdig",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - geen afname boomkroonbedekking in steden",
+    "toelichting": "De kap van 159 bomen en 550 m2 bosplantsoen bij Parkhaven 19 verkleent de boomkroonbedekking in het stedelijk gebied. Wel is een herplantplicht van minimaal 236 bomen vastgelegd (voorschriften Opa 5.1.1), maar die bestaat vooral uit kleinere boomklassen: volgroeid wordt het oude kroonniveau naar verwachting niet gehaald; het niet-verslechteringsbeginsel uit de NHV is niet expliciet getoetst."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-4-december-2025/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 4-12-2025"
+  },
+  {
+   "id": "p8",
+   "titel": "Toekomstvisie Groene Waterstad 2050 'Rotterdam gaat voor groen' en Vuistregels voor Groen & Water",
+   "datum": "2025-12-04",
+   "onderwerp": "Groen",
+   "indieners": "College van B&W (raadsvoorstel)",
+   "uitslag": "Vastgesteld",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "B&W leggen de raad de toekomstvisie voor groen en water in 2050 voor, met vuistregels die bij nieuwe plannen leiden voor hoeveel groen en water een gebied minimaal krijgt."
+   },
+   "nhv": {
+    "status": "conform",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "De visie zet in op een robuuste groen- en waterstructuur en vuistregels die groen in nieuwe ontwikkelingen borgen; daarmee ondersteunt zij het NHV-hersteldoel voor stedelijke ecosystemen en het beginsel dat de boomkroonbedekking niet verder afneemt."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-4-december-2025/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 4-12-2025"
+  },
+  {
+   "id": "p9",
+   "titel": "Motie: Bescherm Rotterdamse bomen (onderzoek kapvergunning voor particulieren)",
+   "datum": "2020-12-17",
+   "onderwerp": "Bomen",
+   "indieners": "GroenLinks, D66, ChristenUnie en SGP",
+   "uitslag": "Aangenomen",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "nhv": {
+    "status": "conform",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - geen afname boomkroonbedekking in steden",
+    "toelichting": "Sinds 2012 kunnen particulieren bomen op eigen grond zonder vergunning kappen. De aangenomen motie laat B&W onderzoeken of de kapvergunning voor particulieren terugkeert; betere bescherming van bomen sluit aan bij het NHV-doel dat de boomkroonbedekking in steden niet verder afneemt. Aanleiding was de kap van een 180 jaar oude rode beuk in Kralingen."
+   },
+   "bron": "https://www.desteronline.nl/motie-bescherm-rotterdamse-bomen-aangenomen/",
+   "bronLabel": "De Ster Online (motie aangenomen 17-12-2020)"
+  },
+  {
+   "id": "p10",
+   "titel": "Wijzigingsbesluit bestemmingsplan Merwe-Vierhavens (M4H)",
+   "datum": "2026-06-11",
+   "onderwerp": "Ruimtelijke ontwikkeling",
+   "indieners": "College van B&W (wijzigingsbesluit)",
+   "uitslag": "Vastgesteld",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "B&W leggen de raad het wijzigingsbesluit voor het bestemmingsplan Merwe-Vierhavens voor, als stap in de transitie van havengebied naar gemengd werk- en woongebied."
+   },
+   "nhv": {
+    "status": "neutraal",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "Transitie van havengebied naar woon-werkgebied; het netto-effect op de boomkroonbedekking en stedelijke natuur is in het besluit niet gerapporteerd. Groenborging volgt uit latere planstappen per deelgebied."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-11-juni-2026/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 11-6-2026"
+  },
+  {
+   "id": "p11",
+   "titel": "Ambitiedocument Stadiondriehoek (ontwikkeling rond De Kuip na vernietiging Feyenoord City)",
+   "datum": "2026-06-11",
+   "onderwerp": "Ruimtelijke ontwikkeling",
+   "indieners": "College van B&W (raadsvoorstel)",
+   "uitslag": "Vastgesteld",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "B&W leggen de raad het ambitiedocument voor de Stadiondriehoek voor, het gebied rond De Kuip dat na de vernietiging van bestemmingsplan Feyenoord City opnieuw wordt opgepakt."
+   },
+   "nhv": {
+    "status": "neutraal",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "Ambitiedocument zonder concrete bouwplannen of groencijfers; de effecten op groen en boomkroonbedekking volgen in latere planstappen en bestemmingsplannen."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-11-juni-2026/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 11-6-2026"
+  },
+  {
+   "id": "p12",
+   "titel": "Bestemmingsplan Rosestraat vastgesteld",
+   "datum": "2026-06-11",
+   "onderwerp": "Ruimtelijke ontwikkeling",
+   "indieners": "College van B&W (raadsvoorstel)",
+   "uitslag": "Vastgesteld",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "B&W leggen de raad het bestemmingsplan Rosestraat voor."
+   },
+   "nhv": {
+    "status": "neutraal",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "Ruimtelijk plan zonder gerapporteerde effecten op boomkroonbedekking of stedelijke natuur; toetsing aan de NHV volgt per omgevingsvergunning."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-11-juni-2026/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 11-6-2026"
+  },
+  {
+   "id": "p13",
+   "titel": "Projectambitiedocument Aarhof en Imkerstraat Zevenkamp (met motie Meer woningen in Zevenkamp)",
+   "datum": "2026-06-11",
+   "onderwerp": "Wonen",
+   "indieners": "College van B&W (raadsvoorstel)",
+   "uitslag": "Vastgesteld",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "B&W leggen de raad het projectambitiedocument voor Aarhof en Imkerstraat voor; de raad nam hierbij de motie 'Meer woningen in Zevenkamp' aan."
+   },
+   "nhv": {
+    "status": "neutraal",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "Woonbouwopgave in Zevenkamp; het netto-effect op groen en boomkroonbedekking is in het besluit niet gerapporteerd."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-11-juni-2026/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 11-6-2026"
+  },
+  {
+   "id": "p15",
+   "titel": "Omgevingsplan Rotterdam gewijzigd ten behoeve van project Robbennoordplein",
+   "datum": "2026-09-10",
+   "onderwerp": "Ruimtelijke ontwikkeling",
+   "indieners": "College van B&W (raadsvoorstel)",
+   "uitslag": "Vastgesteld",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "B&W leggen de raad de wijziging van het omgevingsplan voor het project Robbennoordplein voor."
+   },
+   "nhv": {
+    "status": "neutraal",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "Omgevingsplanwijziging voor woningbouw; het netto-effect op boomkroonbedekking en stedelijke natuur is in het besluit niet gerapporteerd."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-10-september-2026/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 10-9-2026"
+  },
+  {
+   "id": "p16",
+   "titel": "Initiatiefvoorstel: Visie op een gezonde voedselomgeving in Rotterdam",
+   "datum": "2026-09-10",
+   "onderwerp": "Voedsel",
+   "indieners": "K. Kockelkoren en D. de Bruijn (initiatiefvoorstel)",
+   "uitslag": "Aangenomen",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "nhv": {
+    "status": "neutraal",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "Het initiatiefvoorstel richt zich op een gezonde voedselomgeving en minder reclame voor ongezond voedsel; de directe effecten op groen, bomen en de NHV-doelen zijn beperkt en niet gerapporteerd."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-10-september-2026/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 10-9-2026"
+  },
+  {
+   "id": "p7",
+   "titel": "Omgevingsplan Rotterdam gewijzigd, ten behoeve van Bedrijventerrein Hoeksebaan",
+   "datum": "2026-10-15",
+   "onderwerp": "Ruimtelijke ontwikkeling",
+   "indieners": "College van B&W (voorstel, incl. welstandsparagraaf)",
+   "uitslag": "Vastgesteld",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "B&W leggen de raad de omgevingsplanwijziging voor om de realisatie van het bedrijventerrein mogelijk te maken."
+   },
+   "nhv": {
+    "status": "neutraal",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "Verharding voor een bedrijventerrein; het netto effect op de boomkroonbedekking en stedelijke natuur is in het besluit niet gerapporteerd."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-15-oktober-2026/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 15-10-2026"
+  },
+  {
+   "id": "p17",
+   "titel": "Partiële herziening Omgevingsvisie Rotterdam en Gebiedsuitwerking Oostflank (30.000 woningen, Derde Stadsbrug, volkstuinen De Esch)",
+   "datum": "2023-12-21",
+   "onderwerp": "Ruimtelijke ontwikkeling",
+   "indieners": "College van B&W (raadsvoorstel 23bb007325)",
+   "uitslag": "Vastgesteld",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "B&W leggen de raad de eerste herziening van de Omgevingsvisie Rotterdam met de Gebiedsuitwerking Oostflank voor: 30.000 woningen in het gebied rond De Esch, Nesselande en Prins Alexander, plus de Derde Stadsbrug."
+   },
+   "nhv": {
+    "status": "strijdig",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "In de gebiedsuitwerking verdwijnen de volkstuincomplexen ATV Kweeklust en ATV Ommoord (De Esch) over tien jaar voor woningbouw en sportvelden; VTV De Venhoeve blijft na zienswijzen en de motie 'Viva la Volkstuin' gehandhaafd, maar wordt kleiner. Verlies van volkstuinen is netto verlies van stedelijk groen en strijdig met de NHV-hersteldoelen; over de totale groenbalans van het gebied rapporteert het besluit niet af."
+   },
+   "bron": "https://www.vandaagenmorgen.nl/nieuws/10357/besluiten-gemeenteraad-21-december-derde-stadsbrug-visie-volkstuinen-grondwet-artikel-1-oosterflank",
+   "bronLabel": "Vandaagenmorgen, besluiten raad 21-12-2023"
+  },
+  {
+   "id": "p18",
+   "titel": "Visie Volkstuinen 'Meer groen voor meer Rotterdammers' (met moties over wachtlijsten en tuintjes)",
+   "datum": "2023-12-21",
+   "onderwerp": "Groen",
+   "indieners": "College van B&W (raadsvoorstel)",
+   "uitslag": "Vastgesteld",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "B&W leggen de raad de volkstuinenvisie 'Meer groen voor meer Rotterdammers' voor; de raad nam hierbij de moties 'Ik heb een tuintje in mijn organisatie' en 'Wachtlijst-tuineren - alvast een zaadje planten' aan."
+   },
+   "nhv": {
+    "status": "conform",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "De visie zet in op behoud en uitbreiding van volkstuinen als stedelijk groen en rekent wachtlijsten af; dat sluit aan op de NHV-doelstelling van geen nettoverlies en herstel van stedelijke groene ecosystemen."
+   },
+   "bron": "https://www.vandaagenmorgen.nl/nieuws/10357/besluiten-gemeenteraad-21-december-derde-stadsbrug-visie-volkstuinen-grondwet-artikel-1-oosterflank",
+   "bronLabel": "Vandaagenmorgen, besluiten raad 21-12-2023"
+  },
+  {
+   "id": "p19",
+   "titel": "Bestemmingsplan Pompenburg vastgesteld (met grondexploitatie en moties over geluid en veiligheid)",
+   "datum": "2026-02-26",
+   "onderwerp": "Wonen",
+   "indieners": "College van B&W (raadsvoorstel 26bb001075, herziene versie)",
+   "uitslag": "Vastgesteld",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "college": {
+    "standpunt": "voor",
+    "toelichting": "B&W leggen de raad het herziene bestemmingsplan Pompenburg voor: de gebiedsontwikkeling tussen Hofplein/Hofbogen en Goudsesingel met ruim 1.100 woningen. In de commissie en de subcommissie bestemmingsplannen zijn 21 zienswijzen behandeld en hebben 7 insprekers zich uitgesproken; de raad nam hierbij moties aan over informatiedeling, geluidsisolatie en verkeersveiligheid (Stroveer)."
+   },
+   "nhv": {
+    "status": "neutraal",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "Verdichting in bestaand stedelijk gebied; het netto-effect op groen en boomkroonbedekking is in het besluit niet gerapporteerd. Over de bekende Pompenburgplataan is eerder (raad 20-2-2025) een aparte motie 'De Pompenburgplataan' aangenomen."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-26-februari-2026/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 26-2-2026"
+  },
+  {
+   "id": "p20",
+   "titel": "Burgerinitiatief Lloydpark: maak van het Lloyd Multiplein een stadspark",
+   "datum": "2022-09-29",
+   "onderwerp": "Groen",
+   "indieners": "Bewonersinitiatief Lloydpark (met steun van Stichting Rotterdam Natuurlijk!)",
+   "uitslag": "In behandeling genomen",
+   "stemverdelingBekend": false,
+   "partijStandpunt": {},
+   "rn": "voor",
+   "rnMotivatie": "Stichting Rotterdam Natuurlijk! steunt het burgerinitiatief: op de verstene asfaltvlakte van het Lloyd Multiplein (de voormalige zwembadlocatie, wijk Rotterdam-Lloyd) moet een stadspark komen met bomen, een vijver, perken en bloemen, met ruimte voor culturele evenementen zoals de Parade. De initiatiefnemers overhandigden op 14 september 2022 ruim 200 handtekeningen aan de commissie Bouwen, Wonen en Buitenruimte; op 29 september 2022 nam de raad het burgerinitiatief (verzoek 22bb005883, beleidsveld Buitenruimte) in behandeling.",
+   "nhv": {
+    "status": "conform",
+    "bepaling": "Art. 8 Verordening (EU) 2024/1991 (NHV) - stedelijke ecosystemen",
+    "toelichting": "Een nieuw stadspark op het Lloyd Multiplein voegt bomen en groen toe in een dichtbebouwde, verstene omgeving (Lloydkwartier) en sluit aan op de NHV-doelen van herstel van stedelijke ecosystemen en geen nettoverlies van boomkroonbedekking. Laatste stand: in het afdoeningsvoorstel van wethouder Zeegers (commissie BWB, 27 maart 2024) acht het college het burgerinitiatief niet uitvoerbaar; het plan dient sindsdien als inspiratiedocument, onder meer bij het onderzoek naar nieuwe kermislocaties."
+   },
+   "bron": "https://persberichtenrotterdam.nl/persberichten/besluiten-gemeenteraadsvergadering-29-september-2022/",
+   "bronLabel": "Persberichten Rotterdam, besluiten 29-9-2022"
+  }
+ ]
+}

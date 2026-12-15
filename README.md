@@ -4,12 +4,33 @@ Interactief dashboard over hoe de Rotterdamse gemeenteraad en het college van bu
 
 ## Inhoud van deze repository
 
-| Bestand | Beschrijving |
-| --- | --- |
-| `dashboard.html` | Complete standalone-versie. Te openen in elke moderne browser, geen installatie nodig. Self-contained: React, grafieken en stijlen zitten erin verwerkt. |
-| `RotterdamGroenDashboard.tsx` | Hetzelfde dashboard als React-component (TypeScript) voor wie het wil integreren in een eigen React-app. |
-| `laad-raadsdata.py` | Datapijplijn: haalt moties en individuele stemmen op uit de OpenBesluitvorming API en zet ze om naar de datastructuur van het dashboard. Optie `--offline` hergebruikt een bestaande snapshot. |
-| `compensatiemodel-controle.py` | Controle op de boomcompensatie-scenario's die in het dashboard staan. |
+| Bestand/map                    | Beschrijving                                                                                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `app/`                         | **De React-app (aanbevolen):** Vite + React 18 + TypeScript + Tailwind. Bouwt naar statische bestanden voor GitHub Pages. Zie `app/README.md` en `DEPLOYMENT.md`.  |
+| `app/src/data/*.json`          | De "database" van het dashboard: raadsdata, partijen, bomen, kaartgeometrie, meldingen, uitspraken en configuratie. Wordt periodiek ververst door de datapijplijn. |
+| `dashboard.html`               | Legacy standalone-versie (één bestand, geen installatie). Blijft beschikbaar als fallback.                                                                         |
+| `RotterdamGroenDashboard.tsx`  | Legacy React-component (één bestand, alle data inline). Bron van de migratie naar `app/`.                                                                          |
+| `tools/extract-data.mjs`       | Eénmalig migratiescript: haalde de 56 dataconstanten uit `RotterdamGroenDashboard.tsx` en schreef ze naar `app/src/data/*.json`.                                   |
+| `laad-raadsdata.py`            | Datapijplijn: haalt moties en individuele stemmen op uit de OpenBesluitvorming API. Optie `--offline` hergebruikt een bestaande snapshot.                          |
+| `compensatiemodel-controle.py` | Controle op de boomcompensatie-scenario's die in het dashboard staan.                                                                                              |
+
+## De React-app draaien
+
+```bash
+cd app
+npm install
+npm run dev        # http://localhost:5173/groendashboard/
+npm run build      # productie-build naar app/dist (tsc + vite)
+npm run preview    # bekijk de productie-build lokaal
+```
+
+### Publiceren op GitHub Pages
+
+Automatisch via de workflow in `.github/workflows/deploy.yml`: bij elke push naar `main` wordt `app/dist` gebouwd en gepubliceerd op `https://rotterdam-natuurlijk.github.io/groendashboard/`. Zet in de repo-instellingen **Settings → Pages → Source: GitHub Actions**. Zie `DEPLOYMENT.md` voor details en alternatieven.
+
+### Data verversen
+
+De JSON-bestanden in `app/src/data/` zijn de enige databron van de app. Op termijn schrijft `laad-raadsdata.py` deze bestanden direct (in plaats van de TSX); tot die tijd zijn ze een momentopname die handmatig wordt bijgewerkt.
 
 ## Dashboard gebruiken
 
@@ -27,7 +48,8 @@ Zet `dashboard.html` op je eigen webserver en embed het:
   width="100%"
   height="900"
   style="border:0"
-  title="Stemgedrag- en Groen Dashboard Rotterdam">
+  title="Stemgedrag- en Groen Dashboard Rotterdam"
+>
 </iframe>
 ```
 
@@ -40,6 +62,7 @@ Kopieer `RotterdamGroenDashboard.tsx` naar je React-project (TypeScript, React 1
 ## Data en bronnen
 
 **Automatisch opgehaald (live):**
+
 - Rotterdamse moties, voorstellen en individuele stemmen: OpenBesluitvorming (Open State Foundation, CC0), geraadpleegd via de export-API voor gemeente Rotterdam.
 - Bomenregister gemeente Rotterdam (ArcGIS, circa 194.000 geregistreerde bomen).
 - Kapvergunningen voor openbare bomen (ArcGIS FeatureServer, incl. locaties).
@@ -47,6 +70,7 @@ Kopieer `RotterdamGroenDashboard.tsx` naar je React-project (TypeScript, React 1
 **Dagelijks vernieuwd:** de raadsdata wordt elke werkdag om 08:00 uur Nederlandse tijd ververst met `laad-raadsdata.py`. Het dashboard toont de datum en tijd van de laatste actualisatie.
 
 **Vaste bronnen met datum van meting:**
+
 - Jaarlijkse bomenbalans gemeente Rotterdam (2024: +536; 2025: +1.155).
 - Verleende kapvergunningen uit officiële gemeentebladpublicaties.
 - Klimaateffectatlas: bomen per buurt (meting april 2025).
@@ -55,6 +79,7 @@ Kopieer `RotterdamGroenDashboard.tsx` naar je React-project (TypeScript, React 1
 - Natuurherstelverordening (Verordening (EU) 2024/1991): [Cobra Groeninzicht](https://cobra-groeninzicht.nl/producten/natuurherstelverordening/) en de [kaartviewer](https://kaartviewers.cobra360.nl/natuurherstelverordening/).
 
 **Handmatig gecureerd (met bron per punt):**
+
 - Standaarden van Stichting Rotterdam Natuurlijk!, partijstandpunten en NHV-conformiteit per voorstel.
 - 28 juridische uitspraken (Raad van State en rechtbank) inclusief de vier gepubliceerde zaken waarin Stichting Rotterdam Natuurlijk! partij was, plus een apart blok voor de lopende procedure rond de kapvergunning Parkhaven 19.
 - Bomenspotter-meldingen (de site heeft geen openbare API, dus dit is een handmatig bij te werken lijst). Burgermeldingen kunnen via [bomenspotter.nl](https://bomenspotter.nl/).

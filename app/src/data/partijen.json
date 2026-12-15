@@ -1,0 +1,44 @@
+{
+ "PARTIJKLEUR": {
+  "PRO": "#cc3344",
+  "Leefbaar Rotterdam": "#e0a200",
+  "D66": "#0e90b0",
+  "VVD": "#16437c",
+  "DENK": "#00a3a3",
+  "FVD": "#8f1d21",
+  "CDA": "#349b4b",
+  "Partij voor de Dieren": "#2f7d32",
+  "Volt": "#6f42c1",
+  "50PLUS": "#b04a8f",
+  "ChristenUnie": "#0a7d41",
+  "SP": "#e2001a",
+  "BIJ1": "#d9a400",
+  "GroenLinks": "#46ac2e",
+  "PvdA": "#c8102e",
+  "Groep De Jong": "#8a6d3b",
+  "Groep Van der Velden": "#9467bd",
+  "Groep Verkoelen": "#17a2b8"
+ },
+ "ZETELS": {
+  "PRO": 11,
+  "Leefbaar Rotterdam": 11,
+  "D66": 5,
+  "VVD": 5,
+  "DENK": 4,
+  "FVD": 2,
+  "CDA": 1,
+  "Partij voor de Dieren": 1,
+  "Volt": 1,
+  "50PLUS": 1,
+  "ChristenUnie": 1,
+  "SP": 1,
+  "BIJ1": 1
+ },
+ "COALITIE": [
+  "PRO",
+  "D66",
+  "VVD",
+  "CDA",
+  "Volt"
+ ]
+}
