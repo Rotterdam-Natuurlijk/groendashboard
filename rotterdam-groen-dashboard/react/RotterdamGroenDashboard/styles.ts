@@ -101,5 +101,6 @@ const CSS = `.rgd-root {
 
 @media (max-width: 640px) {.rgd-root .vote-row { grid-template-columns: 14px 1fr; grid-auto-rows: auto; }.rgd-root .motion-head { flex-direction: column; }.rgd-root .site-header h1 { font-size: 1.4rem; }
 }
+.rgd-root .arcgis-bars { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }.rgd-root .arcgis-bar-kop { font-size: 0.8rem; color: var(--zacht); margin-bottom: 2px; }.rgd-root .arcgis-bar-rij { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }.rgd-root .arcgis-bar-jaar { width: 38px; text-align: right; color: var(--zacht); }.rgd-root .arcgis-bar-track { flex: 1; height: 12px; background: #1c2a23; border-radius: 3px; overflow: hidden; }.rgd-root .arcgis-bar-fill { display: block; height: 100%; background: #4da3ff; border-radius: 3px; }.rgd-root .arcgis-bar-waarde { width: 56px; font-weight: 600; }
 `;
 export default CSS;

@@ -296,6 +296,18 @@
     const bronBox = $("#bomen-bronnen");
     bronBox.innerHTML = b.jaren.map(j => `<div class="bron-rij"><strong>${j.jaar}</strong> — geplant: ${j.aanplant ? fmt(j.aanplant) : "—"}, gekapt/geroiod: ${j.kap ? fmt(j.kap) : "—"}${j.kapVergunningen ? ` (kapvergunningen: ${fmt(j.kapVergunningen)} beschikkingen)` : ""}, bomen in beheer (einde jaar): ${j.totaalBeheer ? fmt(j.totaalBeheer) : "—"}, netto: ${j.netto !== null ? (j.netto >= 0 ? "+" : "") + fmt(j.netto) : "—"}<br><span class="bron-klein">${esc(j.bron)}</span></div>`).join("");
 
+    const ag = b.arcgis;
+    if (ag) {
+      const agBox = $("#bomen-arcgis");
+      const maxJaar = Math.max(...Object.values(ag.perAanlegjaar));
+      const bars = Object.entries(ag.perAanlegjaar).map(([j, n]) => {
+        const pct = Math.round((n / maxJaar) * 100);
+        return `<div class="arcgis-bar-rij"><span class="arcgis-bar-jaar">${j}</span><span class="arcgis-bar-track"><span class="arcgis-bar-fill" style="width:${pct}%"></span></span><span class="arcgis-bar-waarde">${fmt(n)}</span></div>`;
+      }).join("");
+      agBox.innerHTML = `<div class="bron-rij"><strong>Live ArcGIS-bomenlaag</strong> (${esc(ag.bron)}): <strong>${fmt(ag.aanwezigRecords)}</strong> boomrecords AANWEZIG; per beheerder: ${Object.entries(ag.perBeheerder).map(([k, v]) => `${esc(k)} ${fmt(v)}`).join(", ")}; ${fmt(ag.nietAanwezigRecords)} records 'niet aanwezig' (historisch). Per boom raadpleegbaar via <a href="https://www.gis.rotterdam.nl" target="_blank" rel="noopener">GisWeb</a>; open data via de <a href="${esc(ag.mapserver)}" target="_blank" rel="noopener">MapServer-laag</a>.<br><span class="bron-klein">${esc(ag.kanttekening)}</span><br><span class="bron-klein">${esc(ag.kapvergunningen)}</span></div>
+      <div class="arcgis-bars"><div class="arcgis-bar-kop">Aanwezige bomen per AANLEGJAAR, live uit ArcGIS (2021-2026)</div>${bars}</div>`;
+    }
+
     const g = $("#nhv-gauge");
     g.innerHTML = "";
     Charts.gauge(g, 1, "2024 = nulmeting", "NHV art. 8: ≥ 100 t/m 2030, > 100 vanaf 2031", "#4da3ff");

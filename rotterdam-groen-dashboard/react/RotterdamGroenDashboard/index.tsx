@@ -521,6 +521,32 @@ function Bomen({ data }: { data: Data }) {
             </div>
           ))}
         </div>
+        {b.arcgis && (() => {
+          const ag = b.arcgis;
+          const maxJaar = Math.max(...Object.values(ag.perAanlegjaar));
+          return (
+            <>
+              <h3>Live open data - ArcGIS bomenlaag (per boom via GisWeb)</h3>
+              <div className="bronnen-box">
+                <div className="bron-rij">
+                  <strong>Live ArcGIS-bomenlaag</strong> ({ag.bron}): <strong>{fmt(ag.aanwezigRecords)}</strong> boomrecords AANWEZIG; per beheerder: {Object.entries(ag.perBeheerder).map(([k, v]) => `${k} ${fmt(v)}`).join(", ")}; {fmt(ag.nietAanwezigRecords)} records 'niet aanwezig' (historisch). Per boom raadpleegbaar via <a href="https://www.gis.rotterdam.nl" target="_blank" rel="noopener">GisWeb</a>; open data via de <a href={ag.mapserver} target="_blank" rel="noopener">MapServer-laag</a>.
+                  <br /><span className="bron-klein">{ag.kanttekening}</span>
+                  <br /><span className="bron-klein">{ag.kapvergunningen}</span>
+                </div>
+                <div className="arcgis-bars">
+                  <div className="arcgis-bar-kop">Aanwezige bomen per AANLEGJAAR, live uit ArcGIS (2021-2026)</div>
+                  {Object.entries(ag.perAanlegjaar).map(([j, n]) => (
+                    <div key={j} className="arcgis-bar-rij">
+                      <span className="arcgis-bar-jaar">{j}</span>
+                      <span className="arcgis-bar-track"><span className="arcgis-bar-fill" style={{ width: Math.round((n / maxJaar) * 100) + "%" }} /></span>
+                      <span className="arcgis-bar-waarde">{fmt(n)}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          );
+        })()}
       </div>
 
       <div className="paneel-grid">

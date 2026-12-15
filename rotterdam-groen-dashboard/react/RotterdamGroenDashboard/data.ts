@@ -247,6 +247,17 @@ const DASHBOARD_DATA = {
       { jaar: 2024, aanplant: 3050, kap: 1223, kapVergunningen: 2445, totaalBeheer: 168597, netto: 536, bron: "Bomenbalans 2024 (Doc 81a7e53e): 3.050 aangeplant (tabel 1); 1.223 gerooid via inboetprogramma, 1.008 vervangen (tabel 2); 2.445 kapvergunning-beschikkingen, waarvan 1.926 gemeente + 519 particulier (tabel 4); totaal OG 168.061 → 168.597 (1-1-2025), +536 (tabel 3)" },
       { jaar: 2025, aanplant: null, kap: 2959, kapVergunningen: null, totaalBeheer: 169752, netto: 1155, bron: "netto +1.155 OG in 2025 (totaal 168.597 → 169.752, afgeleid) volgens De Havenloods 11-06-2026 o.b.v. bomenbalans 2025 (per gebied: Overschie +325, Hillegersberg/Schiebroek +290, Charlois +170, Kralingen/Crooswijk −80, Noord −44, Rozenburg −44; 177 dode/gevaarlijke bomen Kralingen/Crooswijk); kap 2.959 bomen via verleende kapvergunningen 2025 (minimum) volgens Stichting Rotterdam Natuurlijk! (/project/rotterdam-kapt; elders afgerond '3.000'). Aanplant 2025: tabel 1 bomenbalans 2025 — nog niet in dataset, importeerbaar" }
     ],
+    arcgis: {
+      bron: "diensten.rotterdam.nl/arcgis/rest/services/SB_Infra/Bomen/MapServer/0 - live query 15-12-2026 (AANWEZIGHEID='Aanwezig')",
+      mapserver: "https://diensten.rotterdam.nl/arcgis/rest/services/SB_Infra/Bomen/MapServer/0",
+      gisweb: "https://www.gis.rotterdam.nl - Beheer Openbare Ruimte > Bomen > 'Bomen algemeen' (per-boom info; zie Wethoudersbrief Bomenbalans 2023 [24bb005239] en RvW 21bb000757 'Haal meer uit de Bomenbalans')",
+      aanwezigRecords: 193681,
+      nietAanwezigRecords: 5622,
+      perBeheerder: { "Openbaar": 161626, "Vastgoed": 26019, "Begraafplaatsen": 5617, "Natuurmonumenten": 155, "Gemeenschappelijke Tuinen": 210, "RET": 35, "Aquisitie objecten": 6, "Div. opdrachtgevers en CK": 13 },
+      perAanlegjaar: { "2021": 3340, "2022": 2967, "2023": 2682, "2024": 3682, "2025": 2348, "2026": 2714 },
+      kanttekening: "AANLEGJAAR = aanlegjaar van de boom zoals nu AANWEZIG in het live beheerbestand. Dit is NIET hetzelfde als de officiele aanplant uit de bomenbalans tabel 1 (bv. 2023: 2.682 aanwezig met aanlegjaar 2023 vs 2.280 aangeplant volgens bomenbalans 2023). Voor 2025 geeft dit een live-indicatie (2.348); het officiele aanplantcijfer 2025 volgt in de bomenbalans 2025 (nog niet gepubliceerd).",
+      kapvergunningen: "FeatureServer 'Kapvergunningen_bomen_openbaar' (services.arcgis.com/zP1tGdLpGvt2qNJ6) is sinds kort token-beveiligd; publiek alternatief: verleende kapvergunningen in het Gemeenteblad (RN! telde zo 2.959 bomen in 2025 - rotterdamnatuurlijk.nl/project/rotterdam-kapt)"
+    },
     nhv: {
       nulmeting: 2024,
       doel: "Geen nettoverlies van boomkroonbedekking en stedelijke groene ruimte tot en met 2030 (nulmeting 2024); vanaf 2031 stijgende trend.",

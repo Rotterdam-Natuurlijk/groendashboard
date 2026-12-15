@@ -155,6 +155,13 @@ code { background: var(--paneel-2); padding: 1px 5px; border-radius: 5px; font-s
 .axis-text { fill: var(--zacht); font-size: 11px; }
 .bar-label { fill: #41544a; font-size: 10px; font-weight: 600; }
 .bar-label.missing-label { fill: #94a3b8; font-style: italic; font-weight: 400; }
+.arcgis-bars { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.arcgis-bar-kop { font-size: 0.8rem; color: var(--zacht); margin-bottom: 2px; }
+.arcgis-bar-rij { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
+.arcgis-bar-jaar { width: 38px; text-align: right; color: var(--zacht); }
+.arcgis-bar-track { flex: 1; height: 12px; background: #1c2a23; border-radius: 3px; overflow: hidden; }
+.arcgis-bar-fill { display: block; height: 100%; background: #4da3ff; border-radius: 3px; }
+.arcgis-bar-waarde { width: 56px; font-weight: 600; }
 
 .vote-grid { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
 .vote-row {
