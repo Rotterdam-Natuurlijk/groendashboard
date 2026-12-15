@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotterdam Groen Dashboard — stemgedrag, bomenteller &amp; uitspraken</title>
+<meta name="description" content="Interactief dashboard: stemgedrag gemeenteraad en college van B&W Rotterdam rond groen, bomenteller, NHV-nulmeting en uitspraken Raad van State/rechtbank.">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <h1 id="meta-titel">Rotterdam Groen Dashboard</h1>
+    <p id="meta-ondertitel" class="ondertitel"></p>
+    <p class="disclaimer" id="meta-disclaimer"></p>
+  </div>
+  <nav class="nav wrap" aria-label="Hoofdnavigatie">
+    <button data-tab="overzicht" class="actief">Overzicht</button>
+    <button data-tab="stemgedrag">Stemgedrag</button>
+    <button data-tab="bomen">Bomenteller &amp; groen</button>
+    <button data-tab="uitspraken">Uitspraken RvS &amp; rechtbank</button>
+    <button data-tab="kaarten">Kaarten, BomenSpotter &amp; data</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ============================ OVERZICHT ============================ -->
+  <section id="tab-overzicht" class="tabblad actief">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-waarde" id="ov-bomen">—</div>
+        <div class="kpi-label">bomen in Rotterdam</div>
+      </div>
+      <div class="kpi groen">
+        <div class="kpi-waarde" id="ov-netto">—</div>
+        <div class="kpi-label" id="ov-netto-jaar">netto bomen</div>
+      </div>
+      <div class="kpi rood">
+        <div class="kpi-waarde" id="ov-kap">—</div>
+        <div class="kpi-label" id="ov-kap-jaar">gekapt</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-waarde" id="ov-moties">—</div>
+        <div class="kpi-label">moties/besluiten in dataset</div>
+      </div>
+      <div class="kpi oranje">
+        <div class="kpi-waarde" id="ov-uitspraken">—</div>
+        <div class="kpi-label">uitspraken in voordeel bouwen/ontwikkelaar</div>
+      </div>
+    </div>
+
+    <div class="paneel-grid">
+      <div class="paneel">
+        <h2>Bomen &amp; groen in de tijd</h2>
+        <div id="ov-mini-chart"></div>
+        <p class="hint">Zie <a href="#bomen">Bomenteller &amp; groen</a> voor de volledige grafiek en bronnen.</p>
+      </div>
+      <div class="paneel">
+        <h2>Top 5 partijen — overeenkomst met Rotterdam Natuurlijk!</h2>
+        <div id="ov-top-partijen" class="ov-lijst"></div>
+        <p class="hint">Zie <a href="#stemgedrag">Stemgedrag</a> voor de volledige overeenkomstmatrix (eigen partij / RN! / NHV).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ STEMGEDRAG ============================ -->
+  <section id="tab-stemgedrag" class="tabblad">
+    <div class="paneel filters">
+      <div class="filter-rij">
+        <input type="search" id="f-zoek" placeholder="Zoek op titel, indiener, bron…" aria-label="Zoeken">
+        <select id="f-gremium" aria-label="Gremium">
+          <option value="alle">Raad én college</option>
+          <option value="raad">Alleen gemeenteraad</option>
+          <option value="college">Alleen college van B&amp;W</option>
+        </select>
+        <select id="f-onderwerp" aria-label="Onderwerp"></select>
+        <select id="f-jaar" aria-label="Periode"></select>
+        <select id="f-partij" aria-label="Partij"></select>
+        <select id="f-sort" aria-label="Sorteren">
+          <option value="datum-desc">Nieuwste eerst</option>
+          <option value="datum-asc">Oudste eerst</option>
+          <option value="titel">Titel A–Z</option>
+        </select>
+        <button id="f-reset" class="btn">Filters resetten</button>
+      </div>
+      <p class="hint">Klik op een kaart voor per-fractie stemmen en de overeenkomst met het eigen partijprogramma, Stichting Rotterdam Natuurlijk! en de NHV (artikel 8). Klik in de matrix op een partij om te filteren. Het college stemt niet in de raad; daar worden collegebesluiten getoond.</p>
+      <p class="count" id="motie-count"></p>
+    </div>
+
+    <div id="motie-lijst" class="motie-lijst"></div>
+
+    <div class="paneel">
+      <h2>Overeenkomst per partij</h2>
+      <p class="hint">Percentage stemgedrag dat overeenkomt met: het eigen partijprogramma (stance groen), het standpunt van Stichting Rotterdam Natuurlijk!, en artikel 8 van de EU-Natuurherstelverordening (NHV). Alleen moties met publiek gedocumenteerde fractiestemmen tellen mee.</p>
+      <table class="heatmap" id="heatmap">
+        <thead>
+          <tr>
+            <th>Partij</th>
+            <th title="Overeenkomst met eigen partijprogramma">Eigen partij</th>
+            <th title="Overeenkomst met Stichting Rotterdam Natuurlijk!">Rotterdam Natuurlijk!</th>
+            <th title="Overeenkomst met NHV artikel 8">NHV art. 8</th>
+            <th>Aantal</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="paneel">
+      <h2>Raadsleden &amp; college van B&amp;W</h2>
+      <p class="hint">Bekende indieners en portefeuillehouders uit openbare bronnen. Laad de volledige 45-ledenlijst en per-persoonstemmen in via de <a href="#kaarten">data-import</a> (formaat: data/voorbeeld-import.json).</p>
+      <table class="personen">
+        <thead><tr><th>Naam</th><th>Rol</th><th>Partij</th><th>Stemmen</th><th>Bron</th></tr></thead>
+        <tbody id="personen-lijst"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================ BOMENTELLER ============================ -->
+  <section id="tab-bomen" class="tabblad">
+    <div class="bomenteller paneel">
+      <div class="teller-blok">
+        <div class="teller-groot" id="kpi-bomen-totaal" data-target="172500">0</div>
+        <div class="teller-label">bomen in de stad Rotterdam</div>
+        <div class="bron-klein" id="kpi-bomen-totaal-bron"></div>
+      </div>
+      <div class="teller-sub">
+        <div><span class="teller-klein groen" id="kpi-anplant-2024">—</span><span class="teller-sublabel">aangeplant 2024 (OG)</span></div>
+        <div><span class="teller-klein rood" id="kpi-kap-2025">—</span><span class="teller-sublabel">gekapt via vergunningen 2025 (RN!)</span></div>
+        <div><span class="teller-klein blauw" id="kpi-netto-2025">—</span><span class="teller-sublabel">netto saldo 2025 OG (gemeente)</span></div>
+        <div><span class="teller-klein" id="kpi-inbeheer">—</span><span class="teller-sublabel">bomen in beheer (OG, 1-1-2025)</span></div>
+      </div>
+    </div>
+
+    <div class="paneel">
+      <h2>Bomenbestand: geplant, gekapt en bomen in beheer (2021–2025)</h2>
+      <h3>Geplant vs gekapt en netto mutatie per jaar (openbaar gebied)</h3>
+      <div id="bomen-chart"></div>
+      <h3>Bomen in beheer — totaal openbaar gebied, stand einde jaar (peildatum 1 jan. volgende jaar)</h3>
+      <div id="bomen-chart-beheer"></div>
+      <div id="bomen-bronnen" class="bronnen-box"></div>
+      <h3>Live open data — ArcGIS bomenlaag (per boom raadpleegbaar via GisWeb)</h3>
+      <div id="bomen-arcgis" class="bronnen-box"></div>
+    </div>
+
+    <div class="paneel-grid">
+      <div class="paneel">
+        <h2>NHV artikel 8 — nulmeting &amp; doel</h2>
+        <div id="nhv-gauge" class="gauge-box"></div>
+        <p id="nhv-tekst"></p>
+        <p class="hint">Copernicus (EU) meet grofmazig; de BomenMonitor (Cobra) herkent meer boomkronen. Vergelijk beide in de <a href="#kaarten">Cobra NHV-kaartviewer</a>.</p>
+      </div>
+      <div class="paneel">
+        <h2>Groen in Rotterdam</h2>
+        <p>Colgegetarget: <strong>20 ha extra groen</strong> (Groene Waterstad 2050).</p>
+        <p>Stichting Rotterdam Natuurlijk! signaleert dat de gemeente bij claims over "toename van groen" geen eenduidige netto-meting hanteert en dat de NHV sinds 18 augustus 2024 van kracht is.</p>
+        <p class="bron-klein">Bronnen: RotterdamRaad Document 5b4b7f87 (Groene Waterstad 2050); rotterdamnatuurlijk.nl/project/rotterdam-kapt.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ UITSPRAKEN ============================ -->
+  <section id="tab-uitspraken" class="tabblad">
+    <div class="paneel filters">
+      <div class="filter-rij">
+        <select id="u-instantie" aria-label="Instantie">
+          <option value="alle">Alle instanties</option>
+          <option value="rvs">Raad van State</option>
+          <option value="rb">Rechtbank</option>
+        </select>
+        <select id="u-impact" aria-label="Impact">
+          <option value="alle">Alle impact</option>
+          <option value="ontwikkelaar">Voordeel projectontwikkelaar</option>
+          <option value="extra_gebouwen">Extra gebouwen</option>
+          <option value="groen_impact">Impact op groen</option>
+        </select>
+        <input type="search" id="u-zoek" placeholder="Zoek op zaak, titel, ECLI…" aria-label="Zoeken in uitspraken">
+      </div>
+      <p class="count" id="uitspraken-count"></p>
+    </div>
+    <div id="uitspraken-lijst" class="uitspraken-lijst"></div>
+  </section>
+
+  <!-- ============================ KAARTEN & DATA ============================ -->
+  <section id="tab-kaarten" class="tabblad">
+    <div class="paneel">
+      <h2>Geïntegreerde kaarten</h2>
+      <p class="hint">De BomenSpotter (Cobra) en de Cobra NHV-kaartviewer zijn hieronder ingebed. Werkt een embed niet? Gebruik dan de knop "Open op volledig scherm".</p>
+      <div id="integratie-kaarten" class="kaarten-grid"></div>
+    </div>
+
+    <div class="paneel">
+      <h2>Externe bronnen &amp; open data</h2>
+      <div id="integratie-links" class="links-grid"></div>
+    </div>
+
+    <div class="paneel-grid">
+      <div class="paneel">
+        <h2>Data bijwerken</h2>
+        <p class="hint">Exporteer de huidige dataset als JSON, of importeer aanvullende moties/uitspraken/jaren (formaat zie <code>data/voorbeeld-import.json</code>). Bij import worden dubbele id's overgeslagen.</p>
+        <div class="btn-rij">
+          <button id="export-json" class="btn">Exporteer data (JSON)</button>
+          <label class="btn file-btn">Importeer data (JSON)
+            <input type="file" id="import-file" accept="application/json,.json" hidden>
+          </label>
+        </div>
+        <p id="import-status" class="status"></p>
+      </div>
+      <div class="paneel">
+        <h2>Embedden op jouw website</h2>
+        <p class="hint">Kopieer onderstaande code naar je website (bijv. WordPress: blok "Aangepaste HTML"). Met <code>?embed=1</code> worden kop- en voettekst verborgen.</p>
+        <button id="embed-code-btn" class="btn">Genereer &amp; kopieer embed-code</button>
+        <textarea id="embed-code" readonly rows="3" aria-label="Embed-code"></textarea>
+        <p id="embed-status" class="status"></p>
+      </div>
+    </div>
+
+    <div class="paneel">
+      <h2>Gebruikte bronnen</h2>
+      <ul id="bronnen-lijst" class="bronnen-lijst"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span id="meta-bijgewerkt"></span>
+    <span>Embedbaar via <code>?embed=1</code> — zie tabblad "Kaarten, BomenSpotter &amp; data".</span>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
