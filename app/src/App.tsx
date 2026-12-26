@@ -8,6 +8,7 @@ import { ClickTooltip } from "@/components/common";
 import BomenTab from "@/tabs/BomenTab";
 import ParkhavenTab from "@/tabs/ParkhavenTab";
 import CompensatieTab from "@/tabs/CompensatieTab";
+import NhvTab from "@/tabs/NhvTab";
 import { BOMENSPOTTER, LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER, THEME } from "@/model/config";
 import { nf } from "@/model/raads";
 import {
@@ -68,6 +69,7 @@ export default function App() {
             <TabsTrigger value="bomen" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">Bomen &amp; Groen</TabsTrigger>
             <TabsTrigger value="parkhaven" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">Parkhaven</TabsTrigger>
             <TabsTrigger value="compensatie" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">Compensatie</TabsTrigger>
+            <TabsTrigger value="nhv" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">NHV</TabsTrigger>
           </TabsList>
           {/* KPI'S: alleen op Bomen & Groen */}
           {(activeTab === "bomen") && (
@@ -162,6 +164,7 @@ export default function App() {
           <TabsContent value="bomen"><BomenTab focus={null} onFocusHandled={() => {}} onOpenParkhaven={() => setActiveTab("parkhaven")} /></TabsContent>
           <TabsContent value="parkhaven"><ParkhavenTab /></TabsContent>
           <TabsContent value="compensatie"><CompensatieTab /></TabsContent>
+          <TabsContent value="nhv"><NhvTab /></TabsContent>
                   </Tabs>
 
         {/* FOOTER */}
