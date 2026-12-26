@@ -156,13 +156,6 @@ export default function App() {
             )}
             <p className="mt-2 text-xs text-slate-400">Bronnen: kroonoppervlakte Klimaateffectatlas — Bomen per buurt (april 2025) · inwoners per wijk OIS/wijkprofiel Rotterdam (1 januari 2025) · bomenaantal per wijk is een schatting via de gemiddelde kroonoppervlakte per boom (bomenbalans 2025).</p>
           </Card>
-
-          {/* WIJK-KAART: netto boomkroonoppervlakte van de geselecteerde wijk */}
-          <Card className="p-4">
-            <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Netto boomkroonoppervlakte per wijk</div>
-            <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(wijkInfo.ha)} <span className="text-xl font-semibold text-slate-400">ha</span></div>
-            <div className="mt-1 text-xs font-medium text-slate-500">{String(wijkInfo.pct).replace(".", ",")}% bedekking in {wijkInfo.naam}</div>
-          </Card>
           </>
           )}
 
