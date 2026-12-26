@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { IconArrowTrendDown, IconArrowTrendUp, IconChart, IconCheck, IconClock, IconEye, IconGavel } from "@/lib/icons";
+import { KaartTip } from "@/components/kaart/MeldingenKaart";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER } from "@/model/config";
@@ -13,6 +15,8 @@ import {
    (verplaatst uit BomenTab)
    ========================================================================== */
 export default function NhvTab() {
+  const [tijdlijnTip, setTijdlijnTip] = useState<{ fase: string; x: number; y: number } | null>(null);
+
   return (
     <div className="space-y-5">
       {/* NHV-DOELEN */}
