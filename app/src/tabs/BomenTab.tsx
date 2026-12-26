@@ -134,6 +134,98 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
 
   return (
     <div className="space-y-5">
+      {/* Wijkkaart boomkroonoppervlakte */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2"><IconMapPin className="h-5 w-5 text-emerald-700" /> Netto boomkroonoppervlakte per wijk</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+            <svg viewBox={WIJK_VIEWBOX} className="h-auto w-full" role="img" aria-label="Boomkroonbedekking per Rotterdamse wijk">
+              {WIJK_PADEN.map((p) => {
+                const info = WIJK_INFO[p.key];
+                const actief = selWijk === p.key;
+                return (
+                  <path
+                    key={p.key}
+                    d={p.d}
+                    fill={kroonKleur(info.pct)}
+                    fillRule="evenodd"
+                    stroke={actief ? "#0f172a" : hoverWijk === p.key ? "#0f766e" : "#ffffff"}
+                    strokeWidth={actief ? 1.4 : 0.7}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`${info.naam}: ${String(info.pct).replace(".", ",")} procent boomkroonbedekking, ${info.ha} hectare${info.mutatie ? `, mutatie 2025: ${info.mutatie}` : ""}`}
+                    className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-900"
+                    onPointerEnter={(e) => { setHoverWijk(p.key); setWijkTip({ x: e.clientX, y: e.clientY }); }}
+                    onPointerMove={(e) => setWijkTip({ x: e.clientX, y: e.clientY })}
+                    onPointerLeave={() => setHoverWijk(null)}
+                    onClick={() => setSelWijk(selWijk === p.key ? null : p.key)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelWijk(selWijk === p.key ? null : p.key); } }}
+                  />
+                );
+              })}
+              {WIJK_LABELS.map((l) => {
+                const info = WIJK_INFO[l.key];
+                const licht = info.pct >= 30;
+                return (
+                  <g key={l.key} className="pointer-events-none select-none">
+                    {(l.groot || l.fs >= 7) && (
+                      <text x={l.x} y={l.y - 4} fontSize="4.4" fill={licht ? "#e2e8f0" : "#0f172a"} textAnchor="middle" opacity="0.85">{l.naam}</text>
+                    )}
+                    <text x={l.x} y={(l.groot || l.fs >= 7) ? l.y + 4 : l.y + 2} fontSize={l.fs} fontWeight="bold" fill={licht ? "#ffffff" : "#0f172a"} textAnchor="middle">{l.pct}%</text>
+                  </g>
+                );
+              })}
+            </svg>
+            {hoverWijk && wijkTip && (
+              <KaartTip x={wijkTip.x} y={wijkTip.y}>
+                <WijkTipInhoud wijkKey={hoverWijk} />
+              </KaartTip>
+            )}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-600">
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#14532d" }} /> ≥ 30% — voldoet aan 30%-norm</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#22c55e" }} /> 20–30%</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#fbbf24" }} /> 10–20%</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#f97316" }} /> &lt; 10% — vergroeningsopgave</span>
+          </div>
+          {selWijk && (() => {
+            const info = WIJK_INFO[selWijk];
+            const positief = info.mutatie?.startsWith("+");
+            const negatief = info.mutatie?.startsWith("-");
+            return (
+              <div className="mt-3 rounded-xl border border-slate-200 bg-white p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-block h-3.5 w-3.5 rounded-sm" style={{ background: kroonKleur(info.pct) }} />
+                  <span className="font-bold text-slate-900">{info.naam}</span>
+                  {positief ? (
+                    <Badge className="border-transparent bg-emerald-100 text-emerald-800"><IconArrowTrendUp className="mr-1 h-3 w-3" /> Toegenomen (bomenbestand 2025)</Badge>
+                  ) : negatief ? (
+                    <Badge className="border-transparent bg-rose-100 text-rose-800"><IconArrowTrendDown className="mr-1 h-3 w-3" /> Afgenomen (bomenbestand 2025)</Badge>
+                  ) : (
+                    <Badge variant="outline" className="text-slate-600">Mutatie 2025: onbekend</Badge>
+                  )}
+                  <span className="ml-auto text-sm font-semibold text-slate-700">{info.opp} · {info.ha} ha boomkroon · {String(info.pct).replace(".", ",")}% bedekking</span>
+                </div>
+                <p className="mt-2 text-sm font-semibold text-slate-800">{kroonStatusTekst(info.pct, selWijk)}</p>
+                <p className="mt-1 text-sm text-slate-600">
+                  {info.mutatie
+                    ? `Bomenbestand-mutatie 2025: ${info.mutatie}. Bron: bomenbalans gemeente Rotterdam. Het effect op de boomkroonoppervlakte is zichtbaar bij de volgende meting.`
+                    : "Voor dit gebied is uit de bomenbalans 2025 geen aparte mutatie bekend; het bomenbestand bleef hier nagenoeg gelijk. Het effect op de boomkroonoppervlakte is zichtbaar bij de volgende meting."}
+                  {" "}De NHV verplicht vanaf 2031 een toenemende trend in de boomkroonbedekking.
+                </p>
+              </div>
+            );
+          })()}
+          <p className="mt-3 text-xs text-slate-500">
+            Boomkroonbedekking per wijk: meting april 2025 ({" "}
+            <a href={KROON_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Klimaateffectatlas — Bomen per buurt</a>
+            ), wijkvormen op basis van CBS-wijken. Klik op een wijk (of Tab + Enter) voor de netto-uitkomst. NHV (EU) 2024/1991, art. 8: geen nettoverlies tot 2030, elke 6 jaar aantoonbaar toenemende trend vanaf 2031.
+          </p>
+        </CardContent>
+      </Card>
+
       {/* Bomenteller */}
       <div className="grid gap-4 md:grid-cols-3">
         <Card className="bg-gradient-to-br from-emerald-600 to-emerald-800 text-white md:col-span-2">
@@ -607,98 +699,6 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
             <a href={NHV_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Natuurherstelverordening — Cobra Groeninzicht</a>
             {" "}·{" "}
             <a href={KROON_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Meting boomkroonbedekking — Klimaateffectatlas</a>
-          </p>
-        </CardContent>
-      </Card>
-
-      {/* Wijkkaart boomkroonoppervlakte */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2"><IconMapPin className="h-5 w-5 text-emerald-700" /> Netto boomkroonoppervlakte per wijk</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
-            <svg viewBox={WIJK_VIEWBOX} className="h-auto w-full" role="img" aria-label="Boomkroonbedekking per Rotterdamse wijk">
-              {WIJK_PADEN.map((p) => {
-                const info = WIJK_INFO[p.key];
-                const actief = selWijk === p.key;
-                return (
-                  <path
-                    key={p.key}
-                    d={p.d}
-                    fill={kroonKleur(info.pct)}
-                    fillRule="evenodd"
-                    stroke={actief ? "#0f172a" : hoverWijk === p.key ? "#0f766e" : "#ffffff"}
-                    strokeWidth={actief ? 1.4 : 0.7}
-                    tabIndex={0}
-                    role="button"
-                    aria-label={`${info.naam}: ${String(info.pct).replace(".", ",")} procent boomkroonbedekking, ${info.ha} hectare${info.mutatie ? `, mutatie 2025: ${info.mutatie}` : ""}`}
-                    className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-900"
-                    onPointerEnter={(e) => { setHoverWijk(p.key); setWijkTip({ x: e.clientX, y: e.clientY }); }}
-                    onPointerMove={(e) => setWijkTip({ x: e.clientX, y: e.clientY })}
-                    onPointerLeave={() => setHoverWijk(null)}
-                    onClick={() => setSelWijk(selWijk === p.key ? null : p.key)}
-                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelWijk(selWijk === p.key ? null : p.key); } }}
-                  />
-                );
-              })}
-              {WIJK_LABELS.map((l) => {
-                const info = WIJK_INFO[l.key];
-                const licht = info.pct >= 30;
-                return (
-                  <g key={l.key} className="pointer-events-none select-none">
-                    {(l.groot || l.fs >= 7) && (
-                      <text x={l.x} y={l.y - 4} fontSize="4.4" fill={licht ? "#e2e8f0" : "#0f172a"} textAnchor="middle" opacity="0.85">{l.naam}</text>
-                    )}
-                    <text x={l.x} y={(l.groot || l.fs >= 7) ? l.y + 4 : l.y + 2} fontSize={l.fs} fontWeight="bold" fill={licht ? "#ffffff" : "#0f172a"} textAnchor="middle">{l.pct}%</text>
-                  </g>
-                );
-              })}
-            </svg>
-            {hoverWijk && wijkTip && (
-              <KaartTip x={wijkTip.x} y={wijkTip.y}>
-                <WijkTipInhoud wijkKey={hoverWijk} />
-              </KaartTip>
-            )}
-          </div>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-600">
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#14532d" }} /> ≥ 30% — voldoet aan 30%-norm</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#22c55e" }} /> 20–30%</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#fbbf24" }} /> 10–20%</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#f97316" }} /> &lt; 10% — vergroeningsopgave</span>
-          </div>
-          {selWijk && (() => {
-            const info = WIJK_INFO[selWijk];
-            const positief = info.mutatie?.startsWith("+");
-            const negatief = info.mutatie?.startsWith("-");
-            return (
-              <div className="mt-3 rounded-xl border border-slate-200 bg-white p-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-block h-3.5 w-3.5 rounded-sm" style={{ background: kroonKleur(info.pct) }} />
-                  <span className="font-bold text-slate-900">{info.naam}</span>
-                  {positief ? (
-                    <Badge className="border-transparent bg-emerald-100 text-emerald-800"><IconArrowTrendUp className="mr-1 h-3 w-3" /> Toegenomen (bomenbestand 2025)</Badge>
-                  ) : negatief ? (
-                    <Badge className="border-transparent bg-rose-100 text-rose-800"><IconArrowTrendDown className="mr-1 h-3 w-3" /> Afgenomen (bomenbestand 2025)</Badge>
-                  ) : (
-                    <Badge variant="outline" className="text-slate-600">Mutatie 2025: onbekend</Badge>
-                  )}
-                  <span className="ml-auto text-sm font-semibold text-slate-700">{info.opp} · {info.ha} ha boomkroon · {String(info.pct).replace(".", ",")}% bedekking</span>
-                </div>
-                <p className="mt-2 text-sm font-semibold text-slate-800">{kroonStatusTekst(info.pct, selWijk)}</p>
-                <p className="mt-1 text-sm text-slate-600">
-                  {info.mutatie
-                    ? `Bomenbestand-mutatie 2025: ${info.mutatie}. Bron: bomenbalans gemeente Rotterdam. Het effect op de boomkroonoppervlakte is zichtbaar bij de volgende meting.`
-                    : "Voor dit gebied is uit de bomenbalans 2025 geen aparte mutatie bekend; het bomenbestand bleef hier nagenoeg gelijk. Het effect op de boomkroonoppervlakte is zichtbaar bij de volgende meting."}
-                  {" "}De NHV verplicht vanaf 2031 een toenemende trend in de boomkroonbedekking.
-                </p>
-              </div>
-            );
-          })()}
-          <p className="mt-3 text-xs text-slate-500">
-            Boomkroonbedekking per wijk: meting april 2025 ({" "}
-            <a href={KROON_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Klimaateffectatlas — Bomen per buurt</a>
-            ), wijkvormen op basis van CBS-wijken. Klik op een wijk (of Tab + Enter) voor de netto-uitkomst. NHV (EU) 2024/1991, art. 8: geen nettoverlies tot 2030, elke 6 jaar aantoonbaar toenemende trend vanaf 2031.
           </p>
         </CardContent>
       </Card>
