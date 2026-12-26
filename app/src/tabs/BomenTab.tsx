@@ -225,6 +225,33 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           </p>
         </CardContent>
       </Card>
+      {/* Trendgrafiek */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Bomenbestand: geplant, gekapt en bomen in beheer (2021–2025)</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="h-80">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={BOMEN_TREND}>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="jaar" />
+              <YAxis yAxisId="links" tickFormatter={(v: number) => `${v / 1000}k`} />
+              <YAxis yAxisId="rechts" orientation="right" domain={[160000, 172000]} tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} />
+              <Tooltip
+                formatter={(value: number, name: string) => [nf.format(value), name === "stand" ? "Bomen in beheer" : name === "geplant" ? "Geplant" : "Gekapt"]}
+              />
+              <Legend formatter={(v: string) => (v === "stand" ? "Bomen in beheer (rechts)" : v === "geplant" ? "Geplant" : "Gekapt")} />
+              <Bar yAxisId="links" dataKey="geplant" fill={THEME.voor} radius={[4, 4, 0, 0]} />
+              <Bar yAxisId="links" dataKey="gekapt" fill={THEME.tegen} radius={[4, 4, 0, 0]} />
+              <Line yAxisId="rechts" type="monotone" dataKey="stand" stroke={THEME.primair} strokeWidth={3} dot={{ r: 4 }} />
+            </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+          <p className="mt-2 text-xs text-slate-500">Balken (links): nieuw aangeplante bomen en gerooide bomen volgens het inboetprogramma (vervanging van dode en zieke bomen); 2025: kap = bomen in verleende kapvergunningen (nog niet per se allemaal uitgevoerd, inclusief particuliere bomen). Lijn (rechts): bomen in beheer volgens de jaarlijkse bomenbalans (Stadsbeheer), per 1 januari van het opvolgende jaar. Let op: geplant - gekapt is niet gelijk aan de jaarmutatie van de lijn (+536 in 2024, +1.155 in 2025), omdat bomen ook verdwijnen door ruimtelijke projecten, uitgifte en overdracht van gebied. Aanplant en kap over 2023, en aanplant over 2025, zijn niet afzonderlijk gepubliceerd. Bronnen: jaarlijkse bomenbalans gemeente Rotterdam (Stadsbeheer) en verleende kapvergunningen, gepubliceerd in de officiële gemeentebladpublicaties van gemeente Rotterdam.</p>
+        </CardContent>
+      </Card>
+
 
       {/* Bomenteller */}
       <div className="grid gap-4 md:grid-cols-3">
@@ -817,32 +844,6 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
         )}
       </Card>
 
-      {/* Trendgrafiek */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Bomenbestand: geplant, gekapt en bomen in beheer (2021–2025)</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={BOMEN_TREND}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="jaar" />
-              <YAxis yAxisId="links" tickFormatter={(v: number) => `${v / 1000}k`} />
-              <YAxis yAxisId="rechts" orientation="right" domain={[160000, 172000]} tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} />
-              <Tooltip
-                formatter={(value: number, name: string) => [nf.format(value), name === "stand" ? "Bomen in beheer" : name === "geplant" ? "Geplant" : "Gekapt"]}
-              />
-              <Legend formatter={(v: string) => (v === "stand" ? "Bomen in beheer (rechts)" : v === "geplant" ? "Geplant" : "Gekapt")} />
-              <Bar yAxisId="links" dataKey="geplant" fill={THEME.voor} radius={[4, 4, 0, 0]} />
-              <Bar yAxisId="links" dataKey="gekapt" fill={THEME.tegen} radius={[4, 4, 0, 0]} />
-              <Line yAxisId="rechts" type="monotone" dataKey="stand" stroke={THEME.primair} strokeWidth={3} dot={{ r: 4 }} />
-            </ComposedChart>
-            </ResponsiveContainer>
-          </div>
-          <p className="mt-2 text-xs text-slate-500">Balken (links): nieuw aangeplante bomen en gerooide bomen volgens het inboetprogramma (vervanging van dode en zieke bomen); 2025: kap = bomen in verleende kapvergunningen (nog niet per se allemaal uitgevoerd, inclusief particuliere bomen). Lijn (rechts): bomen in beheer volgens de jaarlijkse bomenbalans (Stadsbeheer), per 1 januari van het opvolgende jaar. Let op: geplant - gekapt is niet gelijk aan de jaarmutatie van de lijn (+536 in 2024, +1.155 in 2025), omdat bomen ook verdwijnen door ruimtelijke projecten, uitgifte en overdracht van gebied. Aanplant en kap over 2023, en aanplant over 2025, zijn niet afzonderlijk gepubliceerd. Bronnen: jaarlijkse bomenbalans gemeente Rotterdam (Stadsbeheer) en verleende kapvergunningen, gepubliceerd in de officiële gemeentebladpublicaties van gemeente Rotterdam.</p>
-        </CardContent>
-      </Card>
 
       {/* Eén interactieve kaart: live gemeentedata plus Bomenspotter-meldingen; gemeentekaart 760px hoog */}
       <Card>
