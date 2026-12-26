@@ -81,12 +81,10 @@ groendashboard/                  ← git root
         ├── components/
         │   ├── ui/              ← vendored shadcn/ui: badge, card, dialog, input, select, tabs
         │   ├── common/          ← shared widgets: StemIcon, ScoreMeter, NhBadge, ClickTooltip, Skeleton
-        │   ├── kaart/           ← MeldingenKaart (SVG district map with reports)
-        │   └── search/          ← ZoekBalk (global search bar)
-        └── tabs/                ← one file per dashboard tab (see §5)
-            ├── OverzichtTab.tsx      ├── BomenTab.tsx        ├── ParkhavenTab.tsx
-            ├── CompensatieTab.tsx    ├── StemgedragTab.tsx   ├── JuridischTab.tsx
-            ├── OverTab.tsx           ├── LidProfiel.tsx      └── VoorstelUitgebreid.tsx
+        │   └── kaart/           ← MeldingenKaart (SVG district map with reports)
+        └── tabs/                ← one file per dashboard tab (zie §5)
+            ├── BomenTab.tsx      ├── ParkhavenTab.tsx
+            ├── CompensatieTab.tsx └── NhvTab.tsx
 ```
 
 ---
@@ -293,7 +291,7 @@ long-lived migration branches (`convert-to-react`). Expected workflow for new wo
 
 ### Commits
 
-- Imperative mood, one logical change per commit: `Add NHV filter to StemgedragTab`,
+- Imperative mood, one logical change per commit: `Add NHV filter to NhvTab`,
   `Fix district map tooltip on touch devices`.
 - Never commit `app/dist/`, `node_modules/`, or editor droppings. Never commit secrets —
   there are none in this repo by design (no backend, no keys).
@@ -351,7 +349,7 @@ ArcGIS APIs are blocked (test by opening the map tab with network throttled/offl
 - Run `npm run typecheck` and `npm run build` after changes; fix what they surface.
 - Preserve the banner comments, Dutch domain naming, and the JSON → model → tabs flow.
 - When adding a tab or component, mirror the structure of an existing one
-  (e.g. copy the patterns from `OverzichtTab.tsx` / `components/common/index.tsx`).
+  (e.g. copy the patterns from `BomenTab.tsx` / `components/common/index.tsx`).
 - Update `README.md` / `DEPLOYMENT.md` / this file in the same PR when behaviour,
   structure or commands change.
 

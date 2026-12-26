@@ -42,7 +42,7 @@ groendashboard/
 │       ├── data/               ← the "database": 7 JSON files (raads, partijen, bomen, …)
 │       ├── model/              ← domain logic: JSON → typed constants + pure functions
 │       ├── types.ts            ← all shared TypeScript types
-│       ├── components/         ← reusable UI (ui/, common/, kaart/, search/)
+│       ├── components/         ← reusable UI (ui/, common/, kaart/)
 │       ├── hooks/              ← useLiveData, useCountUp
 │       ├── tabs/               ← one file per dashboard tab
 │       └── App.tsx             ← app shell: header, tabs, KPIs, footer
@@ -79,7 +79,7 @@ git push -u origin feat/nhv-filter
 
 ### Commits
 
-- Imperative mood, one logical change per commit: `Add NHV filter to StemgedragTab`.
+- Imperative mood, one logical change per commit: `Add NHV filter to NhvTab`.
 - Never commit `app/dist/`, `node_modules/`, editor files, or secrets (the app has no
   keys by design).
 
