@@ -494,7 +494,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
             <span className="font-semibold">Indicatief beeld:</span> korte termijn lichte druk omlaag (kap van volwassen bomen werkt direct), langere termijn lichte druk omhoog door de netto aanwas. Of het netto-resultaat in 2030 plus of min is, bepaalt de officiële hermeting van de boomkroonbedekking vanaf 2030.
           </p>
           <p className="mt-2 text-xs text-slate-500">
-            Bronnen: jaarlijkse bomenbalans gemeente Rotterdam, verleende kapvergunningen uit officiële gemeentebladpublicaties (geteld door Stichting Rotterdam Natuurlijk!), Klimaateffectatlas — Bomen per buurt (april 2025), Natuur &amp; Milieu Groenmonitor (2024), PBL-nulmeting stedelijk groen en boomkroonbedekking (2024, definitieve versie 25 augustus 2026).
+            Bronnen: jaarlijkse bomenbalans gemeente Rotterdam, verleende kapvergunningen uit officiële gemeentebladpublicaties van gemeente Rotterdam (zoek.officielebekendmakingen.nl), Klimaateffectatlas — Bomen per buurt (april 2025), Natuur &amp; Milieu Groenmonitor (2024), PBL-nulmeting stedelijk groen en boomkroonbedekking (2024, definitieve versie 25 augustus 2026).
           </p>
         </CardContent>
       </Card>
@@ -840,7 +840,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
             </ComposedChart>
             </ResponsiveContainer>
           </div>
-          <p className="mt-2 text-xs text-slate-500">Balken (links): nieuw aangeplante bomen en gerooide bomen volgens het inboetprogramma (vervanging van dode en zieke bomen); 2025: kap = bomen in verleende kapvergunningen (nog niet per se allemaal uitgevoerd, inclusief particuliere bomen). Lijn (rechts): bomen in beheer volgens de jaarlijkse bomenbalans (Stadsbeheer), per 1 januari van het opvolgende jaar. Let op: geplant - gekapt is niet gelijk aan de jaarmutatie van de lijn (+536 in 2024, +1.155 in 2025), omdat bomen ook verdwijnen door ruimtelijke projecten, uitgifte en overdracht van gebied. Aanplant en kap over 2023, en aanplant over 2025, zijn niet afzonderlijk gepubliceerd. Bronnen: jaarlijkse bomenbalans gemeente Rotterdam (Stadsbeheer) en verleende kapvergunningen, geteld in officiële gemeentebladpublicaties (verzameld door Stichting Rotterdam Natuurlijk!).</p>
+          <p className="mt-2 text-xs text-slate-500">Balken (links): nieuw aangeplante bomen en gerooide bomen volgens het inboetprogramma (vervanging van dode en zieke bomen); 2025: kap = bomen in verleende kapvergunningen (nog niet per se allemaal uitgevoerd, inclusief particuliere bomen). Lijn (rechts): bomen in beheer volgens de jaarlijkse bomenbalans (Stadsbeheer), per 1 januari van het opvolgende jaar. Let op: geplant - gekapt is niet gelijk aan de jaarmutatie van de lijn (+536 in 2024, +1.155 in 2025), omdat bomen ook verdwijnen door ruimtelijke projecten, uitgifte en overdracht van gebied. Aanplant en kap over 2023, en aanplant over 2025, zijn niet afzonderlijk gepubliceerd. Bronnen: jaarlijkse bomenbalans gemeente Rotterdam (Stadsbeheer) en verleende kapvergunningen, gepubliceerd in de officiële gemeentebladpublicaties van gemeente Rotterdam.</p>
         </CardContent>
       </Card>
 
