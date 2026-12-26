@@ -1,41 +1,30 @@
 import { useState } from "react";
-import { IconArrowTrendUp, IconClock, IconEye, IconGavel, IconLeaf, IconUsers2 } from "@/lib/icons";
+import { IconArrowTrendUp, IconClock, IconEye, IconLeaf } from "@/lib/icons";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ClickTooltip } from "@/components/common";
-import { ZoekBalk } from "@/components/search/ZoekBalk";
-import OverzichtTab from "@/tabs/OverzichtTab";
 import BomenTab from "@/tabs/BomenTab";
 import ParkhavenTab from "@/tabs/ParkhavenTab";
 import CompensatieTab from "@/tabs/CompensatieTab";
-import StemgedragTab from "@/tabs/StemgedragTab";
-import JuridischTab from "@/tabs/JuridischTab";
-import OverTab from "@/tabs/OverTab";
-import type { ZoekFocus, ZoekResultaat } from "@/types";
-import { BOMENSPOTTER, LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER, THEME, ZOEK_SOORT_INFO } from "@/model/config";
-import { nf, Raads } from "@/model/raads";
-import { LEDEN } from "@/model/leden";
-import { VOORSTELLEN } from "@/model/voorstellen";
+import { BOMENSPOTTER, LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER, THEME } from "@/model/config";
+import { nf } from "@/model/raads";
 import {
   BOMEN_TOTAAL_INCL_BOS, GEM_KROON_PER_BOOM, INWONERS, KROON_BRON,
   KROON_M2_PER_INWONER, KROON_OPP_HA, KROON_OPP_M2, KROON_PCT_GEMEENTE,
   WIJK_INFO, WIJK_INWONERS,
 } from "@/model/stedelijk";
-import { UITSPRAKEN } from "@/model/meldingen";
+import { MELDINGEN } from "@/model/meldingen";
 
 /* ==========================================================================
-   APP-SHELL — header, zoekbalk, tabnavigatie, KPI's, footer, embed-dialog.
+   APP-SHELL — header, tabnavigatie, KPI's, footer, embed-dialog.
    Alle inhoudelijke tabs staan in src/tabs/, data-logica in src/model/,
    herbruikbare UI in src/components/. Dit bestand bevat alleen de samenstelling.
    ========================================================================== */
 export default function App() {
-  const strijdigeAangenomen = VOORSTELLEN.filter((v) => Raads.stemmenTelling(v).aangenomen === true && v.nhv.status === "strijdig");
-  const aangenomenStrijdig = strijdigeAangenomen.length;
   const [embedOpen, setEmbedOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("overzicht");
-  const [zoekFocus, setZoekFocus] = useState<ZoekFocus | null>(null);
+  const [activeTab, setActiveTab] = useState("bomen");
   const [wijkSelectie, setWijkSelectie] = useState("01");
 
   /* Geselecteerde wijk voor de wijk-KPI (boomkroon en bomen per wijkbewoner) */
@@ -46,12 +35,6 @@ export default function App() {
   const wijkKroonPerInwoner = wijkKroonNum > 0 ? wijkKroonNum.toFixed(1).replace(".", ",") : null;
   const wijkBomenPerInwoner = wijkKroonNum > 0 ? (wijkKroonNum / GEM_KROON_PER_BOOM).toFixed(2).replace(".", ",") : null;
   const wijkTegenGem = wijkKroonNum >= KROON_OPP_M2 / INWONERS;
-
-  /* Vanuit de zoekbalk naar het juiste tabblad + detail springen */
-  const handleZoekResultaat = (r: ZoekResultaat) => {
-    setActiveTab(ZOEK_SOORT_INFO[r.soort].tab);
-    setZoekFocus({ soort: r.soort, id: r.id });
-  };
 
   return (
     <div className="min-h-screen p-4 text-slate-900 sm:p-6" style={{ backgroundColor: THEME.bg }}>
@@ -73,26 +56,21 @@ export default function App() {
           </div>
           <div className="flex flex-col gap-3 md:items-end">
             <div className="flex items-center gap-2 text-sm text-slate-500">
-              <IconUsers2 className="h-5 w-5 text-emerald-700" />
-              <span>{LEDEN.length} raadsleden &amp; wethouders (2022 tot nu) · {VOORSTELLEN.length} voorstellen · {UITSPRAKEN.length} uitspraken</span>
+              <IconLeaf className="h-5 w-5 text-emerald-700" />
+              <span>{nf.format(BOMEN_TOTAAL_INCL_BOS)} bomen in beheer · {MELDINGEN.length} bomenspotter-meldingen</span>
             </div>
-            <ZoekBalk onResultaat={handleZoekResultaat} />
           </div>
         </header>
 
         {/* TABS */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
           <TabsList className="w-full justify-start gap-1 overflow-x-auto rounded-2xl border border-emerald-200 bg-emerald-50 p-1.5 shadow-sm">
-            <TabsTrigger value="overzicht" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">Overzicht</TabsTrigger>
             <TabsTrigger value="bomen" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">Bomen &amp; Groen</TabsTrigger>
             <TabsTrigger value="parkhaven" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">Parkhaven</TabsTrigger>
             <TabsTrigger value="compensatie" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">Compensatie</TabsTrigger>
-            <TabsTrigger value="stemgedrag" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">Stemgedrag</TabsTrigger>
-            <TabsTrigger value="juridisch" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">Juridische uitspraken</TabsTrigger>
-            <TabsTrigger value="over" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">Over het dashboard</TabsTrigger>
           </TabsList>
-          {/* KPI'S: alleen op Overzicht en Bomen & Groen; niet op Stemgedrag en Juridische uitspraken */}
-          {(activeTab === "overzicht" || activeTab === "bomen") && (
+          {/* KPI'S: alleen op Bomen & Groen */}
+          {(activeTab === "bomen") && (
           <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <ClickTooltip
@@ -124,46 +102,6 @@ export default function App() {
                 <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Boomkroon per Rotterdammer</div>
                 <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{KROON_M2_PER_INWONER} <span className="text-xl font-semibold text-slate-400">m²</span></div>
                 <div className="mt-1 flex items-center gap-1 text-xs font-medium text-emerald-600"><IconLeaf className="h-3.5 w-3.5" /> ±{(BOMEN_TOTAAL_INCL_BOS / INWONERS).toFixed(2).replace(".", ",")} bomen per inwoner</div>
-              </Card>
-            </ClickTooltip>
-            <ClickTooltip
-              inhoud={
-                <div className="space-y-1">
-                  <p className="text-sm font-semibold text-slate-800">Aangenomen en NHV-strijdige voorstellen</p>
-                  {strijdigeAangenomen.length === 0 ? (
-                    <p>Momenteel geen aangenomen voorstellen die strijdig zijn met de Natuurherstelverordening.</p>
-                  ) : (
-                    strijdigeAangenomen.map((v) => (
-                      <p key={v.id} className="text-slate-700"><span className="font-semibold">{v.titel}</span>{" "}<span className="text-slate-500">({v.datum} · {v.uitslag})</span></p>
-                    ))
-                  )}
-                  <p className="text-slate-500">Per voorstel: de specifieke NHV-bepaling met bron op het tabblad Stemgedrag.</p>
-                </div>
-              }
-            >
-              <Card className="p-4">
-                <div className="text-xs font-medium uppercase tracking-wide text-slate-500">NHV-strijdige plannen aangenomen</div>
-                <div className="mt-1 text-3xl font-extrabold tabular-nums text-red-600">{aangenomenStrijdig}</div>
-                <div className="mt-1 text-xs font-medium text-slate-500">van {VOORSTELLEN.length} voorstellen</div>
-              </Card>
-            </ClickTooltip>
-            <ClickTooltip
-              inhoud={
-                <div className="space-y-1">
-                  <p className="text-sm font-semibold text-slate-800">Uitspraken met ontwikkelaars in het gelijk</p>
-                  {UITSPRAKEN.filter((u) => u.uitkomstOntwikkelaar === "wel").map((u) => (
-                    <p key={u.id} className="text-slate-700"><span className="font-semibold">{u.titel}</span>{" "}<span className="text-slate-500">({u.instantie} · {u.datum})</span></p>
-                  ))}
-                  <p className="text-slate-500">Volledig overzicht en filters: tabblad Juridische uitspraken · bronnen: Raad van State, rechtspraak.nl, EHRM.</p>
-                </div>
-              }
-            >
-              <Card className="p-4">
-                <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Ontwikkelaars in het gelijk</div>
-                <div className="mt-1 text-3xl font-extrabold tabular-nums text-slate-800">
-                  {UITSPRAKEN.filter((u) => u.uitkomstOntwikkelaar === "wel").length}/{UITSPRAKEN.length}
-                </div>
-                <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconGavel className="h-3.5 w-3.5" /> uitspraken</div>
               </Card>
             </ClickTooltip>
           </div>
@@ -221,14 +159,10 @@ export default function App() {
           </>
           )}
 
-          <TabsContent value="overzicht"><OverzichtTab onOpenVoorstel={(id) => { setActiveTab("stemgedrag"); setZoekFocus({ soort: "voorstel", id }); }} /></TabsContent>
-          <TabsContent value="bomen"><BomenTab focus={zoekFocus} onFocusHandled={() => setZoekFocus(null)} onOpenParkhaven={() => setActiveTab("parkhaven")} /></TabsContent>
+          <TabsContent value="bomen"><BomenTab focus={null} onFocusHandled={() => {}} onOpenParkhaven={() => setActiveTab("parkhaven")} /></TabsContent>
           <TabsContent value="parkhaven"><ParkhavenTab /></TabsContent>
           <TabsContent value="compensatie"><CompensatieTab /></TabsContent>
-          <TabsContent value="stemgedrag"><StemgedragTab focus={zoekFocus} onFocusHandled={() => setZoekFocus(null)} /></TabsContent>
-          <TabsContent value="juridisch"><JuridischTab focus={zoekFocus} onFocusHandled={() => setZoekFocus(null)} /></TabsContent>
-          <TabsContent value="over"><OverTab onEmbed={() => setEmbedOpen(true)} /></TabsContent>
-        </Tabs>
+                  </Tabs>
 
         {/* FOOTER */}
         <footer className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-500">
