@@ -24,6 +24,7 @@ import {
 import { LIVE_KAP_KAART, LIVE_KAP_MINI } from "@/model/live";
 import { MELDINGEN, MELDING_LABEL } from "@/model/meldingen";
 import { Bar, CartesianGrid, ComposedChart, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import WijkTab from "@/tabs/WijkTab";
 
 /* Kleur van een wijk op de kroonkaart naar aanleiding van het percentage */
 function kroonKleur(pct: number) {
@@ -44,7 +45,7 @@ function kroonStatusTekst(pct: number, key: string) {
 /* ==========================================================================
    TAB: BOMEN & GROEN — kroonoppervlakte, balansen, kaarten, live data
    ========================================================================== */
-export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onWijkOpen }: { focus: ZoekFocus | null; onFocusHandled: () => void; onOpenParkhaven: () => void; onWijkOpen?: (key: string) => void }) {
+export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { focus: ZoekFocus | null; onFocusHandled: () => void; onOpenParkhaven: () => void }) {
   const [view, setView] = useState<"kaart" | "lijst" | "gemeente">("kaart");
   const [selMelding, setSelMelding] = useState<string | null>(null);
   const [kroonOpen, setKroonOpen] = useState(false);
@@ -156,8 +157,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onWij
                     onPointerEnter={(e) => { setHoverWijk(p.key); setWijkTip({ x: e.clientX, y: e.clientY }); }}
                     onPointerMove={(e) => setWijkTip({ x: e.clientX, y: e.clientY })}
                     onPointerLeave={() => setHoverWijk(null)}
-                    onClick={() => { const next = selWijk === p.key ? null : p.key; setSelWijk(next); if (next) onWijkOpen?.(next); }}
-                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const next = selWijk === p.key ? null : p.key; setSelWijk(next); if (next) onWijkOpen?.(next); } }}
+                    onClick={() => { const next = selWijk === p.key ? null : p.key; setSelWijk(next); }}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const next = selWijk === p.key ? null : p.key; setSelWijk(next); } }}
                   />
                 );
               })}
@@ -186,34 +187,6 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onWij
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#fbbf24" }} /> 10–20%</span>
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#f97316" }} /> &lt; 10% — vergroeningsopgave</span>
           </div>
-          {selWijk && !onWijkOpen && (() => {
-            const info = WIJK_INFO[selWijk];
-            const positief = info.mutatie?.startsWith("+");
-            const negatief = info.mutatie?.startsWith("-");
-            return (
-              <div className="mt-3 rounded-xl border border-slate-200 bg-white p-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-block h-3.5 w-3.5 rounded-sm" style={{ background: kroonKleur(info.pct) }} />
-                  <span className="font-bold text-slate-900">{info.naam}</span>
-                  {positief ? (
-                    <Badge className="border-transparent bg-emerald-100 text-emerald-800"><IconArrowTrendUp className="mr-1 h-3 w-3" /> Toegenomen (bomenbestand 2025)</Badge>
-                  ) : negatief ? (
-                    <Badge className="border-transparent bg-rose-100 text-rose-800"><IconArrowTrendDown className="mr-1 h-3 w-3" /> Afgenomen (bomenbestand 2025)</Badge>
-                  ) : (
-                    <Badge variant="outline" className="text-slate-600">Mutatie 2025: onbekend</Badge>
-                  )}
-                  <span className="ml-auto text-sm font-semibold text-slate-700">{info.opp} · {info.ha} ha boomkroon · {String(info.pct).replace(".", ",")}% bedekking</span>
-                </div>
-                <p className="mt-2 text-sm font-semibold text-slate-800">{kroonStatusTekst(info.pct, selWijk)}</p>
-                <p className="mt-1 text-sm text-slate-600">
-                  {info.mutatie
-                    ? `Bomenbestand-mutatie 2025: ${info.mutatie}. Bron: bomenbalans gemeente Rotterdam. Het effect op de boomkroonoppervlakte is zichtbaar bij de volgende meting.`
-                    : "Voor dit gebied is uit de bomenbalans 2025 geen aparte mutatie bekend; het bomenbestand bleef hier nagenoeg gelijk. Het effect op de boomkroonoppervlakte is zichtbaar bij de volgende meting."}
-                  {" "}De NHV verplicht vanaf 2031 een toenemende trend in de boomkroonbedekking.
-                </p>
-              </div>
-            );
-          })()}
           <p className="mt-3 text-xs text-slate-500">
             Boomkroonbedekking per wijk: meting april 2025 ({" "}
             <a href={KROON_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Klimaateffectatlas — Bomen per buurt</a>
@@ -221,6 +194,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onWij
           </p>
         </CardContent>
       </Card>
+      {selWijk && <WijkTab wijkKey={selWijk} onWijkChange={setSelWijk} />}
+
       {/* Trendgrafiek */}
       <Card>
         <CardHeader>
