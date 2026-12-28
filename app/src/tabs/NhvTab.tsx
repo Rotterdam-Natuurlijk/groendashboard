@@ -3,14 +3,15 @@ import { IconArrowTrendDown, IconArrowTrendUp, IconChart, IconCheck, IconClock, 
 import { KaartTip } from "@/components/kaart/MeldingenKaart";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ClickTooltip, IcoonInfo } from "@/components/common";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER, THEME } from "@/model/config";
 import { nf } from "@/model/raads";
 import {
-BOMEN_KAP_2025, GEM_KROON_PER_BOOM, KROON_BRON, KROON_OPP_HA,
-  KROON_PCT_GEMEENTE, KROON_PCT_STED, NHV_NULPUNT,
-  Netto, Rotterdam, ClickTooltip, Wat, Het, Natuurherstelverordening, Klimaateffectatlas, KROON_M2_PER_INWONER, Steden, IcoonInfo, KROON_KM2_STED, NETTO_TOENAME_2025, Bij, EPA, Beweeg, Meting, Bomen, Details, Boomkroon, Rotterdammer, KROON_OPP_M2, INWONERS, BOMEN_TOTAAL_INCL_BOS, Trend, BOMEN_TREND, ResponsiveContainer, LineChart, XAxis, YAxis, Math, Tooltip, Per, Number, Line, THEME,
+  BOMEN_KAP_2025, BOMEN_TOTAAL_INCL_BOS, BOMEN_TREND, GEM_KROON_PER_BOOM,
+  INWONERS, KROON_BRON, KROON_KM2_STED, KROON_M2_PER_INWONER, KROON_OPP_HA,
+  KROON_OPP_M2, KROON_PCT_GEMEENTE, KROON_PCT_STED, NETTO_TOENAME_2025, NHV_NULPUNT,
 } from "@/model/stedelijk";
 
 /* ==========================================================================
@@ -19,6 +20,7 @@ BOMEN_KAP_2025, GEM_KROON_PER_BOOM, KROON_BRON, KROON_OPP_HA,
    ========================================================================== */
 export default function NhvTab() {
   const [tijdlijnTip, setTijdlijnTip] = useState<{ fase: string; x: number; y: number } | null>(null);
+  const [kroonOpen, setKroonOpen] = useState(false);
 
   return (
     <div className="space-y-5">
@@ -329,6 +331,77 @@ export default function NhvTab() {
             </div>
           </CardContent>
         </Card>
+      <Dialog open={kroonOpen} onOpenChange={setKroonOpen}>
+        <DialogContent className="max-h-[85vh] max-w-3xl overflow-y-auto border border-slate-200 bg-white text-slate-900 shadow-xl">
+          <DialogHeader>
+            <DialogTitle className="text-left text-xl">Netto boomkroonoppervlakte: details</DialogTitle>
+            <p className="text-left text-sm text-slate-600">Meting april 2025 (Klimaateffectatlas — Bomen per buurt, alle 92 Rotterdamse buurten) · maatstaf: artikel 8 Natuurherstelverordening.</p>
+          </DialogHeader>
+          <div className="space-y-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="rounded-xl border border-slate-200 p-3">
+                <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{nf.format(KROON_OPP_HA)} ha</div>
+                <div className="text-xs text-slate-600">totale boomkroonoppervlakte</div>
+              </div>
+              <div className="rounded-xl border border-slate-200 p-3">
+                <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_GEMEENTE}%</div>
+                <div className="text-xs text-slate-600">van het gemeentegebied</div>
+              </div>
+              <div className="rounded-xl border border-slate-200 p-3">
+                <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_M2_PER_INWONER} m²</div>
+                <div className="text-xs text-slate-600">boomkroon per Rotterdammer</div>
+              </div>
+              <div className="rounded-xl border border-slate-200 p-3">
+                <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</div>
+                <div className="text-xs text-slate-600">in het hele stedelijke gebied</div>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="mb-2 text-sm font-bold text-slate-700">Boomkroon naar terreintype</h4>
+              <div className="space-y-2">
+                {KROON_PER_TYPE.map((t) => (
+                  <div key={t.label} className="flex items-center gap-3 text-sm">
+                    <div className="w-32 shrink-0 text-xs text-slate-500 sm:w-56">{t.label}</div>
+                    <div className="h-4 flex-1 overflow-hidden rounded-full bg-slate-100" role="img" aria-label={`${t.label}: ${t.deel}%`}>
+                      <div className="h-full rounded-full bg-emerald-600" style={{ width: `${t.deel}%` }} />
+                    </div>
+                    <div className="w-28 shrink-0 text-right text-xs tabular-nums text-slate-600">{nf.format(t.ha)} ha · {t.deel}%</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="mb-2 text-sm font-bold text-slate-700">Boomkroonbedekking per wijk (CBS-wijkindeling)</h4>
+              <div className="space-y-1.5">
+                {KROON_PER_WIJK.map((w) => (
+                  <div key={w.wijk} className="flex items-center gap-3 text-sm">
+                    <div className="w-32 shrink-0 text-xs font-medium text-slate-700 sm:w-44">{w.wijk}</div>
+                    <div className="h-4 flex-1 overflow-hidden rounded-full bg-slate-100" role="img" aria-label={`${w.wijk}: ${w.pct}% boomkroonbedekking`}>
+                      <div className={`h-full rounded-full ${w.pct < 10 ? "bg-amber-500" : "bg-emerald-600"}`} style={{ width: `${(w.pct / 30.9) * 100}%` }} />
+                    </div>
+                    <div className="w-28 shrink-0 text-right text-xs tabular-nums text-slate-600">{w.pct.toFixed(1).replace(".", ",")}% · {nf.format(w.ha)} ha</div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-slate-500">Onder 10% boomkroonbedekking wijst de 3-30-300 Vuistregel (minimaal 30% in woonbuurten) op een vergroeningsopgave. Haven- en bedrijventerreinen: Botlek, Europoort/Maasvlakte, Waalhaven, Eemhaven, Vondelingenplaat e.a.</p>
+            </div>
+
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+              <div className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-emerald-800"><IconGavel className="h-3.5 w-3.5" /> NHV-artikel 8</div>
+              <p className="text-sm text-emerald-900">Tot 2030: geen nettoverlies van boomkroonbedekking en stedelijke groene ruimte. Vanaf 1 januari 2031: elke zes jaar een toenemende trend. De eis geldt binnen de officiële stedelijke ecosysteemgebieden; de Rotterdamse havengebieden vallen daar grotendeels buiten.</p>
+            </div>
+
+            <p className="text-xs text-slate-500">
+              Methode: sommatie van de boomkroonoppervlaktes van alle 92 Rotterdamse buurten uit de{" "}
+              <a href={KROON_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">Klimaateffectatlas — Bomen per buurt (april 2025)</a>.{" "}
+              Voor de officiële NHV-beoordeling gebruikt de EU de Copernicus-afbakening van stedelijke ecosysteemgebieden; die kan iets afwijken van deze gemeentebrede meting.{" "}
+              <a href={NHV_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">Natuurherstelverordening — Cobra Groeninzicht</a>.
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
