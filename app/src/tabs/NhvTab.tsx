@@ -21,7 +21,7 @@ import {
    TAB: NHV — doelen artikel 8, stand t.o.v. het nulpunt, boomkroontrend
    (verplaatst uit BomenTab)
    ========================================================================== */
-export default function NhvTab({ onOpenParkhaven }: { onOpenParkhaven?: () => void }) {
+export default function NhvTab({ onOpenParkhaven, onWijkOpen }: { onOpenParkhaven?: () => void; onWijkOpen?: (key: string) => void }) {
   const [tijdlijnTip, setTijdlijnTip] = useState<{ fase: string; x: number; y: number } | null>(null);
   const [kroonOpen, setKroonOpen] = useState(false);
   const [batenUitlegOpen, setBatenUitlegOpen] = useState(false);
@@ -31,7 +31,6 @@ export default function NhvTab({ onOpenParkhaven }: { onOpenParkhaven?: () => vo
   const [wijkRestOpen, setWijkRestOpen] = useState(false);
   const [batenPeriode, setBatenPeriode] = useState<"aanplant2026" | "aanplant5jaar">("aanplant5jaar");
   const [batenLocatie, setBatenLocatie] = useState<"stad" | "parkhaven">("stad");
-  const onWijkOpen: ((key: string) => void) | undefined = undefined;
 
   return (
     <div className="space-y-5">
