@@ -24,6 +24,7 @@ import {
 import { LIVE_KAP_KAART, LIVE_KAP_MINI } from "@/model/live";
 import { MELDINGEN, MELDING_LABEL } from "@/model/meldingen";
 import { Bar, CartesianGrid, ComposedChart, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import WijkTab from "@/tabs/WijkTab";
 
 /* Kleur van een wijk op de kroonkaart naar aanleiding van het percentage */
 function kroonKleur(pct: number) {
@@ -44,7 +45,7 @@ function kroonStatusTekst(pct: number, key: string) {
 /* ==========================================================================
    TAB: BOMEN & GROEN — kroonoppervlakte, balansen, kaarten, live data
    ========================================================================== */
-export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onWijkOpen }: { focus: ZoekFocus | null; onFocusHandled: () => void; onOpenParkhaven: () => void; onWijkOpen?: (key: string) => void }) {
+export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { focus: ZoekFocus | null; onFocusHandled: () => void; onOpenParkhaven: () => void }) {
   const [view, setView] = useState<"kaart" | "lijst" | "gemeente">("kaart");
   const [selMelding, setSelMelding] = useState<string | null>(null);
   const [kroonOpen, setKroonOpen] = useState(false);
@@ -156,8 +157,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onWij
                     onPointerEnter={(e) => { setHoverWijk(p.key); setWijkTip({ x: e.clientX, y: e.clientY }); }}
                     onPointerMove={(e) => setWijkTip({ x: e.clientX, y: e.clientY })}
                     onPointerLeave={() => setHoverWijk(null)}
-                    onClick={() => { const next = selWijk === p.key ? null : p.key; setSelWijk(next); if (next) onWijkOpen?.(next); }}
-                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const next = selWijk === p.key ? null : p.key; setSelWijk(next); if (next) onWijkOpen?.(next); } }}
+                    onClick={() => { const next = selWijk === p.key ? null : p.key; setSelWijk(next); }}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const next = selWijk === p.key ? null : p.key; setSelWijk(next); } }}
                   />
                 );
               })}
@@ -186,7 +187,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onWij
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#fbbf24" }} /> 10–20%</span>
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#f97316" }} /> &lt; 10% — vergroeningsopgave</span>
           </div>
-          {selWijk && !onWijkOpen && (() => {
+          {false && selWijk && (() => {
             const info = WIJK_INFO[selWijk];
             const positief = info.mutatie?.startsWith("+");
             const negatief = info.mutatie?.startsWith("-");
@@ -221,6 +222,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onWij
           </p>
         </CardContent>
       </Card>
+      {selWijk && <WijkTab wijkKey={selWijk} onWijkChange={setSelWijk} />}
+
       {/* Trendgrafiek */}
       <Card>
         <CardHeader>
