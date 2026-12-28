@@ -1,6 +1,6 @@
 # Berekeningen — controleerbaar overzicht
 
-Alle berekeningen achter de tabbladen **Bomen & Groen**, **Parkhaven** en **Compensatie**, met formules en uitgewerkte voorbeelden. Automatische controle: `python3 compensatiemodel-controle.py` (checkt elke telling hieronder tegen de bronwaarden).
+Alle berekeningen achter de tabbladen **Bomen & Groen**, **Parkhaven**, **Compensatie** en **NHV**, met formules en uitgewerkte voorbeelden. Automatische controle: `python3 compensatiemodel-controle.py` (checkt elke telling hieronder tegen de bronwaarden).
 
 ## 1. Constanten (uit `ITREE`-blok in `RotterdamGroenDashboard.tsx`)
 
@@ -93,6 +93,9 @@ Formule: `n = ceil(jaarwaarde boom / jaarwaarde per herplantboom)`; koeling = wa
 | Bomen per deelgebied | West 19.763 · Centrum 17.635 · Oost 44.030 · Charlois 16.667 · Zuid 12.285 · IJsselmonde 17.304 | som ≈ 127.684 (register subset) |
 | Bomenbalans | aangeplant − verwijderd per jaar | 2024: **+536**, 2025: **+1.155** |
 | Kroonlabel per wijk | ≥30% voldoet · ≥20% richting 30% · ≥10% onderweg · <10% opgave | NHV-doel 30% |
+| Wijk-KPI: kroon per wijkbewoner | (ha kroon × 10.000 m²) ÷ inwoners wijk | Rotterdam West: 100 ha × 10.000 ÷ 76.883 = **13,0 m²** |
+| Wijk-KPI: bomen per wijkbewoner (schatting) | m² per inwoner ÷ GEM_KROON_PER_BOOM (43 m²) | Rotterdam West: 13,0 ÷ 43 = **0,30** |
+| Boom-smiley (BoomSmiley) | pct ≥30 → 3 vol · ≥20 → 2 half vol · ≥10 → 1 paar blaadjes · <10 → 0 kaal | boomNiveau(pct) |
 | Bomenregister live | ArcGIS count: `AANWEZIGHEID='Aanwezig'` | ca. 194.000 |
 
 ## 6. Zelf controleren

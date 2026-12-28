@@ -80,11 +80,12 @@ groendashboard/                  ← git root
         │   └── utils.ts         ← cn() class-merge helper
         ├── components/
         │   ├── ui/              ← vendored shadcn/ui: badge, card, dialog, input, select, tabs
-        │   ├── common/          ← shared widgets: StemIcon, ScoreMeter, NhBadge, ClickTooltip, Skeleton
+        │   ├── common/          ← shared widgets: StemIcon, ScoreMeter, NhBadge, ClickTooltip, Skeleton, BoomSmiley
         │   └── kaart/           ← MeldingenKaart (SVG district map with reports)
         └── tabs/                ← one file per dashboard tab (zie §5)
             ├── BomenTab.tsx      ├── ParkhavenTab.tsx
             ├── CompensatieTab.tsx └── NhvTab.tsx
+            └── WijkTab.tsx        ← wijk-KPI-blok, ingebed onder de wijkkaart in BomenTab (geen aparte tab)
 ```
 
 ---
@@ -176,7 +177,7 @@ importing from `tabs/`, a model file importing a component), restructure instead
 
 - **Before writing a new component, look for an existing one**: `components/ui/` has the
   shadcn primitives (Badge, Card, Dialog, Input, Select, Tabs); `components/common/` has
-  domain widgets (StemIcon, ScoreMeter, NhBadge, ClickTooltip, Skeleton).
+  domain widgets (StemIcon, ScoreMeter, NhBadge, ClickTooltip, Skeleton, BoomSmiley).
 - **Extract on the second use.** The moment a piece of JSX or logic appears in two tabs,
   move it to `components/common/` (UI) or `model/` (calculation). Duplicated vote-colour
   logic or tooltip markup is a bug waiting to happen.
@@ -192,7 +193,7 @@ importing from `tabs/`, a model file importing a component), restructure instead
 
   ```tsx
   /* ==========================================================================
-     TAB: OVERZICHT — KPI's en samenvattingen per onderwerp
+     TAB: BOMEN & GROEN — boomkroon, balansen, kaarten
      ========================================================================== */
   ```
 

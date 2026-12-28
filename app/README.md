@@ -27,6 +27,11 @@ app/
     ├── lib/
     │   ├── icons.ts        # shim voor de betaalde nucleo-sharp-iconen (lucide-react)
     │   └── utils.ts        # cn()-helper
+    ├── model/              # domeinlogica: JSON → getypeerde constanten + pure functies
+    ├── hooks/              # useLiveData, useCountUp
+    ├── components/common/  # BoomSmiley, ClickTooltip, Skeleton, …
+    ├── tabs/               # één bestand per tab: BomenTab, ParkhavenTab, CompensatieTab, NhvTab
+    │   └── WijkTab.tsx     # wijk-KPI-blok, ingebed onder de wijkkaart in BomenTab (geen aparte tab)
     └── data/               # de "database": 7 JSON-bestanden
         ├── raads.json      # raadsleden, voorstellen, stemmen
         ├── partijen.json   # kleuren, zetels, coalitie
@@ -40,6 +45,11 @@ app/
 ## Data
 
 De app leest uitsluitend de JSON-bestanden in `src/data/`. Er zit geen data in de componenten. De JSON is nu een momentopname; op termijn schrijft `laad-raadsdata.py` (Python-pijplijn) deze bestanden direct, en daarna kan een backend-database de JSON-laag vervangen zonder de UI aan te passen.
+
+## Tabbladen
+
+- **Bomen & Groen** (standaard): wijkkaart boomkroon, trendgrafiek, live kaarten. Klik op een wijk → de wijk-KPI's (WijkTab) klappen open direct onder de wijkkaart.
+- **Parkhaven**, **Compensatie** en **NHV** (NHV-doelstellingen, stand t.o.v. nulpunt, boomkroontrend, kaarten en overzicht per wijk/stadsdeel).
 
 ## Deployen
 
