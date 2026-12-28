@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { IconChart, IconLeaf, IconMapPin, IconUsers2 } from "@/lib/icons";
+import { BoomSmiley, boomNiveau } from "@/components/common/BoomSmiley";
 import { nf } from "@/model/raads";
 import {
   GEM_KROON_PER_BOOM, INWONERS, KROON_M2_PER_INWONER, KROON_OPP_M2,
@@ -74,7 +75,7 @@ export default function WijkTab({ wijkKey, onWijkChange }: { wijkKey: string; on
               </Card>
             )}
             <Card className="p-4">
-              <div className="text-xs font-medium uppercase tracking-wide text-slate-500">NHV-status boomkroon</div>
+              <div className="flex items-center justify-between gap-2"><div className="text-xs font-medium uppercase tracking-wide text-slate-500">NHV-status boomkroon</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
               <div className="mt-2"><Badge className={status.kleur}>{status.label}</Badge></div>
               <div className="mt-1 text-xs font-medium text-slate-500">3-30-300-vuistregel: 30% in woonbuurten</div>
             </Card>
@@ -85,6 +86,15 @@ export default function WijkTab({ wijkKey, onWijkChange }: { wijkKey: string; on
                 <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconChart className="h-3.5 w-3.5" /> jaarmutatie per wijk (bomenbalans)</div>
               </Card>
             )}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg bg-slate-100 p-3">
+            <span className="text-xs font-bold uppercase tracking-wide text-slate-500">Boom-smiley</span>
+            {([0, 1, 2, 3] as const).map((n) => (
+              <span key={n} className="flex items-center gap-1.5 text-xs text-slate-600">
+                <BoomSmiley niveau={n} className="h-7 w-7" />
+                {n === 0 ? "kaal (<10%)" : n === 1 ? "paar blaadjes (10-20%)" : n === 2 ? "half vol (20-30%)" : "volle boom (≥30%)"}
+              </span>
+            ))}
           </div>
           {inwoners === 0 && (
             <p className="text-sm text-slate-600">Haven- en bedrijventerreinen is virtually onbewoond: per bewoner is geen betekenisvol gemiddelde. De wijk telt wel {nf.format(info.ha)} ha boomkroon ({pctStr}% bedekking).</p>
