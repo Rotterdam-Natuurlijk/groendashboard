@@ -3,7 +3,9 @@ import { IconArrowTrendDown, IconArrowTrendUp, IconChart, IconCheck, IconClock, 
 import { KaartTip } from "@/components/kaart/MeldingenKaart";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER } from "@/model/config";
+import { ClickTooltip, IcoonInfo } from "@/components/common";
+import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER, THEME } from "@/model/config";
 import { nf } from "@/model/raads";
 import {
 BOMEN_KAP_2025, GEM_KROON_PER_BOOM, KROON_BRON, KROON_OPP_HA,
