@@ -187,7 +187,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#fbbf24" }} /> 10–20%</span>
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#f97316" }} /> &lt; 10% — vergroeningsopgave</span>
           </div>
-          {false && selWijk && (() => {
+          {selWijk !== null && false && (() => {
             const info = WIJK_INFO[selWijk];
             const positief = info.mutatie?.startsWith("+");
             const negatief = info.mutatie?.startsWith("-");
