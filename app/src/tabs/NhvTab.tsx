@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { IconArrowTrendDown, IconArrowTrendUp, IconChart, IconCheck, IconClock, IconEye, IconGavel } from "@/lib/icons";
+import { IconArrowTrendDown, IconArrowTrendUp, IconChart, IconCheck, IconClock, IconEye, IconGavel, IconLeaf } from "@/lib/icons";
 import { KaartTip } from "@/components/kaart/MeldingenKaart";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER } from "@/model/config";
 import { nf } from "@/model/raads";
 import {
-  BOMEN_KAP_2025, GEM_KROON_PER_BOOM, KROON_BRON, KROON_OPP_HA,
+BOMEN_KAP_2025, GEM_KROON_PER_BOOM, KROON_BRON, KROON_OPP_HA,
   KROON_PCT_GEMEENTE, KROON_PCT_STED, NHV_NULPUNT,
+  Netto, Rotterdam, ClickTooltip, Wat, Het, Natuurherstelverordening, Klimaateffectatlas, KROON_M2_PER_INWONER, Steden, IcoonInfo, KROON_KM2_STED, NETTO_TOENAME_2025, Bij, EPA, Beweeg, Meting, Bomen, Details, Boomkroon, Rotterdammer, KROON_OPP_M2, INWONERS, BOMEN_TOTAAL_INCL_BOS, Trend, BOMEN_TREND, ResponsiveContainer, LineChart, XAxis, YAxis, Math, Tooltip, Per, Number, Line, THEME,
 } from "@/model/stedelijk";
 
 /* ==========================================================================
@@ -226,6 +227,106 @@ export default function NhvTab() {
           </p>
         </CardContent>
       </Card>
+        <Card className="bg-gradient-to-br from-emerald-600 to-emerald-800 text-white md:col-span-2">
+          <CardHeader className="pb-2">
+            <CardTitle className="flex items-center gap-2 text-sm font-medium uppercase tracking-wide text-emerald-100">
+              <IconLeaf className="h-4 w-4" /> Netto boomkroonoppervlakte in Rotterdam (NHV-artikel 8)
+              <ClickTooltip
+                className="ml-1"
+                inhoud={
+                  <div className="space-y-1">
+                    <p className="text-sm font-semibold text-slate-800">Wat is boomkroonoppervlakte?</p>
+                    <p>Het grondoppervlak dat van bovenaf door boomkronen wordt bedekt: de officiële maat van de Natuurherstelverordening (NHV) voor stedelijk groen, gemeten met luchtfoto-analyse (Klimaateffectatlas, meting april 2025).</p>
+                    <p>Rotterdam: {nf.format(KROON_OPP_HA)} hectare boomkroon, {KROON_PCT_GEMEENTE}% van het gemeentegebied en {KROON_M2_PER_INWONER} m² per inwoner. 72% groeit op openbare grond.</p>
+                    <p className="text-slate-500">NHV-art. 8: tot 2030 geen nettoverlies t.o.v. de nulmeting, vanaf 1 januari 2031 elke zes jaar een aantoonbaar toenemende trend. Steden onder de referentiewaarde hebben een vergroeningsopgave.</p>
+                  </div>
+                }
+              >
+                <IcoonInfo className="h-4 w-4 text-emerald-100" />
+              </ClickTooltip>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-wrap items-end gap-6">
+              <div>
+                <div className="text-5xl font-extrabold tabular-nums">{nf.format(countUp)} <span className="text-xl font-semibold text-emerald-100">m²</span></div>
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-emerald-100">
+                  <IconArrowTrendUp className="h-4 w-4" /> {nf.format(KROON_OPP_HA)} hectare · {KROON_PCT_GEMEENTE}% van het gemeentegebied
+                </p>
+              </div>
+              <div className="flex gap-4 rounded-xl bg-emerald-900/30 p-4 text-sm">
+                <div>
+                  <div className="text-2xl font-bold tabular-nums">{KROON_PCT_STED}%</div>
+                  <div className="text-emerald-100">bedekking in het hele stedelijke gebied ({KROON_KM2_STED} km², excl. haven- en industriegebied)</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold tabular-nums">+{nf.format(NETTO_TOENAME_2025)}</div>
+                  <div className="text-emerald-100">bomen erbij in 2025 (netto) · {nf.format(BOMEN_KAP_2025)} bomen in verleende kapvergunningen</div>
+                </div>
+              </div>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-emerald-50">
+              <span className="font-semibold">Wat betekent dit getal?</span>{" "}
+              De boomkroonoppervlakte is het grondoppervlak dat van bovenaf door boomkronen wordt bedekt: de officiële NHV-maat voor stedelijk groen. Rotterdam telt {nf.format(KROON_OPP_HA)} hectare ({KROON_PCT_GEMEENTE}% van het gemeentegebied, {KROON_M2_PER_INWONER} m² per inwoner), gemeten in april 2025. Bij middagzon is dit oppervlak ook de schaduw die alle bomen samen werpen; op schaduwplekken liggen oppervlakken volgens de US EPA tot 11-25°C koeler dan in de volle zon. Beweeg over het info-pictogram voor de volledige uitleg.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs text-emerald-200">
+                NHV-art. 8: tot 2030 geen nettoverlies van boomkroonbedekking in stedelijk gebied, vanaf 2031 elke zes jaar een toenemende trend · Meting:{" "}
+                <a href={KROON_BRON} target="_blank" rel="noreferrer" className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">Klimaateffectatlas — Bomen per buurt (april 2025)</a>
+              </p>
+              <button
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                onClick={() => setKroonOpen(true)}
+              >
+                <IconEye className="h-3.5 w-3.5" /> Details: per wijk en type
+              </button>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="flex items-center gap-2 text-sm font-medium uppercase tracking-wide text-slate-500">
+              <IconChart className="h-4 w-4" /> Boomkroon per Rotterdammer
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-5xl font-extrabold text-emerald-700">{KROON_M2_PER_INWONER} <span className="text-xl font-semibold text-slate-400">m²</span></div>
+            <p className="mt-1 text-sm text-slate-600">{nf.format(KROON_OPP_M2)} m² boomkroon ÷ {nf.format(INWONERS)} inwoners (1 jan 2025) · ±{(BOMEN_TOTAAL_INCL_BOS / INWONERS).toFixed(2).replace(".", ",")} bomen per inwoner ({nf.format(BOMEN_TOTAAL_INCL_BOS)} bomen incl. bosplantsoen)</p>
+            <p className="mt-2 text-xs text-slate-400">Trend bomenbestand openbaar gebied (beweeg over de lijn voor jaartallen):</p>
+            <div
+              className="mt-2 h-28"
+              role="img"
+              aria-label={`Trend bomenbestand openbaar gebied, ${BOMEN_TREND[0].jaar} tot ${BOMEN_TREND[BOMEN_TREND.length - 1].jaar}: van ${nf.format(BOMEN_TREND[0].stand)} naar ${nf.format(BOMEN_TREND[BOMEN_TREND.length - 1].stand)} bomen`}
+            >
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={BOMEN_TREND} margin={{ top: 6, right: 4, left: 0, bottom: 0 }}>
+                  <XAxis
+                    dataKey="jaar"
+                    interval={0}
+                    tick={{ fontSize: 10, fill: "#64748b" }}
+                    tickLine={false}
+                    axisLine={{ stroke: "#e2e8f0" }}
+                  />
+                  <YAxis
+                    domain={["dataMin - 1500", "dataMax + 1500"]}
+                    tick={{ fontSize: 10, fill: "#64748b" }}
+                    tickLine={false}
+                    axisLine={false}
+                    width={34}
+                    tickFormatter={(v: number) => `${Math.round(v / 1000)}k`}
+                  />
+                  <Tooltip
+                    formatter={(value: number) => [nf.format(value), "Bomen in beheer"]}
+                    labelFormatter={(jaar: string) => `Per 1 januari ${Number(jaar) + 1}`}
+                    contentStyle={{ fontSize: 12, borderRadius: 8, border: "1px solid #e2e8f0", padding: "6px 10px" }}
+                  />
+                  <Line type="monotone" dataKey="stand" stroke={THEME.primair} strokeWidth={2.5} dot={{ r: 3 }} activeDot={{ r: 5 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
     </div>
   );
 }
