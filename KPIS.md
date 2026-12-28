@@ -14,5 +14,6 @@ Eenvoudige meters waarmee iedereen (zonder domeinkennis) snapt hoe het met het g
 | 8 | **Waar staat het meeste/minste groen?** | bomen per deelgebied | meeste **Oost (44.030)**, minste **Zuid (12.285)** | gelijker verdeeld | Bomenregister per deelgebied |
 | 9 | **Horen burgers het als een boom in gevaar is?** | aantal burgermeldingen | doorlopend op kaart | elke melding serieus opvolgen | Bomenspotter.nl |
 | 10 | **Wat levert een boom op?** | jaarbaten per m² kroon (EuroTrees) | **€ 15,97 per m²/jr** (volwassen boom) | — (inzicht in waarde van groen) | EuroTrees / i-Tree NL |
+| 11 | **Hoeveel boomkroon heeft mijn wijk per bewoner?** | wijk-KPI onder de wijkkaart (klik op een wijk); boom-smiley geeft het NHV-niveau | bijv. Rotterdam West **13,0 m²** (Rotterdam-gemiddelde 43,9 m²) | 30%-norm per wijk | Klimaateffectatlas apr 2025 + OIS/wijkprofiel inwoners |
 
 **Uitleg in één zin:** Rotterdam wint netto bomen (+1.155 in 2025), maar slechts 10 van elke 100 vierkante meters stad zijn bedekt met bomen — ver onder het wettelijke doel van 30, dat nu slechts 1 van de 14 wijken haalt.
