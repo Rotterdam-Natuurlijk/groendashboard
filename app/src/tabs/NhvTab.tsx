@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useCountUp } from "@/hooks/useCountUp";
 import { IconArrowTrendDown, IconArrowTrendUp, IconChart, IconCheck, IconClock, IconEye, IconGavel, IconLeaf } from "@/lib/icons";
 import { KaartTip } from "@/components/kaart/MeldingenKaart";
 import { Badge } from "@/components/ui/badge";
@@ -20,9 +21,11 @@ import {
    TAB: NHV — doelen artikel 8, stand t.o.v. het nulpunt, boomkroontrend
    (verplaatst uit BomenTab)
    ========================================================================== */
-export default function NhvTab() {
+export default function NhvTab({ onOpenParkhaven }: { onOpenParkhaven?: () => void }) {
   const [tijdlijnTip, setTijdlijnTip] = useState<{ fase: string; x: number; y: number } | null>(null);
   const [kroonOpen, setKroonOpen] = useState(false);
+  const [batenUitlegOpen, setBatenUitlegOpen] = useState(false);
+  const countUp = useCountUp(KROON_OPP_M2);
   const [selWijk, setSelWijk] = useState<string | null>(null);
   const [wijkTabelOpen, setWijkTabelOpen] = useState(true);
   const [wijkRestOpen, setWijkRestOpen] = useState(false);
