@@ -44,7 +44,7 @@ function kroonStatusTekst(pct: number, key: string) {
 /* ==========================================================================
    TAB: BOMEN & GROEN — kroonoppervlakte, balansen, kaarten, live data
    ========================================================================== */
-export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { focus: ZoekFocus | null; onFocusHandled: () => void; onOpenParkhaven: () => void }) {
+export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onWijkOpen }: { focus: ZoekFocus | null; onFocusHandled: () => void; onOpenParkhaven: () => void; onWijkOpen?: (key: string) => void }) {
   const [view, setView] = useState<"kaart" | "lijst" | "gemeente">("kaart");
   const [selMelding, setSelMelding] = useState<string | null>(null);
   const [kroonOpen, setKroonOpen] = useState(false);
@@ -160,8 +160,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
                     onPointerEnter={(e) => { setHoverWijk(p.key); setWijkTip({ x: e.clientX, y: e.clientY }); }}
                     onPointerMove={(e) => setWijkTip({ x: e.clientX, y: e.clientY })}
                     onPointerLeave={() => setHoverWijk(null)}
-                    onClick={() => setSelWijk(selWijk === p.key ? null : p.key)}
-                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelWijk(selWijk === p.key ? null : p.key); } }}
+                    onClick={() => { const next = selWijk === p.key ? null : p.key; setSelWijk(next); if (next) onWijkOpen?.(next); }}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const next = selWijk === p.key ? null : p.key; setSelWijk(next); if (next) onWijkOpen?.(next); } }}
                   />
                 );
               })}
@@ -190,7 +190,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#fbbf24" }} /> 10–20%</span>
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#f97316" }} /> &lt; 10% — vergroeningsopgave</span>
           </div>
-          {selWijk && (() => {
+          {selWijk && !onWijkOpen && (() => {
             const info = WIJK_INFO[selWijk];
             const positief = info.mutatie?.startsWith("+");
             const negatief = info.mutatie?.startsWith("-");
@@ -599,8 +599,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
                       tabIndex={0}
                       role="button"
                       aria-label={`${r.naam}: ${r.ha} hectare boomkroon, ${String(r.pct).replace(".", ",")}% bedekking. Enter om deze wijk op de kaart te selecteren.`}
-                      onClick={() => setSelWijk(geselecteerd ? null : (r.key ?? null))}
-                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelWijk(geselecteerd ? null : (r.key ?? null)); } }}
+                      onClick={() => { const next = geselecteerd ? null : (r.key ?? null); setSelWijk(next); if (next) onWijkOpen?.(next); }}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const next = geselecteerd ? null : (r.key ?? null); setSelWijk(next); if (next) onWijkOpen?.(next); } }}
                       className={`cursor-pointer border-b border-slate-100 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 ${geselecteerd ? "bg-emerald-50" : ""}`}
                     >
                       <td className="px-3 py-2 pl-6 text-slate-700">{r.naam}</td>
