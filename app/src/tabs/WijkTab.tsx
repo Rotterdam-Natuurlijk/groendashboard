@@ -179,6 +179,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                     <div className="mt-2 w-full">
                       <MiniTrend punten={k.trend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
                     </div>
+                  </div>
                 </Card>
               </ClickTooltip>
             ))}
