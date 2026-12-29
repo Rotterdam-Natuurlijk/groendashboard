@@ -70,9 +70,18 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
   const balansTrend = trendJaren.map((b) => (b.geplant ?? 0) - (b.gekapt ?? 0));
   const standTrend = trendJaren.map((b) => b.stand);
   const nulpuntIdx = 0; /* NHV-nulpunt 18-08-2024 is het startpunt van de trend */
-  const kroonTrend = standTrend.map((s) => (s / standTrend[standTrend.length - 1]) * info.pct);
-  const benefitsTrend = (perM2: number) => standTrend.map((s) => Math.round((kroonM2 * (s / standTrend[standTrend.length - 1])) * perM2));
-  const scoreNiveau: 0 | 2 | 3 = info.pct >= 30 ? 3 : info.pct >= 20 ? 2 : 0;
+  /* per-wijk trend: bij wijkmutatie (bomenbalans) nulpunt 2024 = huidig minus mutatie;
+     anders proportionele groei van het gemeentelijk bomenbestand sinds NHV-nulpunt */
+  const mutM = info.mutatie ? (parseFloat((info.mutatie.match(/[+-]\\d+/)?.[0] ?? "0").replace(",", ".")) * GEM_KROON_PER_BOOM) : 0;
+  const stand25 = standTrend[standTrend.length - 1];
+  const stand24 = standTrend[0];
+  const kroonWijkTrend = mutM !== 0
+    ? [kroonM2 - mutM, kroonM2]
+    : standTrend.map((s) => kroonM2 * (s / stand25));
+  const kroonTrend = kroonWijkTrend.map((m2) => (m2 / (oppHa * 10000)) * 100);
+  const bomenWijkTrend = kroonWijkTrend.map((m2) => Math.round(m2 / GEM_KROON_PER_BOOM));
+  const benefitsWijkTrend = (perM2: number) => kroonWijkTrend.map((m2) => Math.round(m2 * perM2));
+    const scoreNiveau: 0 | 2 | 3 = info.pct >= 30 ? 3 : info.pct >= 20 ? 2 : 0;
   const scoreLabel = info.pct >= 30 ? "voldoende (≥30% NHV-norm)" : info.pct >= 20 ? "matig (20–30%)" : "onvoldoende (<20%)";
 
   return (
@@ -131,7 +140,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: stabiel of groeiend · elk jaar positieve balans (NHV: geen nettoverlies)</div>
                 </div>
                 <div className="mt-2 w-full">
-                  <MiniTrend punten={standTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
+                  <MiniTrend punten={bomenWijkTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
                 </div>
               </div>
             </Card>
@@ -149,12 +158,12 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 
                 
                 
-                { titel: "Schaduw (gemeten kroon)", waarde: nf.format(kroonM2) + " m²", doel: "meer kroon = meer schaduw/koeling", trend: benefitsTrend(1), uitleg: "De boomkroon zelf is de schaduw: kroonoppervlakte (m²) van de wijk. Groei van de kroon volgt de trend van het bomenbestand." },
-                { titel: "Luchtzuivering", waarde: nf.format(luchtJrKg) + " kg/jr", doel: "hoger is beter", trend: benefitsTrend(ITREE.luchtGPerM2 / 1000), uitleg: "Luchtzuivering door de kroon van de wijk: m² kroon × " + String(ITREE.luchtGPerM2).replace(".", ",") + " g/m²/jr (i-Tree NL)." },
-                { titel: "Waterafvang", waarde: nf.format(waterJrL) + " L/jr", doel: "hoger is beter", trend: benefitsTrend(ITREE.waterLPerM2), uitleg: "Waterafvang door de kroon: m² kroon × " + String(ITREE.waterLPerM2).replace(".", ",") + " L/m²/jr (i-Tree NL)." },
-                { titel: "Boombaten p/j", waarde: "€ " + nf.format(eurJr) + "/jr", doel: "hoger is meer ecosysteemdienst", trend: benefitsTrend(ITREE.eurPerM2), uitleg: "Jaarlijkse waarde van de ecosysteemdiensten van de kroon: m² kroon × € " + String(ITREE.eurPerM2).replace(".", ",") + "/m²/jr (EuroTrees)." },
-                { titel: "CO₂ al vastgelegd", waarde: nf.format(co2VoorraadKg) + " kg", doel: "voorraad groeit mee met kroon", trend: benefitsTrend(ITREE.co2KgPerM2 * 50), uitleg: "Geschatte CO₂-voorraad in de kroon: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr × 50 jaar (volwassen boom)." },
-                { titel: "CO₂-vastlegging", waarde: nf.format(co2JrKg) + " kg/jr", doel: "elk jaar positief", trend: benefitsTrend(ITREE.co2KgPerM2), uitleg: "Jaarlijkse CO₂-vastlegging door de kroon van de wijk: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr (i-Tree NL)." },
+                { titel: "Schaduw (gemeten kroon)", waarde: nf.format(kroonM2) + " m²", doel: "meer kroon = meer schaduw/koeling", trend: benefitsWijkTrend(1), uitleg: "De boomkroon zelf is de schaduw: kroonoppervlakte (m²) van de wijk. Groei van de kroon volgt de trend van het bomenbestand." },
+                { titel: "Luchtzuivering", waarde: nf.format(luchtJrKg) + " kg/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.luchtGPerM2 / 1000), uitleg: "Luchtzuivering door de kroon van de wijk: m² kroon × " + String(ITREE.luchtGPerM2).replace(".", ",") + " g/m²/jr (i-Tree NL)." },
+                { titel: "Waterafvang", waarde: nf.format(waterJrL) + " L/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.waterLPerM2), uitleg: "Waterafvang door de kroon: m² kroon × " + String(ITREE.waterLPerM2).replace(".", ",") + " L/m²/jr (i-Tree NL)." },
+                { titel: "Boombaten p/j", waarde: "€ " + nf.format(eurJr) + "/jr", doel: "hoger is meer ecosysteemdienst", trend: benefitsWijkTrend(ITREE.eurPerM2), uitleg: "Jaarlijkse waarde van de ecosysteemdiensten van de kroon: m² kroon × € " + String(ITREE.eurPerM2).replace(".", ",") + "/m²/jr (EuroTrees)." },
+                { titel: "CO₂ al vastgelegd", waarde: nf.format(co2VoorraadKg) + " kg", doel: "voorraad groeit mee met kroon", trend: benefitsWijkTrend(ITREE.co2KgPerM2 * 50), uitleg: "Geschatte CO₂-voorraad in de kroon: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr × 50 jaar (volwassen boom)." },
+                { titel: "CO₂-vastlegging", waarde: nf.format(co2JrKg) + " kg/jr", doel: "elk jaar positief", trend: benefitsWijkTrend(ITREE.co2KgPerM2), uitleg: "Jaarlijkse CO₂-vastlegging door de kroon van de wijk: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr (i-Tree NL)." },
               ] as { titel: string; waarde: string; doel: string; trend: number[]; uitleg: string }[]
             ).map((k) => (
               <ClickTooltip key={k.titel} inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (stippellijn in de trend).</p></div>}>
