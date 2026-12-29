@@ -208,9 +208,13 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
             <a href={KROON_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Klimaateffectatlas — Bomen per buurt</a>
             ), wijkvormen op basis van CBS-wijken. Klik op een wijk (of Tab + Enter) voor de netto-uitkomst. NHV (EU) 2024/1991, art. 8: geen nettoverlies tot 2030, elke 6 jaar aantoonbaar toenemende trend vanaf 2031.
           </p>
+          {selWijk && (
+            <div className="mt-5 border-t border-slate-200 pt-4">
+              <WijkTab wijkKey={selWijk} onWijkChange={setSelWijk} />
+            </div>
+          )}
         </CardContent>
       </Card>
-      {selWijk && <WijkTab wijkKey={selWijk} onWijkChange={setSelWijk} />}
 
       {/* Trendgrafiek */}
       <Card>
