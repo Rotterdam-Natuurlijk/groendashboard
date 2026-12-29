@@ -72,7 +72,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
   const nulpuntIdx = 0; /* NHV-nulpunt 18-08-2024 is het startpunt van de trend */
   /* per-wijk trend: bij wijkmutatie (bomenbalans) nulpunt 2024 = huidig minus mutatie;
      anders proportionele groei van het gemeentelijk bomenbestand sinds NHV-nulpunt */
-  const mutM = info.mutatie ? (parseFloat((info.mutatie.match(/[+-]\\d+/)?.[0] ?? "0").replace(",", ".")) * GEM_KROON_PER_BOOM) : 0;
+  const mutM = info.mutatie ? (parseFloat((info.mutatie.match(/[+-]\d+/)?.[0] ?? "0").replace(",", ".")) * GEM_KROON_PER_BOOM) : 0;
   const stand25 = standTrend[standTrend.length - 1];
   const stand24 = standTrend[0];
   const kroonWijkTrend = mutM !== 0
