@@ -103,4 +103,4 @@ Betekenisvolle kleuren naast voor/tegen (iconen en tekstlabels), kleurcontrast v
 
 ## Status
 
-Laatste data-actualisatie: 19 november 2026. Initiële versie: 23 november 2026.
+Laatste data-actualisatie: 29 december 2026. Initiële versie: 23 november 2026.
