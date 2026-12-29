@@ -29,7 +29,7 @@ import WijkTab from "@/tabs/WijkTab";
 /* Kleur van een wijk op de kroonkaart naar aanleiding van het percentage */
 function kroonKleur(pct: number) {
   if (pct >= 30) return "#14532d";
-  if (pct >= 20) return "#B0ED28"; /* 20-30% fel lichtgroen */
+  if (pct >= 20) return "#808000"; /* 20-30% olive */
   if (pct >= 10) return "#F36A20"; /* 10-20% oranje-rood */
   return "#dc2626"; /* rood */
 }
@@ -199,7 +199,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           </div>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-600">
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#14532d" }} /> ≥ 30% — voldoet aan 30%-norm</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#B0ED28" }} /> 20–30%</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#808000" }} /> 20–30% (olive)</span>
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#F36A20" }} /> 10–20%</span>
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#dc2626" }} /> &lt; 10% — vergroeningsopgave</span>
           </div>
