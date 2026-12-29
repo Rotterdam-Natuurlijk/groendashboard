@@ -89,7 +89,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
             <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Boomkroonoppervlakte (% van wijkgebied)</p><p className="text-xs text-slate-600">Totale boomkroon in de wijk (ha) en het aandeel van het wijkoppervlak dat met boomkroon bedekt is (Klimaateffectatlas, april 2025). NHV-norm voor woonbuurten: 30%. Score: ≥30% voldoende, 20–30% matig, &lt;20% onvoldoende.</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p></div>}>
             <Card className="p-4">
-              <div className="flex items-start gap-3">
+              <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">Boomkroonoppervlakte (% van wijkgebied)</div>
@@ -103,7 +103,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
                   <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: doel 30% (NHV art. 8 / 3-30-300)</div>
                 </div>
-                <div className="w-32 shrink-0 sm:w-36">
+                <div className="mt-2 w-full">
                   <MiniTrend punten={kroonTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
                 </div>
               </div>
@@ -116,7 +116,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             </Card>
             <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Aantal bomen in de wijk (schatting) · bomenbalans</p><p className="text-xs text-slate-600">Aantal bomen = kroonoppervlakte (ha × 10.000 m²) ÷ gemiddelde kroon per boom (±{GEM_KROON_PER_BOOM} m², bomenbalans 2025); de bomenbalans publiceert geen aantallen per wijk. Bomenbalans = jaarmutatie (aangeplant − gekapt) uit de bomenbalans gemeente Rotterdam; bij geen wijkmutatie het gemeentelijke saldo. Bomen per wijkbewoner = kroon per inwoner ÷ ±{GEM_KROON_PER_BOOM} m².</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p></div>}>
             <Card className="p-4">
-              <div className="flex items-start gap-3">
+              <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">Aantal bomen in de wijk (schatting) · bomenbalans</div>
@@ -130,7 +130,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
                   <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: stabiel of groeiend · elk jaar positieve balans (NHV: geen nettoverlies)</div>
                 </div>
-                <div className="w-32 shrink-0 sm:w-36">
+                <div className="mt-2 w-full">
                   <MiniTrend punten={standTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
                 </div>
               </div>
@@ -166,7 +166,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             ).map((k) => (
               <ClickTooltip key={k.titel} inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (stippellijn in de trend).</p></div>}>
                 <Card className="p-4">
-                  <div className="flex items-start gap-3">
+                  <div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">{k.titel}</div>
@@ -176,7 +176,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                       <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
                       <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: {k.doel}</div>
                     </div>
-                    <div className="w-32 shrink-0 sm:w-36">
+                    <div className="mt-2 w-full">
                       <MiniTrend punten={k.trend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
                     </div>
                   </div>
