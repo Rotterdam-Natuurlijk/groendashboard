@@ -2,16 +2,36 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { IconChart, IconLeaf, IconMapPin, IconUsers2 } from "@/lib/icons";
 import { BoomSmiley, boomNiveau } from "@/components/common/BoomSmiley";
+import { ClickTooltip } from "@/components/common";
 import { nf } from "@/model/raads";
 import {
-  GEM_KROON_PER_BOOM, INWONERS, KROON_M2_PER_INWONER, KROON_OPP_M2,
-  WIJK_INFO, WIJK_INWONERS, kroonStatusKort, wijkOppHa,
+  BOMEN_TREND, GEM_KROON_PER_BOOM, INWONERS, ITREE, KROON_M2_PER_INWONER,
+  KROON_OPP_M2, NHV_NULPUNT, WIJK_INFO, WIJK_INWONERS, kroonStatusKort, wijkOppHa,
 } from "@/model/stedelijk";
 
 /* ==========================================================================
    TAB: WIJK-KPI — alle kengetallen en KPI's van de geselecteerde wijk.
    Wordt in BomenTab gerenderd onder de wijkkaart zodra een wijk is geselecteerd.
    ========================================================================== */
+/* Mini-trendlijn: vonklijn over 2021-2025 met vertikale stippellijn op het
+   NHV-nulpunt (ingangdatum 18 augustus 2024 = jaar 2024). */
+function MiniTrend({ punten, nulpuntIdx, kleur = "#059669" }: { punten: number[]; nulpuntIdx: number; kleur?: string }) {
+  const w = 120, h = 32, pad = 3;
+  const min = Math.min(...punten), max = Math.max(...punten);
+  const span = max - min || 1;
+  const step = (w - pad * 2) / (punten.length - 1);
+  const xy = punten.map((v, i) => [pad + i * step, h - pad - ((v - min) / span) * (h - pad * 2)] as [number, number]);
+  const lijn = xy.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const nx = pad + nulpuntIdx * step;
+  return (
+    <svg viewBox={"0 0 " + w + " " + h} className="mt-2 h-8 w-full" role="img" aria-label="Mini-trend met NHV-nulpunt">
+      <line x1={nx} y1={1} x2={nx} y2={h - 1} stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+      <path d={lijn} fill="none" stroke={kleur} strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx={xy[xy.length - 1][0]} cy={xy[xy.length - 1][1]} r="2.4" fill={kleur} />
+    </svg>
+  );
+}
+
 export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (key: string) => void }) {
   const info = WIJK_INFO[wijkKey] ?? WIJK_INFO["01"];
   const inwoners = WIJK_INWONERS[wijkKey] ?? 0;
@@ -24,6 +44,20 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
   const pctStr = String(info.pct).replace(".", ",");
   const perInwStr = perInwoner ? perInwoner.toFixed(1).replace(".", ",") : null;
   const bomenStr = bomenPerInwoner ? bomenPerInwoner.toFixed(2).replace(".", ",") : null;
+  /* aanvullende wijk-KPI's (schattingen op basis van kroonoppervlakte + i-Tree/EuroTrees) */
+  const aantalBomen = Math.round(kroonM2 / GEM_KROON_PER_BOOM);
+  const waterJrL = Math.round(kroonM2 * ITREE.waterLPerM2);
+  const luchtJrKg = Math.round((kroonM2 * ITREE.luchtGPerM2) / 1000);
+  const eurJr = Math.round(kroonM2 * ITREE.eurPerM2);
+  const co2JrKg = Math.round(kroonM2 * ITREE.co2KgPerM2);
+  const co2VoorraadKg = Math.round(co2JrKg * 50); /* voorraad bij 50-jarige boom (schatting) */
+  const balansTrend = BOMEN_TREND.map((b) => (b.geplant ?? 0) - (b.gekapt ?? 0));
+  const standTrend = BOMEN_TREND.map((b) => b.stand);
+  const nulpuntIdx = BOMEN_TREND.findIndex((b) => b.jaar === "2024"); /* NHV ingang 18-08-2024 */
+  const kroonTrend = standTrend.map((s) => (s / standTrend[standTrend.length - 1]) * info.pct);
+  const benefitsTrend = (perM2: number) => standTrend.map((s) => Math.round((kroonM2 * (s / standTrend[standTrend.length - 1])) * perM2));
+  const scoreNiveau: 0 | 2 | 3 = info.pct >= 30 ? 3 : info.pct >= 20 ? 2 : 0;
+  const scoreLabel = info.pct >= 30 ? "voldoende (≥30% NHV-norm)" : info.pct >= 20 ? "matig (20–30%)" : "onvoldoende (<20%)";
 
   return (
     <div className="space-y-5">
@@ -75,6 +109,34 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconChart className="h-3.5 w-3.5" /> jaarmutatie per wijk (bomenbalans)</div>
               </Card>
             )}
+          </div>
+          {/* aanvullende wijk-KPI's: tooltip + mini-trend (NHV-nulpunt) + stand/doel + boom-smiley */}
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {(
+              [
+                { titel: "Aantal bomen in de wijk", waarde: nf.format(aantalBomen) + " bomen", doel: "stabiel of groeiend (NHV: geen nettoverlies)", trend: standTrend, uitleg: "Schatting: boomkroonoppervlakte van de wijk (ha × 10.000 m²) gedeeld door de gemiddelde kroonoppervlakte per boom in Rotterdam (±" + GEM_KROON_PER_BOOM + " m², bomenbalans 2025). De bomenbalans publiceert geen aantallen per wijk." },
+                { titel: "Bomen en kroon — % van wijkgebied", waarde: pctStr + "%", doel: "doel 30% (NHV art. 8 / 3-30-300)", trend: kroonTrend, uitleg: "Aandeel van het wijkoppervlak bedekt met boomkroon (Klimaateffectatlas, april 2025). NHV-norm voor woonbuurten: 30%. Score: ≥30% voldoende, 20–30% matig, <20% onvoldoende." },
+                { titel: "Bomenbalans: meer erbij dan eraf?", waarde: (info.mutatie ?? "gemeente 2025: +" + nf.format(NHV_NULPUNT.mutatie2025)), doel: "elk jaar positief", trend: balansTrend, uitleg: "Jaarmutatie per wijk uit de bomenbalans (gemeente Rotterdam). Bij geen wijkmutatie: gemeentelijk saldo 2025 +" + nf.format(NHV_NULPUNT.mutatie2025) + " bomen." },
+                { titel: "Schaduw (gemeten kroon)", waarde: nf.format(kroonM2) + " m²", doel: "meer kroon = meer schaduw/koeling", trend: benefitsTrend(1), uitleg: "De boomkroon zelf is de schaduw: kroonoppervlakte (m²) van de wijk. Groei van de kroon volgt de trend van het bomenbestand." },
+                { titel: "Luchtzuivering", waarde: nf.format(luchtJrKg) + " kg/jr", doel: "hoger is beter", trend: benefitsTrend(ITREE.luchtGPerM2 / 1000), uitleg: "Luchtzuivering door de kroon van de wijk: m² kroon × " + String(ITREE.luchtGPerM2).replace(".", ",") + " g/m²/jr (i-Tree NL)." },
+                { titel: "Waterafvang", waarde: nf.format(waterJrL) + " L/jr", doel: "hoger is beter", trend: benefitsTrend(ITREE.waterLPerM2), uitleg: "Waterafvang door de kroon: m² kroon × " + String(ITREE.waterLPerM2).replace(".", ",") + " L/m²/jr (i-Tree NL)." },
+                { titel: "Boombaten p/j", waarde: "€ " + nf.format(eurJr) + "/jr", doel: "hoger is meer ecosysteemdienst", trend: benefitsTrend(ITREE.eurPerM2), uitleg: "Jaarlijkse waarde van de ecosysteemdiensten van de kroon: m² kroon × € " + String(ITREE.eurPerM2).replace(".", ",") + "/m²/jr (EuroTrees)." },
+                { titel: "CO₂ al vastgelegd", waarde: nf.format(co2VoorraadKg) + " kg", doel: "voorraad groeit mee met kroon", trend: benefitsTrend(ITREE.co2KgPerM2 * 50), uitleg: "Geschatte CO₂-voorraad in de kroon: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr × 50 jaar (volwassen boom)." },
+                { titel: "CO₂-vastlegging", waarde: nf.format(co2JrKg) + " kg/jr", doel: "elk jaar positief", trend: benefitsTrend(ITREE.co2KgPerM2), uitleg: "Jaarlijkse CO₂-vastlegging door de kroon van de wijk: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr (i-Tree NL)." },
+              ] as { titel: string; waarde: string; doel: string; trend: number[]; uitleg: string }[]
+            ).map((k) => (
+              <ClickTooltip key={k.titel} inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (stippellijn in de trend).</p></div>}>
+                <Card className="p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{k.titel}</div>
+                    <span className="flex items-center gap-1"><BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" /><span className="text-[10px] font-semibold text-slate-500">{scoreLabel.split(" ")[0]}</span></span>
+                  </div>
+                  <div className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{k.waarde}</div>
+                  <div className="mt-0.5 text-xs font-medium text-slate-500">Doel/richting: {k.doel}</div>
+                  <MiniTrend punten={k.trend} nulpuntIdx={nulpuntIdx} />
+                </Card>
+              </ClickTooltip>
+            ))}
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg bg-slate-100 p-3">
             <span className="text-xs font-bold uppercase tracking-wide text-slate-500">Boom-smiley</span>
