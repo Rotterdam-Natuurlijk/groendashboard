@@ -13,7 +13,6 @@ import { nf } from "@/model/raads";
 import {
   BOMEN_TOTAAL_INCL_BOS, GEM_KROON_PER_BOOM, INWONERS, KROON_BRON, KROON_OPP_HA, KROON_OPP_M2, KROON_PCT_GEMEENTE, WIJK_INWONERS,
 } from "@/model/stedelijk";
-import { MELDINGEN } from "@/model/meldingen";
 
 /* ==========================================================================
    APP-SHELL — header, tabnavigatie, KPI's, footer, embed-dialog.
@@ -33,7 +32,6 @@ export default function App() {
           <div>
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <Badge className="bg-emerald-100 text-emerald-800"><IconLeaf className="mr-1 h-3 w-3" /> Groen, bomen &amp; ruimte</Badge>
-              <Badge variant="outline" className="text-emerald-700">Laatste twee raadsperioden · 2022–2030 · echte brondata</Badge>
             </div>
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
               <span style={{ color: THEME.primair }}>Stemgedrag</span> en Groen Dashboard Rotterdam
@@ -45,7 +43,7 @@ export default function App() {
           <div className="flex flex-col gap-3 md:items-end">
             <div className="flex items-center gap-2 text-sm text-slate-500">
               <IconLeaf className="h-5 w-5 text-emerald-700" />
-              <span>{nf.format(BOMEN_TOTAAL_INCL_BOS)} bomen in beheer · {MELDINGEN.length} bomenspotter-meldingen</span>
+              <span>{nf.format(BOMEN_TOTAAL_INCL_BOS)} bomen in beheer</span>
             </div>
           </div>
         </header>
