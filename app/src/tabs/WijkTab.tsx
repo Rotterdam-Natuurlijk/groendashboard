@@ -25,7 +25,7 @@ function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: n
   const nx = padL + nulpuntIdx * step;
   const fmt = (v: number) => (Math.abs(v) >= 1000 ? (v / 1000).toFixed(1).replace(".", ",") + "k" : String(Math.round(v)));
   return (
-    <svg viewBox={"0 0 " + w + " " + h} className="h-12 w-full" role="img" aria-label="Mini-trend vanaf NHV-nulpunt met assen">
+    <svg viewBox={"0 0 " + w + " " + h} preserveAspectRatio="none" className="h-14 w-full" role="img" aria-label="Mini-trend vanaf NHV-nulpunt met assen">
       {/* Y-as */}
       <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
       <text x={w - padR + 4} y={padT + 4} textAnchor="start" fontSize="6.5" fill="#64748b">{fmt(max)}</text>
@@ -38,7 +38,7 @@ function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: n
       {/* NHV-nulpunt = startpunt */}
       <line x1={nx} y1={padT} x2={nx} y2={h - padB} stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
       {/* trendlijn */}
-      <path d={lijn} fill="none" stroke={kleur} strokeWidth="1.8" strokeLinecap="round" />
+      <path d={lijn} fill="none" stroke={kleur} strokeWidth="1.8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       <circle cx={xy[0][0]} cy={xy[0][1]} r="2.2" fill="#94a3b8" />
       <circle cx={xy[xy.length - 1][0]} cy={xy[xy.length - 1][1]} r="2.4" fill={kleur} />
     </svg>
