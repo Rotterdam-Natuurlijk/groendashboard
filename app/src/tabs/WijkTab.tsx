@@ -97,6 +97,9 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   </div>
                   <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(info.ha)} <span className="text-xl font-semibold text-slate-400">ha</span> <span className="text-xl font-bold text-emerald-700">· {pctStr}%</span></div>
                   <div className="mt-1 text-xs font-medium text-slate-500">{pctStr}% bedekking · wijkoppervlak {nf.format(oppHa)} ha</div>
+                  {perInwStr && (
+                    <div className={"mt-0.5 text-xs font-medium leading-snug " + (perInwoner! >= gem ? "text-emerald-600" : "text-red-600")}>{perInwStr} m² boomkroon per wijkbewoner · {perInwoner! >= gem ? "boven" : "onder"} het Rotterdamse gemiddelde van {KROON_M2_PER_INWONER} m²</div>
+                  )}
                   <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
                   <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: doel 30% (NHV art. 8 / 3-30-300)</div>
                 </div>
@@ -111,15 +114,6 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div className="mt-1 text-3xl font-extrabold tabular-nums text-slate-800">{nf.format(inwoners)}</div>
               <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconUsers2 className="h-3.5 w-3.5" /> CBS-wijk {wijkKey}</div>
             </Card>
-            {perInwStr && (
-              <Card className="p-4">
-                <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Boomkroon per wijkbewoner</div>
-                <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{perInwStr} <span className="text-xl font-semibold text-slate-400">m²</span></div>
-                <div className={"mt-1 text-xs font-medium " + (perInwoner! >= gem ? "text-emerald-600" : "text-red-600")}>
-                  {perInwoner! >= gem ? "boven" : "onder"} het Rotterdamse gemiddelde van {KROON_M2_PER_INWONER} m²
-                </div>
-              </Card>
-            )}
             {bomenStr && (
               <Card className="p-4">
                 <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Bomen per wijkbewoner (schatting)</div>
