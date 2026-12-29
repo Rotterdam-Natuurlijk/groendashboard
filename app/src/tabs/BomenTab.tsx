@@ -140,21 +140,29 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
         </CardHeader>
         <CardContent>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Totale boomkroonoppervlakte</p><p className="text-xs text-slate-600">De som van alle boomkronen in Rotterdam (straatbomen, park- en bosbomen), gemeten met remote sensing via de Klimaateffectatlas — Bomen per buurt (meting april 2025).</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{nf.format(KROON_OPP_HA)} <span className="text-lg font-semibold text-slate-400">ha</span></div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">totale boomkroonoppervlakte</div>
+        </ClickTooltip>
         </div>
+        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">10,0% van het gemeentegebied</p><p className="text-xs text-slate-600">Het aandeel van het totale gemeentegebied van Rotterdam (circa 294 km²) dat met boomkroon bedekt is.</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_PCT_GEMEENTE).replace(".", ",")}%</div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">van het gemeentegebied</div>
+        </ClickTooltip>
         </div>
+        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">43,9 m² boomkroon per Rotterdammer</p><p className="text-xs text-slate-600">De totale boomkroonoppervlakte gedeeld door het aantal inwoners van Rotterdam (672.565, OIS/wijkprofiel, 1 januari 2025). Ter vergelijking: de NHV-richtlijn 3-30-300 gaat uit van 30% kroon in woonbuurten.</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_M2_PER_INWONER).replace(".", ",")} <span className="text-lg font-semibold text-slate-400">m²</span></div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">boomkroon per Rotterdammer</div>
+        </ClickTooltip>
         </div>
+        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">18,7% in het hele stedelijk gebied</p><p className="text-xs text-slate-600">Het aandeel boomkroon binnen het stedelijk gebied van Rotterdam (circa 141 km²), exclusief haven- en bedrijfsterreinen.</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">in het hele stedelijk gebied</div>
+        </ClickTooltip>
         </div>
       </div>
         </CardContent>
