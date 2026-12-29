@@ -15,17 +15,29 @@ import {
    ========================================================================== */
 /* Mini-trendlijn: vonklijn over 2021-2025 met vertikale stippellijn op het
    NHV-nulpunt (ingangdatum 18 augustus 2024 = jaar 2024). */
-function MiniTrend({ punten, nulpuntIdx, kleur = "#059669" }: { punten: number[]; nulpuntIdx: number; kleur?: string }) {
-  const w = 120, h = 32, pad = 3;
+function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: number[]; jaren: string[]; nulpuntIdx: number; kleur?: string }) {
+  const w = 120, h = 44, padL = 22, padR = 3, padT = 3, padB = 11;
   const min = Math.min(...punten), max = Math.max(...punten);
   const span = max - min || 1;
-  const step = (w - pad * 2) / (punten.length - 1);
-  const xy = punten.map((v, i) => [pad + i * step, h - pad - ((v - min) / span) * (h - pad * 2)] as [number, number]);
+  const step = (w - padL - padR) / (punten.length - 1);
+  const xy = punten.map((v, i) => [padL + i * step, padT + (1 - (v - min) / span) * (h - padT - padB)] as [number, number]);
   const lijn = xy.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
-  const nx = pad + nulpuntIdx * step;
+  const nx = padL + nulpuntIdx * step;
+  const fmt = (v: number) => (Math.abs(v) >= 1000 ? (v / 1000).toFixed(1).replace(".", ",") + "k" : String(Math.round(v)));
   return (
-    <svg viewBox={"0 0 " + w + " " + h} className="mt-2 h-8 w-full" role="img" aria-label="Mini-trend met NHV-nulpunt">
-      <line x1={nx} y1={1} x2={nx} y2={h - 1} stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+    <svg viewBox={"0 0 " + w + " " + h} className="h-11 w-full" role="img" aria-label="Mini-trend met assen en NHV-nulpunt">
+      {/* Y-as */}
+      <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
+      <text x={padL - 2} y={padT + 4} textAnchor="end" fontSize="6" fill="#64748b">{fmt(max)}</text>
+      <text x={padL - 2} y={h - padB} textAnchor="end" fontSize="6" fill="#64748b">{fmt(min)}</text>
+      {/* X-as */}
+      <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
+      {jaren.map((j, i) => (
+        <text key={j} x={padL + i * step} y={h - 2} textAnchor="middle" fontSize="6" fill="#64748b">{j}</text>
+      ))}
+      {/* NHV-nulpunt */}
+      <line x1={nx} y1={padT} x2={nx} y2={h - padB} stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+      {/* trendlijn */}
       <path d={lijn} fill="none" stroke={kleur} strokeWidth="1.8" strokeLinecap="round" />
       <circle cx={xy[xy.length - 1][0]} cy={xy[xy.length - 1][1]} r="2.4" fill={kleur} />
     </svg>
@@ -51,6 +63,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
   const eurJr = Math.round(kroonM2 * ITREE.eurPerM2);
   const co2JrKg = Math.round(kroonM2 * ITREE.co2KgPerM2);
   const co2VoorraadKg = Math.round(co2JrKg * 50); /* voorraad bij 50-jarige boom (schatting) */
+  const jarenTrend = BOMEN_TREND.map((b) => b.jaar);
   const balansTrend = BOMEN_TREND.map((b) => (b.geplant ?? 0) - (b.gekapt ?? 0));
   const standTrend = BOMEN_TREND.map((b) => b.stand);
   const nulpuntIdx = BOMEN_TREND.findIndex((b) => b.jaar === "2024"); /* NHV ingang 18-08-2024 */
@@ -127,13 +140,19 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             ).map((k) => (
               <ClickTooltip key={k.titel} inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (stippellijn in de trend).</p></div>}>
                 <Card className="p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{k.titel}</div>
-                    <span className="flex items-center gap-1"><BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" /><span className="text-[10px] font-semibold text-slate-500">{scoreLabel.split(" ")[0]}</span></span>
+                  <div className="flex items-start gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{k.titel}</div>
+                        <span className="flex items-center gap-1"><BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" /><span className="text-[10px] font-semibold text-slate-500">{scoreLabel.split(" ")[0]}</span></span>
+                      </div>
+                      <div className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{k.waarde}</div>
+                      <div className="mt-0.5 text-xs font-medium text-slate-500">Doel/richting: {k.doel}</div>
+                    </div>
+                    <div className="w-28 shrink-0 sm:w-32">
+                      <MiniTrend punten={k.trend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
+                    </div>
                   </div>
-                  <div className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{k.waarde}</div>
-                  <div className="mt-0.5 text-xs font-medium text-slate-500">Doel/richting: {k.doel}</div>
-                  <MiniTrend punten={k.trend} nulpuntIdx={nulpuntIdx} />
                 </Card>
               </ClickTooltip>
             ))}
