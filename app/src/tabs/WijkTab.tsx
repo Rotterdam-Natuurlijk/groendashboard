@@ -31,7 +31,7 @@ export default function WijkTab({ wijkKey, onWijkChange }: { wijkKey: string; on
         <CardHeader>
           <CardTitle className="flex flex-wrap items-center gap-2 text-base">
             <IconMapPin className="h-5 w-5 text-emerald-700" /> Wijk-KPI: {info.naam}
-            <span className="ml-auto block w-full sm:w-64">
+            {wijkKey !== "HAV" && (<span className="ml-auto block w-full sm:w-64">}
               <label htmlFor="wijk-tab-select" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Kies je wijk</label>
               <select
                 id="wijk-tab-select"
@@ -43,7 +43,7 @@ export default function WijkTab({ wijkKey, onWijkChange }: { wijkKey: string; on
                   <option key={key} value={key}>{WIJK_INFO[key].naam}</option>
                 ))}
               </select>
-            </span>
+            </span>)}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
