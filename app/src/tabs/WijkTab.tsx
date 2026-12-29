@@ -44,7 +44,6 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
   const pctStr = String(info.pct).replace(".", ",");
   const perInwStr = perInwoner ? perInwoner.toFixed(1).replace(".", ",") : null;
   const bomenStr = bomenPerInwoner ? bomenPerInwoner.toFixed(2).replace(".", ",") : null;
-  const bomenStr = bomenPerInwoner ? bomenPerInwoner.toFixed(2).replace(".", ",") : null;
   /* aanvullende wijk-KPI's (schattingen op basis van kroonoppervlakte + i-Tree/EuroTrees) */
   const aantalBomen = Math.round(kroonM2 / GEM_KROON_PER_BOOM);
   const waterJrL = Math.round(kroonM2 * ITREE.waterLPerM2);
