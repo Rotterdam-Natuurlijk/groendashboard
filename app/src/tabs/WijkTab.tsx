@@ -141,13 +141,6 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div className="mt-2"><Badge className={status.kleur}>{status.label}</Badge></div>
               <div className="mt-1 text-xs font-medium text-slate-500">3-30-300-vuistregel: 30% in woonbuurten</div>
             </Card>
-            {info.mutatie && (
-              <Card className="p-4">
-                <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Mutatie bomenbestand</div>
-                <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-800">{info.mutatie}</div>
-                <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconChart className="h-3.5 w-3.5" /> jaarmutatie per wijk (bomenbalans)</div>
-              </Card>
-            )}
           </div>
           {/* aanvullende wijk-KPI's: tooltip + mini-trend (NHV-nulpunt) + stand/doel + boom-smiley */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
