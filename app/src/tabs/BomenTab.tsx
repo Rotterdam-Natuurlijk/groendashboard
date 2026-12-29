@@ -134,7 +134,23 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
       {/* Wijkkaart boomkroonoppervlakte */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><IconMapPin className="h-5 w-5 text-emerald-700" /> Netto boomkroonoppervlakte per wijk</CardTitle>
+          <CardTitle className="flex flex-wrap items-center gap-2">
+            <IconMapPin className="h-5 w-5 text-emerald-700" /> Netto boomkroonoppervlakte per wijk
+            <span className="ml-auto block w-full sm:w-64">
+              <label htmlFor="wijk-kaart-select" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Kies je wijk</label>
+              <select
+                id="wijk-kaart-select"
+                value={selWijk ?? ""}
+                onChange={(e) => setSelWijk(e.target.value === "" ? null : e.target.value)}
+                className="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              >
+                <option value="">Kies een wijk…</option>
+                {Object.keys(WIJK_INFO).sort((a, b) => WIJK_INFO[a].naam.localeCompare(WIJK_INFO[b].naam, "nl")).map((key) => (
+                  <option key={key} value={key}>{WIJK_INFO[key].naam}</option>
+                ))}
+              </select>
+            </span>
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
