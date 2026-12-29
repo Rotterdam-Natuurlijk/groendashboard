@@ -213,7 +213,6 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
           {inwoners === 0 && (
             <p className="text-sm text-slate-600">Haven- en bedrijventerreinen is virtually onbewoond: per bewoner is geen betekenisvol gemiddelde. De wijk telt wel {nf.format(info.ha)} ha boomkroon ({pctStr}% bedekking).</p>
           )}
-          <p className="text-xs text-slate-400">Bronnen: kroonoppervlakte Klimaateffectatlas — Bomen per buurt (april 2025) · inwoners per wijk OIS/wijkprofiel Rotterdam (1 januari 2025) · bomenaantal per wijk is een schatting via de gemiddelde kroonoppervlakte per boom (bomenbalans 2025).</p>
       </div>
     </div>
   );

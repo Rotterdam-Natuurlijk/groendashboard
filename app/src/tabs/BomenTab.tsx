@@ -204,9 +204,10 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#dc2626" }} /> &lt; 10% — vergroeningsopgave</span>
           </div>
           <p className="mt-3 text-xs text-slate-500">
-            Boomkroonbedekking per wijk: meting april 2025 ({" "}
-            <a href={KROON_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Klimaateffectatlas — Bomen per buurt</a>
-            ), wijkvormen op basis van CBS-wijken. Klik op een wijk (of Tab + Enter) voor de netto-uitkomst. NHV (EU) 2024/1991, art. 8: geen nettoverlies tot 2030, elke 6 jaar aantoonbaar toenemende trend vanaf 2031.
+            Klik op een wijk (of Tab + Enter) voor de netto-uitkomst. NHV (EU) 2024/1991, art. 8: geen nettoverlies tot 2030, elke 6 jaar aantoonbaar zunehmende trend vanaf 2031.
+          </p>
+          <p className="mt-1 text-xs text-slate-400">
+            Bronnen: boomkroonbedekking per wijk — <a href={KROON_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Klimaateffectatlas — Bomen per buurt</a> (meting april 2025); wijkvormen op basis van CBS-wijken · inwoners per wijk OIS/wijkprofiel Rotterdam (1 januari 2025) · bomenaantal per wijk is een schatting via de gemiddelde kroonoppervlakte per boom (bomenbalans 2025).
           </p>
           {selWijk && (
             <div className="mt-5 border-t border-slate-200 pt-4">
