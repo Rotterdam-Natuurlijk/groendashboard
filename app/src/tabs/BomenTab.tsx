@@ -29,9 +29,9 @@ import WijkTab from "@/tabs/WijkTab";
 /* Kleur van een wijk op de kroonkaart naar aanleiding van het percentage */
 function kroonKleur(pct: number) {
   if (pct >= 30) return "#14532d";
-  if (pct >= 20) return "#22c55e";
-  if (pct >= 10) return "#fbbf24";
-  return "#f97316";
+  if (pct >= 20) return "#eab308";
+  if (pct >= 10) return "#f97316";
+  return "#dc2626";
 }
 
 function kroonStatusTekst(pct: number, key: string) {
@@ -199,9 +199,9 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           </div>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-600">
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#14532d" }} /> ≥ 30% — voldoet aan 30%-norm</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#22c55e" }} /> 20–30%</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#fbbf24" }} /> 10–20%</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#f97316" }} /> &lt; 10% — vergroeningsopgave</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#eab308" }} /> 20–30%</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#f97316" }} /> 10–20%</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#dc2626" }} /> &lt; 10% — vergroeningsopgave</span>
           </div>
           <p className="mt-3 text-xs text-slate-500">
             Boomkroonbedekking per wijk: meting april 2025 ({" "}
