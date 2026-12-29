@@ -173,7 +173,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               ] as { titel: string; waarde: string; doel: string; trend: number[]; uitleg: string }[]
             ).map((k) => (
                             <ClickTooltip key={k.titel} inhoud={
-                <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (stippellijn in de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div
+                <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (stippellijn in de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
               }
               >
                 <Card className="p-4">
