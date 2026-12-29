@@ -18,9 +18,16 @@ import {
 function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: number[]; jaren: string[]; nulpuntIdx: number; kleur?: string }) {
   const w = 132, h = 48, padL = 6, padR = 26, padT = 8, padB = 12;
   const min = Math.min(...punten), max = Math.max(...punten);
-  const span = max - min || 1;
+  // Vaste referentie-schaal t.o.v. het NHV-nulpunt: ±2% = halve plothoogte.
+  // Daardoor hangt de helling af van toe-/afname: RICHTING (omhoog/omlaag)
+  // én MATE (stiler bij kleine verandering, steiler bij grote).
+  const v0 = Math.abs(punten[0]) > 0 ? punten[0] : 1;
+  const ref = 0.02;
+  const midY = (padT + (h - padB)) / 2;
+  const half = (h - padT - padB) / 2;
+  const clamp = (x: number) => Math.max(-1, Math.min(1, x));
   const step = (w - padL - padR) / (punten.length - 1);
-  const xy = punten.map((v, i) => [padL + i * step, padT + (1 - (v - min) / span) * (h - padT - padB)] as [number, number]);
+  const xy = punten.map((v, i) => [padL + i * step, midY - clamp((v - v0) / (Math.abs(v0) * ref)) * half] as [number, number]);
   const lijn = xy.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
   const nx = padL + nulpuntIdx * step;
   const fmt = (v: number) => (Math.abs(v) >= 1000 ? (v / 1000).toFixed(1).replace(".", ",") + "k" : String(Math.round(v)));
@@ -28,8 +35,10 @@ function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: n
     <svg viewBox={"0 0 " + w + " " + h} preserveAspectRatio="none" className="h-14 w-full" role="img" aria-label="Mini-trend vanaf NHV-nulpunt met assen">
       {/* Y-as */}
       <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
-      <text x={w - padR + 4} y={padT + 4} textAnchor="start" fontSize="6.5" fill="#64748b">{fmt(max)}</text>
-      <text x={w - padR + 4} y={h - padB} textAnchor="start" fontSize="6.5" fill="#64748b">{fmt(min)}</text>
+      <text x={w - padR + 4} y={padT + 4} textAnchor="start" fontSize="6.5" fill="#64748b">+2%</text>
+      <text x={w - padR + 4} y={h - padB} textAnchor="start" fontSize="6.5" fill="#64748b">−2%</text>
+      {/* nulpunt = 0% */}
+      <line x1={padL} y1={midY} x2={w - padR} y2={midY} stroke="#e2e8f0" strokeWidth="1" />
       {/* X-as */}
       <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
       {jaren.map((j, i) => (
