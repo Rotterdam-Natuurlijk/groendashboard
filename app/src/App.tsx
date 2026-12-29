@@ -75,39 +75,6 @@ export default function App() {
           {/* KPI'S: alleen op Bomen & Groen */}
           {(activeTab === "bomen") && (
           <>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <ClickTooltip
-              inhoud={
-                <div className="space-y-1">
-                  <p className="text-sm font-semibold text-slate-800">Netto boomkroonoppervlakte</p>
-                  <p>De NHV meet stedelijk groen als boomkroonbedekking: tot 2030 geen nettoverlies in stedelijk gebied, vanaf 2031 elke zes jaar een toenemende trend. Dit is de totale boomkroonoppervlakte van Rotterdam.</p>
-                  <p className="text-slate-500">Bron: Klimaateffectatlas — Bomen per buurt (actualiteit april 2025) · zie tabblad Bomen &amp; Groen.</p>
-                </div>
-              }
-            >
-              <Card className="p-4">
-                <div className="flex items-center justify-between gap-2"><div className="text-xs font-medium uppercase tracking-wide text-slate-500">Netto boomkroonoppervlakte</div><BoomSmiley niveau={boomNiveau(parseFloat(KROON_PCT_GEMEENTE.replace(",", ".")))} className="h-8 w-8 shrink-0" /></div>
-                <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(KROON_OPP_HA)} ha</div>
-                <div className="mt-1 flex items-center gap-1 text-xs font-medium text-emerald-600"><IconArrowTrendUp className="h-3.5 w-3.5" /> {KROON_PCT_GEMEENTE}% van het gemeentegebied · NHV-art. 8</div>
-              </Card>
-            </ClickTooltip>
-            <ClickTooltip
-              inhoud={
-                <div className="space-y-1">
-                  <p className="text-sm font-semibold text-slate-800">Boomkroonoppervlakte per Rotterdammer</p>
-                  <p>De NHV meet stedelijk groen als boomkroonbedekking. Gemiddeld is dat {KROON_M2_PER_INWONER} m² boomkroon per Rotterdammer: {nf.format(KROON_OPP_M2)} m² boomkroon gedeeld door {nf.format(INWONERS)} inwoners.</p>
-                  <p>Omgerekend staat dit voor gemiddeld {(BOMEN_TOTAAL_INCL_BOS / INWONERS).toFixed(2).replace(".", ",")} bomen per Rotterdammer: ±{nf.format(BOMEN_TOTAAL_INCL_BOS)} bomen (incl. bosplantsoen), met gemiddeld ±{GEM_KROON_PER_BOOM} m² kroon per boom.</p>
-                  <p className="text-slate-500">Bron: Klimaateffectatlas — Bomen per buurt (april 2025), bomenbalans 2025, inwoneraantal 1 januari 2025 · zie tabblad Bomen &amp; Groen.</p>
-                </div>
-              }
-            >
-              <Card className="p-4">
-                <div className="flex items-center justify-between gap-2"><div className="text-xs font-medium uppercase tracking-wide text-slate-500">Boomkroon per Rotterdammer</div><BoomSmiley niveau={boomNiveau(parseFloat(KROON_PCT_GEMEENTE.replace(",", ".")))} className="h-8 w-8 shrink-0" /></div>
-                <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{KROON_M2_PER_INWONER} <span className="text-xl font-semibold text-slate-400">m²</span></div>
-                <div className="mt-1 flex items-center gap-1 text-xs font-medium text-emerald-600"><IconLeaf className="h-3.5 w-3.5" /> ±{(BOMEN_TOTAAL_INCL_BOS / INWONERS).toFixed(2).replace(".", ",")} bomen per inwoner</div>
-              </Card>
-            </ClickTooltip>
-          </div>
 
           {/* WIJK-KPI: boomkroon en bomen per wijkbewoner */}
           <Card className="p-4">
