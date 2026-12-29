@@ -63,10 +63,12 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
   const eurJr = Math.round(kroonM2 * ITREE.eurPerM2);
   const co2JrKg = Math.round(kroonM2 * ITREE.co2KgPerM2);
   const co2VoorraadKg = Math.round(co2JrKg * 50); /* voorraad bij 50-jarige boom (schatting) */
-  const jarenTrend = BOMEN_TREND.map((b) => b.jaar);
-  const balansTrend = BOMEN_TREND.map((b) => (b.geplant ?? 0) - (b.gekapt ?? 0));
-  const standTrend = BOMEN_TREND.map((b) => b.stand);
-  const nulpuntIdx = BOMEN_TREND.findIndex((b) => b.jaar === "2024"); /* NHV ingang 18-08-2024 */
+  /* trend start bij de ingangsdatum van de NHV (18-08-2024 = nulpunt) */
+  const trendJaren = BOMEN_TREND.filter((b) => b.jaar >= "2024");
+  const jarenTrend = trendJaren.map((b) => b.jaar);
+  const balansTrend = trendJaren.map((b) => (b.geplant ?? 0) - (b.gekapt ?? 0));
+  const standTrend = trendJaren.map((b) => b.stand);
+  const nulpuntIdx = 0; /* NHV-nulpunt 18-08-2024 is het startpunt van de trend */
   const kroonTrend = standTrend.map((s) => (s / standTrend[standTrend.length - 1]) * info.pct);
   const benefitsTrend = (perM2: number) => standTrend.map((s) => Math.round((kroonM2 * (s / standTrend[standTrend.length - 1])) * perM2));
   const scoreNiveau: 0 | 2 | 3 = info.pct >= 30 ? 3 : info.pct >= 20 ? 2 : 0;
