@@ -127,7 +127,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             )}
           </div>
           {/* aanvullende wijk-KPI's: tooltip + mini-trend (NHV-nulpunt) + stand/doel + boom-smiley */}
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
             {(
               [
                 { titel: "Aantal bomen in de wijk", waarde: nf.format(aantalBomen) + " bomen", doel: "stabiel of groeiend (NHV: geen nettoverlies)", trend: standTrend, uitleg: "Schatting: boomkroonoppervlakte van de wijk (ha × 10.000 m²) gedeeld door de gemiddelde kroonoppervlakte per boom in Rotterdam (±" + GEM_KROON_PER_BOOM + " m², bomenbalans 2025). De bomenbalans publiceert geen aantallen per wijk." },
