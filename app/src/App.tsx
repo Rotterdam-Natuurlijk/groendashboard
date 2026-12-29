@@ -1,11 +1,8 @@
 import { useState } from "react";
-import { IconArrowTrendUp, IconClock, IconEye, IconLeaf } from "@/lib/icons";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ClickTooltip } from "@/components/common";
-import { BoomSmiley, boomNiveau } from "@/components/common/BoomSmiley";
 import BomenTab from "@/tabs/BomenTab";
 import ParkhavenTab from "@/tabs/ParkhavenTab";
 import CompensatieTab from "@/tabs/CompensatieTab";
@@ -13,9 +10,7 @@ import NhvTab from "@/tabs/NhvTab";
 import { BOMENSPOTTER, LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER, THEME } from "@/model/config";
 import { nf } from "@/model/raads";
 import {
-  BOMEN_TOTAAL_INCL_BOS, GEM_KROON_PER_BOOM, INWONERS, KROON_BRON,
-  KROON_M2_PER_INWONER, KROON_OPP_HA, KROON_OPP_M2, KROON_PCT_GEMEENTE,
-  WIJK_INFO, WIJK_INWONERS,
+  BOMEN_TOTAAL_INCL_BOS, GEM_KROON_PER_BOOM, INWONERS, KROON_BRON, KROON_OPP_HA, KROON_OPP_M2, KROON_PCT_GEMEENTE, WIJK_INWONERS,
 } from "@/model/stedelijk";
 import { MELDINGEN } from "@/model/meldingen";
 
@@ -27,16 +22,6 @@ import { MELDINGEN } from "@/model/meldingen";
 export default function App() {
   const [embedOpen, setEmbedOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("bomen");
-  const [wijkSelectie, setWijkSelectie] = useState("01");
-
-  /* Geselecteerde wijk voor de wijk-KPI (boomkroon en bomen per wijkbewoner) */
-  const wijkInfo = WIJK_INFO[wijkSelectie] ?? WIJK_INFO["01"];
-  const wijkInwoners = WIJK_INWONERS[wijkSelectie] ?? 0;
-  const wijkKroonM2 = wijkInfo.ha * 10000;
-  const wijkKroonNum = wijkInwoners > 0 ? wijkKroonM2 / wijkInwoners : 0;
-  const wijkKroonPerInwoner = wijkKroonNum > 0 ? wijkKroonNum.toFixed(1).replace(".", ",") : null;
-  const wijkBomenPerInwoner = wijkKroonNum > 0 ? (wijkKroonNum / GEM_KROON_PER_BOOM).toFixed(2).replace(".", ",") : null;
-  const wijkTegenGem = wijkKroonNum >= KROON_OPP_M2 / INWONERS;
 
   return (
     <div className="min-h-screen p-4 text-slate-900 sm:p-6" style={{ backgroundColor: THEME.bg }}>
@@ -73,61 +58,7 @@ export default function App() {
             <TabsTrigger value="nhv" className="whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-emerald-100 data-[state=active]:bg-emerald-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-emerald-900/70">NHV</TabsTrigger>
                       </TabsList>
           {/* KPI'S: alleen op Bomen & Groen */}
-          {(activeTab === "bomen") && (
-          <>
-
-          {/* WIJK-KPI: boomkroon en bomen per wijkbewoner */}
-          <Card className="p-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Kroon en bomen in jouw wijk</div>
-                <p className="mt-0.5 text-xs text-slate-500">Kies je wijk en zie de gemiddelde boomkroonoppervlakte en het geschatte bomenaantal per wijkbewoner.</p>
-              </div>
-              <div className="w-full sm:w-64">
-                <label htmlFor="wijk-kpi-select" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Kies je wijk</label>
-                <select
-                  id="wijk-kpi-select"
-                  value={wijkSelectie}
-                  onChange={(e) => setWijkSelectie(e.target.value)}
-                  className="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                >
-                  {Object.keys(WIJK_INFO).sort((a, b) => WIJK_INFO[a].naam.localeCompare(WIJK_INFO[b].naam, "nl")).map((key) => (
-                    <option key={key} value={key}>{WIJK_INFO[key].naam}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            {wijkInwoners > 0 ? (
-              <div className="mt-3 grid grid-cols-2 gap-4">
-                <div>
-                  <div className="text-3xl font-extrabold tabular-nums text-emerald-700">{wijkKroonPerInwoner} <span className="text-lg font-semibold text-slate-400">m²</span></div>
-                  <div className="mt-1 text-xs font-medium text-slate-500">boomkroon per wijkbewoner · {nf.format(wijkInfo.ha)} ha kroon ÷ {nf.format(wijkInwoners)} inwoners</div>
-                  <div className={"mt-0.5 text-xs font-medium " + (wijkTegenGem ? "text-emerald-600" : "text-red-600")}>
-                    {wijkTegenGem ? "boven" : "onder"} het Rotterdamse gemiddelde van {KROON_M2_PER_INWONER} m²
-                  </div>
-                </div>
-                <ClickTooltip
-                  inhoud={
-                    <div className="space-y-1">
-                      <p className="text-sm font-semibold text-slate-800">Bomen per wijkbewoner (schatting)</p>
-                      <p>De bomenbalans publiceert geen bomenaantallen per wijk. Dit getal is daarom een schatting: de boomkroonoppervlakte van de wijk gedeeld door de gemiddelde kroonoppervlakte per boom in Rotterdam (±{GEM_KROON_PER_BOOM} m², bomenbalans 2025).</p>
-                      <p className="text-slate-500">Kroonoppervlakte: Klimaateffectatlas (april 2025) · inwoners: OIS/wijkprofiel Rotterdam (1 januari 2025).</p>
-                    </div>
-                  }
-                >
-                  <div className="cursor-help">
-                    <div className="text-3xl font-extrabold tabular-nums text-emerald-700">{wijkBomenPerInwoner} <span className="text-lg font-semibold text-slate-400">bomen</span></div>
-                    <div className="mt-1 text-xs font-medium text-slate-500">geschatte bomen per wijkbewoner · ±{GEM_KROON_PER_BOOM} m² kroon per boom</div>
-                  </div>
-                </ClickTooltip>
-              </div>
-            ) : (
-              <p className="mt-3 text-sm text-slate-600">Haven- en bedrijventerreinen is vrijwel onbewoond: per bewoner is geen betekenisvol gemiddelde. De wijk telt wel {nf.format(WIJK_INFO.HAV.ha)} ha boomkroon ({String(WIJK_INFO.HAV.pct).replace(".", ",")}% bedekking).</p>
-            )}
-            <p className="mt-2 text-xs text-slate-400">Bronnen: kroonoppervlakte Klimaateffectatlas — Bomen per buurt (april 2025) · inwoners per wijk OIS/wijkprofiel Rotterdam (1 januari 2025) · bomenaantal per wijk is een schatting via de gemiddelde kroonoppervlakte per boom (bomenbalans 2025).</p>
-          </Card>
-          </>
-          )}
+          
 
           <TabsContent value="bomen"><BomenTab focus={null} onFocusHandled={() => {}} onOpenParkhaven={() => setActiveTab("parkhaven")} /></TabsContent>
           <TabsContent value="parkhaven"><ParkhavenTab /></TabsContent>
