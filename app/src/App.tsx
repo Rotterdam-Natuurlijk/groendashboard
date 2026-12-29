@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IconLeaf } from "@/lib/icons";
+import { IconClock, IconEye, IconLeaf } from "@/lib/icons";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
