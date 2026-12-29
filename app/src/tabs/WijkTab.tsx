@@ -16,7 +16,7 @@ import {
 /* Mini-trendlijn: vonklijn over 2021-2025 met vertikale stippellijn op het
    NHV-nulpunt (ingangdatum 18 augustus 2024 = jaar 2024). */
 function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: number[]; jaren: string[]; nulpuntIdx: number; kleur?: string }) {
-  const w = 120, h = 44, padL = 22, padR = 3, padT = 3, padB = 11;
+  const w = 132, h = 48, padL = 6, padR = 26, padT = 8, padB = 12;
   const min = Math.min(...punten), max = Math.max(...punten);
   const span = max - min || 1;
   const step = (w - padL - padR) / (punten.length - 1);
@@ -25,20 +25,21 @@ function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: n
   const nx = padL + nulpuntIdx * step;
   const fmt = (v: number) => (Math.abs(v) >= 1000 ? (v / 1000).toFixed(1).replace(".", ",") + "k" : String(Math.round(v)));
   return (
-    <svg viewBox={"0 0 " + w + " " + h} className="h-11 w-full" role="img" aria-label="Mini-trend met assen en NHV-nulpunt">
+    <svg viewBox={"0 0 " + w + " " + h} className="h-12 w-full" role="img" aria-label="Mini-trend vanaf NHV-nulpunt met assen">
       {/* Y-as */}
       <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
-      <text x={padL - 2} y={padT + 4} textAnchor="end" fontSize="6" fill="#64748b">{fmt(max)}</text>
-      <text x={padL - 2} y={h - padB} textAnchor="end" fontSize="6" fill="#64748b">{fmt(min)}</text>
+      <text x={w - padR + 4} y={padT + 4} textAnchor="start" fontSize="6.5" fill="#64748b">{fmt(max)}</text>
+      <text x={w - padR + 4} y={h - padB} textAnchor="start" fontSize="6.5" fill="#64748b">{fmt(min)}</text>
       {/* X-as */}
       <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
       {jaren.map((j, i) => (
-        <text key={j} x={padL + i * step} y={h - 2} textAnchor="middle" fontSize="6" fill="#64748b">{j}</text>
+        <text key={j} x={padL + i * step} y={h - 2} textAnchor="middle" fontSize="6.5" fill="#64748b">{j}</text>
       ))}
-      {/* NHV-nulpunt */}
+      {/* NHV-nulpunt = startpunt */}
       <line x1={nx} y1={padT} x2={nx} y2={h - padB} stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
       {/* trendlijn */}
       <path d={lijn} fill="none" stroke={kleur} strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx={xy[0][0]} cy={xy[0][1]} r="2.2" fill="#94a3b8" />
       <circle cx={xy[xy.length - 1][0]} cy={xy[xy.length - 1][1]} r="2.4" fill={kleur} />
     </svg>
   );
@@ -145,13 +146,14 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   <div className="flex items-start gap-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{k.titel}</div>
-                        <span className="flex items-center gap-1"><BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" /><span className="text-[10px] font-semibold text-slate-500">{scoreLabel.split(" ")[0]}</span></span>
+                        <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">{k.titel}</div>
+                        <BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" title={scoreLabel} />
                       </div>
                       <div className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{k.waarde}</div>
-                      <div className="mt-0.5 text-xs font-medium text-slate-500">Doel/richting: {k.doel}</div>
+                      <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
+                      <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: {k.doel}</div>
                     </div>
-                    <div className="w-28 shrink-0 sm:w-32">
+                    <div className="w-32 shrink-0 sm:w-36">
                       <MiniTrend punten={k.trend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
                     </div>
                   </div>
