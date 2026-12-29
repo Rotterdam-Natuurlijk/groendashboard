@@ -131,6 +131,25 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
 
   return (
     <div className="space-y-5">
+      {/* TOTAAL-KPI's gemeente (statisch — verandert niet mee bij wijkselectie) */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{nf.format(KROON_OPP_HA)} <span className="text-lg font-semibold text-slate-400">ha</span></div>
+          <div className="mt-0.5 text-xs font-medium text-slate-500">totale boomkroonoppervlakte</div>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_PCT_GEMEENTE).replace(".", ",")}%</div>
+          <div className="mt-0.5 text-xs font-medium text-slate-500">van het gemeentegebied</div>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_M2_PER_INWONER).replace(".", ",")} <span className="text-lg font-semibold text-slate-400">m²</span></div>
+          <div className="mt-0.5 text-xs font-medium text-slate-500">boomkroon per Rotterdammer</div>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</div>
+          <div className="mt-0.5 text-xs font-medium text-slate-500">in het hele stedelijk gebied</div>
+        </div>
+      </div>
       {/* Wijkkaart boomkroonoppervlakte */}
       <Card>
         <CardHeader>
