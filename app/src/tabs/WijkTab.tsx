@@ -114,13 +114,28 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div className="mt-1 text-3xl font-extrabold tabular-nums text-slate-800">{nf.format(inwoners)}</div>
               <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconUsers2 className="h-3.5 w-3.5" /> CBS-wijk {wijkKey}</div>
             </Card>
-            {bomenStr && (
-              <Card className="p-4">
-                <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Bomen per wijkbewoner (schatting)</div>
-                <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{bomenStr} <span className="text-xl font-semibold text-slate-400">bomen</span></div>
-                <div className="mt-1 text-xs font-medium text-slate-500">via ±{GEM_KROON_PER_BOOM} m² kroon per boom (bomenbalans 2025)</div>
-              </Card>
-            )}
+            <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Aantal bomen in de wijk (schatting) · bomenbalans</p><p className="text-xs text-slate-600">Aantal bomen = kroonoppervlakte (ha × 10.000 m²) ÷ gemiddelde kroon per boom (±{GEM_KROON_PER_BOOM} m², bomenbalans 2025); de bomenbalans publiceert geen aantallen per wijk. Bomenbalans = jaarmutatie (aangeplant − gekapt) uit de bomenbalans gemeente Rotterdam; bij geen wijkmutatie het gemeentelijke saldo. Bomen per wijkbewoner = kroon per inwoner ÷ ±{GEM_KROON_PER_BOOM} m².</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p></div>}>
+            <Card className="p-4">
+              <div className="flex items-start gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">Aantal bomen in de wijk (schatting) · bomenbalans</div>
+                    <BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" title={scoreLabel} />
+                  </div>
+                  <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(aantalBomen)} <span className="text-xl font-semibold text-slate-400">bomen</span></div>
+                  {bomenStr && (
+                    <div className="mt-1 text-xs font-medium text-slate-500">{bomenStr} bomen per wijkbewoner (schatting, via ±{GEM_KROON_PER_BOOM} m² kroon per boom)</div>
+                  )}
+                  <div className="text-xs font-medium leading-snug text-slate-500">Bomenbalans: <span className="font-semibold text-slate-700">{info.mutatie ?? ("gemeente 2025: +" + nf.format(NHV_NULPUNT.mutatie2025))}</span></div>
+                  <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
+                  <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: stabiel of groeiend · elk jaar positieve balans (NHV: geen nettoverlies)</div>
+                </div>
+                <div className="w-32 shrink-0 sm:w-36">
+                  <MiniTrend punten={standTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
+                </div>
+              </div>
+            </Card>
+            </ClickTooltip>
             <Card className="p-4">
               <div className="flex items-center justify-between gap-2"><div className="text-xs font-medium uppercase tracking-wide text-slate-500">NHV-status boomkroon</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
               <div className="mt-2"><Badge className={status.kleur}>{status.label}</Badge></div>
@@ -138,9 +153,9 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
             {(
               [
-                { titel: "Aantal bomen in de wijk", waarde: nf.format(aantalBomen) + " bomen", doel: "stabiel of groeiend (NHV: geen nettoverlies)", trend: standTrend, uitleg: "Schatting: boomkroonoppervlakte van de wijk (ha × 10.000 m²) gedeeld door de gemiddelde kroonoppervlakte per boom in Rotterdam (±" + GEM_KROON_PER_BOOM + " m², bomenbalans 2025). De bomenbalans publiceert geen aantallen per wijk." },
                 
-                { titel: "Bomenbalans: meer erbij dan eraf?", waarde: (info.mutatie ?? "gemeente 2025: +" + nf.format(NHV_NULPUNT.mutatie2025)), doel: "elk jaar positief", trend: balansTrend, uitleg: "Jaarmutatie per wijk uit de bomenbalans (gemeente Rotterdam). Bij geen wijkmutatie: gemeentelijk saldo 2025 +" + nf.format(NHV_NULPUNT.mutatie2025) + " bomen." },
+                
+                
                 { titel: "Schaduw (gemeten kroon)", waarde: nf.format(kroonM2) + " m²", doel: "meer kroon = meer schaduw/koeling", trend: benefitsTrend(1), uitleg: "De boomkroon zelf is de schaduw: kroonoppervlakte (m²) van de wijk. Groei van de kroon volgt de trend van het bomenbestand." },
                 { titel: "Luchtzuivering", waarde: nf.format(luchtJrKg) + " kg/jr", doel: "hoger is beter", trend: benefitsTrend(ITREE.luchtGPerM2 / 1000), uitleg: "Luchtzuivering door de kroon van de wijk: m² kroon × " + String(ITREE.luchtGPerM2).replace(".", ",") + " g/m²/jr (i-Tree NL)." },
                 { titel: "Waterafvang", waarde: nf.format(waterJrL) + " L/jr", doel: "hoger is beter", trend: benefitsTrend(ITREE.waterLPerM2), uitleg: "Waterafvang door de kroon: m² kroon × " + String(ITREE.waterLPerM2).replace(".", ",") + " L/m²/jr (i-Tree NL)." },
