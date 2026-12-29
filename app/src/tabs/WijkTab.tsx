@@ -98,7 +98,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
       <Card>
         <CardHeader>
           <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-            <IconMapPin className="h-5 w-5 text-emerald-700" /> Wijk-KPI: {info.naam}
+            <IconMapPin className="h-5 w-5 text-emerald-700" /> {info.naam}
 
             
           </CardTitle>
