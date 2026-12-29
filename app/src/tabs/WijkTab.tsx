@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { IconChart, IconLeaf, IconMapPin, IconUsers2 } from "@/lib/icons";
 import { BoomSmiley, boomNiveau } from "@/components/common/BoomSmiley";
 import { ClickTooltip } from "@/components/common";
@@ -94,16 +94,13 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
   const scoreLabel = info.pct >= 30 ? "voldoende (≥30% NHV-norm)" : info.pct >= 20 ? "matig (20–30%)" : "onvoldoende (<20%)";
 
   return (
-    <div className="space-y-5">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex flex-wrap items-center gap-2 text-base">
+    <div className="space-y-4">
+      <h3 className="flex flex-wrap items-center gap-2 text-base font-semibold">
             <IconMapPin className="h-5 w-5 text-emerald-700" /> {info.naam}
 
             
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
+      </h3>
+      <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
                         <ClickTooltip inhoud={
               <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Boomkroonoppervlakte (% van wijkgebied)</p><p className="text-xs text-slate-600">Totale boomkroon in de wijk (ha) en het aandeel van het wijkoppervlak dat met boomkroon bedekt is (Klimaateffectatlas, april 2025). NHV-norm voor woonbuurten: 30%. Score: ≥30% voldoende, 20–30% matig, &lt;20% onvoldoende.</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
@@ -217,8 +214,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             <p className="text-sm text-slate-600">Haven- en bedrijventerreinen is virtually onbewoond: per bewoner is geen betekenisvol gemiddelde. De wijk telt wel {nf.format(info.ha)} ha boomkroon ({pctStr}% bedekking).</p>
           )}
           <p className="text-xs text-slate-400">Bronnen: kroonoppervlakte Klimaateffectatlas — Bomen per buurt (april 2025) · inwoners per wijk OIS/wijkprofiel Rotterdam (1 januari 2025) · bomenaantal per wijk is een schatting via de gemiddelde kroonoppervlakte per boom (bomenbalans 2025).</p>
-        </CardContent>
-      </Card>
+      </div>
     </div>
   );
 }
