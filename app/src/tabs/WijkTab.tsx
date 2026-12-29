@@ -96,7 +96,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-            <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Boomkroonoppervlakte (% van wijkgebied)</p><p className="text-xs text-slate-600">Totale boomkroon in de wijk (ha) en het aandeel van het wijkoppervlak dat met boomkroon bedekt is (Klimaateffectatlas, april 2025). NHV-norm voor woonbuurten: 30%. Score: ≥30% voldoende, 20–30% matig, &lt;20% onvoldoende.</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p></div>}>
+            <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Boomkroonoppervlakte (% van wijkgebied)</p><p className="text-xs text-slate-600">Totale boomkroon in de wijk (ha) en het aandeel van het wijkoppervlak dat met boomkroon bedekt is (Klimaateffectatlas, april 2025). NHV-norm voor woonbuurten: 30%. Score: ≥30% voldoende, 20–30% matig, &lt;20% onvoldoende.</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>>
             <Card className="p-4">
               <div>
                 <div className="min-w-0 flex-1">
@@ -123,7 +123,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div className="mt-1 text-3xl font-extrabold tabular-nums text-slate-800">{nf.format(inwoners)}</div>
               <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconUsers2 className="h-3.5 w-3.5" /> CBS-wijk {wijkKey}</div>
             </Card>
-            <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Aantal bomen in de wijk (schatting) · bomenbalans</p><p className="text-xs text-slate-600">Aantal bomen = kroonoppervlakte (ha × 10.000 m²) ÷ gemiddelde kroon per boom (±{GEM_KROON_PER_BOOM} m², bomenbalans 2025); de bomenbalans publiceert geen aantallen per wijk. Bomenbalans = jaarmutatie (aangeplant − gekapt) uit de bomenbalans gemeente Rotterdam; bij geen wijkmutatie het gemeentelijke saldo. Bomen per wijkbewoner = kroon per inwoner ÷ ±{GEM_KROON_PER_BOOM} m².</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p></div>}>
+            <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Aantal bomen in de wijk (schatting) · bomenbalans</p><p className="text-xs text-slate-600">Aantal bomen = kroonoppervlakte (ha × 10.000 m²) ÷ gemiddelde kroon per boom (±{GEM_KROON_PER_BOOM} m², bomenbalans 2025); de bomenbalans publiceert geen aantallen per wijk. Bomenbalans = jaarmutatie (aangeplant − gekapt) uit de bomenbalans gemeente Rotterdam; bij geen wijkmutatie het gemeentelijke saldo. Bomen per wijkbewoner = kroon per inwoner ÷ ±{GEM_KROON_PER_BOOM} m².</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>>
             <Card className="p-4">
               <div>
                 <div className="min-w-0 flex-1">
@@ -166,7 +166,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 { titel: "CO₂-vastlegging", waarde: nf.format(co2JrKg) + " kg/jr", doel: "elk jaar positief", trend: benefitsWijkTrend(ITREE.co2KgPerM2), uitleg: "Jaarlijkse CO₂-vastlegging door de kroon van de wijk: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr (i-Tree NL)." },
               ] as { titel: string; waarde: string; doel: string; trend: number[]; uitleg: string }[]
             ).map((k) => (
-              <ClickTooltip key={k.titel} inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (stippellijn in de trend).</p></div>}>
+              <ClickTooltip key={k.titel} inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (stippellijn in de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div}>
                 <Card className="p-4">
                   <div>
                     <div className="min-w-0 flex-1">
