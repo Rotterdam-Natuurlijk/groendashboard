@@ -71,7 +71,7 @@ Kopieer `RotterdamGroenDashboard.tsx` naar je React-project (TypeScript, React 1
 - Bomenregister gemeente Rotterdam (ArcGIS, circa 194.000 geregistreerde bomen).
 - Kapvergunningen voor openbare bomen (ArcGIS FeatureServer, incl. locaties).
 
-**Dagelijks vernieuwd:** de raadsdata wordt elke werkdag om 08:00 uur Nederlandse tijd ververst met `laad-raadsdata.py`. Het dashboard toont de datum en tijd van de laatste actualisatie.
+**Vernieuwd bij elke update:** de raadsdata wordt handmatig ververst met `laad-raadsdata.py`. Het dashboard toont alleen de datum van de laatste actualatie (zie "Laatst bijgewerkt" bovenaan).
 
 **Vaste bronnen met datum van meting:**
 
