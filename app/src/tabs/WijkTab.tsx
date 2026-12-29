@@ -87,11 +87,25 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+            <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Boomkroonoppervlakte (% van wijkgebied)</p><p className="text-xs text-slate-600">Totale boomkroon in de wijk (ha) en het aandeel van het wijkoppervlak dat met boomkroon bedekt is (Klimaateffectatlas, april 2025). NHV-norm voor woonbuurten: 30%. Score: ≥30% voldoende, 20–30% matig, &lt;20% onvoldoende.</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p></div>}>
             <Card className="p-4">
-              <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Boomkroonoppervlakte</div>
-              <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(info.ha)} <span className="text-xl font-semibold text-slate-400">ha</span></div>
-              <div className="mt-1 text-xs font-medium text-slate-500">{pctStr}% bedekking · wijkoppervlak {nf.format(oppHa)} ha</div>
+              <div className="flex items-start gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">Boomkroonoppervlakte (% van wijkgebied)</div>
+                    <BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" title={scoreLabel} />
+                  </div>
+                  <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(info.ha)} <span className="text-xl font-semibold text-slate-400">ha</span> <span className="text-xl font-bold text-emerald-700">· {pctStr}%</span></div>
+                  <div className="mt-1 text-xs font-medium text-slate-500">{pctStr}% bedekking · wijkoppervlak {nf.format(oppHa)} ha</div>
+                  <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
+                  <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: doel 30% (NHV art. 8 / 3-30-300)</div>
+                </div>
+                <div className="w-32 shrink-0 sm:w-36">
+                  <MiniTrend punten={kroonTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
+                </div>
+              </div>
             </Card>
+            </ClickTooltip>
             <Card className="p-4">
               <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Inwoners</div>
               <div className="mt-1 text-3xl font-extrabold tabular-nums text-slate-800">{nf.format(inwoners)}</div>
@@ -131,7 +145,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             {(
               [
                 { titel: "Aantal bomen in de wijk", waarde: nf.format(aantalBomen) + " bomen", doel: "stabiel of groeiend (NHV: geen nettoverlies)", trend: standTrend, uitleg: "Schatting: boomkroonoppervlakte van de wijk (ha × 10.000 m²) gedeeld door de gemiddelde kroonoppervlakte per boom in Rotterdam (±" + GEM_KROON_PER_BOOM + " m², bomenbalans 2025). De bomenbalans publiceert geen aantallen per wijk." },
-                { titel: "Bomen en kroon — % van wijkgebied", waarde: pctStr + "%", doel: "doel 30% (NHV art. 8 / 3-30-300)", trend: kroonTrend, uitleg: "Aandeel van het wijkoppervlak bedekt met boomkroon (Klimaateffectatlas, april 2025). NHV-norm voor woonbuurten: 30%. Score: ≥30% voldoende, 20–30% matig, <20% onvoldoende." },
+                
                 { titel: "Bomenbalans: meer erbij dan eraf?", waarde: (info.mutatie ?? "gemeente 2025: +" + nf.format(NHV_NULPUNT.mutatie2025)), doel: "elk jaar positief", trend: balansTrend, uitleg: "Jaarmutatie per wijk uit de bomenbalans (gemeente Rotterdam). Bij geen wijkmutatie: gemeentelijk saldo 2025 +" + nf.format(NHV_NULPUNT.mutatie2025) + " bomen." },
                 { titel: "Schaduw (gemeten kroon)", waarde: nf.format(kroonM2) + " m²", doel: "meer kroon = meer schaduw/koeling", trend: benefitsTrend(1), uitleg: "De boomkroon zelf is de schaduw: kroonoppervlakte (m²) van de wijk. Groei van de kroon volgt de trend van het bomenbestand." },
                 { titel: "Luchtzuivering", waarde: nf.format(luchtJrKg) + " kg/jr", doel: "hoger is beter", trend: benefitsTrend(ITREE.luchtGPerM2 / 1000), uitleg: "Luchtzuivering door de kroon van de wijk: m² kroon × " + String(ITREE.luchtGPerM2).replace(".", ",") + " g/m²/jr (i-Tree NL)." },
