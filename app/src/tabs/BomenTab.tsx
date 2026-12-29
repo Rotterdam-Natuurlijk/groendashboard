@@ -131,6 +131,26 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
 
   return (
     <div className="space-y-5">
+      {/* KPI's: boomkroon Rotterdam */}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Card className="p-4">
+          <div className="text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(KROON_OPP_HA)} <span className="text-xl font-semibold text-slate-400">ha</span></div>
+          <div className="mt-1 text-xs font-medium text-slate-500">totale boomkroonoppervlakte</div>
+        </Card>
+        <Card className="p-4">
+          <div className="text-3xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_GEMEENTE}%</div>
+          <div className="mt-1 text-xs font-medium text-slate-500">van het gemeentegebied</div>
+        </Card>
+        <Card className="p-4">
+          <div className="text-3xl font-extrabold tabular-nums text-emerald-700">{KROON_M2_PER_INWONER} <span className="text-xl font-semibold text-slate-400">m²</span></div>
+          <div className="mt-1 text-xs font-medium text-slate-500">boomkroon per Rotterdammer</div>
+        </Card>
+        <Card className="p-4">
+          <div className="text-3xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</div>
+          <div className="mt-1 text-xs font-medium text-slate-500">in het hele stedelijke gebied</div>
+        </Card>
+      </div>
+
       {/* Wijkkaart boomkroonoppervlakte */}
       <Card>
         <CardHeader>
