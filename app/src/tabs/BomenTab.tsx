@@ -132,6 +132,13 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
   return (
     <div className="space-y-5">
       {/* TOTAAL-KPI's gemeente (statisch — verandert niet mee bij wijkselectie) */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex flex-wrap items-center gap-2 text-base">
+            <IconMapPin className="h-5 w-5 text-emerald-700" /> Netto boomkroonoppervlakte Rotterdam
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{nf.format(KROON_OPP_HA)} <span className="text-lg font-semibold text-slate-400">ha</span></div>
@@ -150,6 +157,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           <div className="mt-0.5 text-xs font-medium text-slate-500">in het hele stedelijk gebied</div>
         </div>
       </div>
+        </CardContent>
+      </Card>
       {/* Wijkkaart boomkroonoppervlakte */}
       <Card>
         <CardHeader>
