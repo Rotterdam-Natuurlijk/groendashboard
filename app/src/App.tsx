@@ -37,7 +37,7 @@ export default function App() {
               <span style={{ color: THEME.primair }}>Groen</span> Dashboard Rotterdam
             </h1>
             <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
-              <IconClock className="h-3.5 w-3.5" /> Laatst bijgewerkt: {LAATST_BIJGEWERKT} · dagelijkse update om 08:00
+              <IconClock className="h-3.5 w-3.5" /> Laatst bijgewerkt: {LAATST_BIJGEWERKT}
             </p>
           </div>
           <div className="flex flex-col gap-3 md:items-end">
