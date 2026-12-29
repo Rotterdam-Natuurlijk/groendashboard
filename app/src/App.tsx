@@ -34,7 +34,7 @@ export default function App() {
               <Badge className="bg-emerald-100 text-emerald-800"><IconLeaf className="mr-1 h-3 w-3" /> Groen, bomen &amp; ruimte</Badge>
             </div>
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              <span style={{ color: THEME.primair }}>Stemgedrag</span> en Groen Dashboard Rotterdam
+              <span style={{ color: THEME.primair }}>Groen</span> Dashboard Rotterdam
             </h1>
             <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
               <IconClock className="h-3.5 w-3.5" /> Laatst bijgewerkt: {LAATST_BIJGEWERKT} · dagelijkse update om 08:00
