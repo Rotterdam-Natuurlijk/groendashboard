@@ -193,6 +193,9 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                     
                   </div>
                   <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(aantalBomen)} <span className="text-xl font-semibold text-slate-400">bomen</span></div>
+                  {bomenStr && (
+                    <div className="mt-1 text-xs font-medium text-slate-500">{bomenStr} bomen per wijkbewoner (schatting)</div>
+                  )}
                   <div className="mt-1 text-sm font-bold leading-snug text-slate-800">Bomenbalans (saldo): <span className={"font-extrabold " + (!info.mutatie ? "text-slate-500 font-bold" : (info.mutatie.startsWith("-") ? "text-red-600" : "text-emerald-700"))}>{info.mutatie ?? "geen wijkmutatie gepubliceerd door gemeente"}</span></div>
                   <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span> · Doel: stabiel of groeiend (NHV: geen nettoverlies)</div>
                 </div>
