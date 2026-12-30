@@ -31,7 +31,7 @@ export default function App() {
         <header className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="mb-2 flex flex-wrap items-center gap-2">
-              <Badge className="bg-emerald-100 text-emerald-800"><IconLeaf className="mr-1 h-3 w-3" /> Stichting Rotterdam Natuurlijk!</Badge>
+              <a href="https://rotterdamnatuurlijk.nl/" target="_blank" rel="noreferrer" className="inline-block hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 rounded-full"><Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-200"><IconLeaf className="mr-1 h-3 w-3" /> Stichting Rotterdam Natuurlijk!</Badge></a>
             </div>
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
               <span style={{ color: THEME.primair }}>Groen</span> Dashboard Rotterdam
