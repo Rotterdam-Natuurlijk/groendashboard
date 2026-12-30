@@ -207,7 +207,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg bg-slate-100 p-3">
-            <span className="text-xs font-bold uppercase tracking-wide text-slate-500">Boom-smiley</span>
+            <span className="text-xs font-bold uppercase tracking-wide text-slate-500">Legenda</span>
             {([0, 1, 2, 3] as const).map((n) => (
               <span key={n} className="flex items-center gap-1.5 text-xs text-slate-600">
                 <BoomSmiley niveau={n} className="h-7 w-7" />
