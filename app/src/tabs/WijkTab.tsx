@@ -60,7 +60,7 @@ function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: n
    "Bomenbestand: geplant, kapvergunningen en bomen in beheer" in BomenTab:
    absolute tellingen per jaar, trend start bij het NHV-nulpunt (2024). */
 function AantalTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: number[]; jaren: string[]; nulpuntIdx: number; kleur?: string }) {
-  const w = 132, h = 48, padL = 6, padR = 34, padT = 8, padB = 12;
+  const w = 132, h = 64, padL = 6, padR = 34, padT = 10, padB = 16;
   const min = Math.min(...punten), max = Math.max(...punten);
   const span = Math.max(max - min, 1);
   const yVan = (v: number) => padT + (h - padB) - ((v - min) / span) * (h - padT - padB);
@@ -69,15 +69,15 @@ function AantalTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten:
   const lijn = xy.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
   const nx = padL + nulpuntIdx * step;
   return (
-    <svg viewBox={"0 0 " + w + " " + h} preserveAspectRatio="none" className="h-14 w-full" role="img" aria-label="Trend bomenaantal vanaf NHV-nulpunt (absolute tellingen)">
+    <svg viewBox={"0 0 " + w + " " + h} preserveAspectRatio="none" className="h-24 w-full" role="img" aria-label="Trend bomenaantal vanaf NHV-nulpunt (absolute tellingen)">
       {/* Y-as met absolute aantallen */}
       <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
-      <text x={w - padR + 4} y={padT + 4} textAnchor="start" fontSize="6.5" fill="#64748b">{nf.format(max)}</text>
-      <text x={w - padR + 4} y={h - padB} textAnchor="start" fontSize="6.5" fill="#64748b">{nf.format(min)}</text>
+      <text x={w - padR + 4} y={padT + 5} textAnchor="start" fontSize="4.2" fill="#64748b">{nf.format(max)}</text>
+      <text x={w - padR + 4} y={h - padB - 2} textAnchor="start" fontSize="4.2" fill="#64748b">{nf.format(min)}</text>
       {/* X-as */}
       <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
       {jaren.map((j, i) => (
-        <text key={j} x={padL + i * step} y={h - 2} textAnchor="middle" fontSize="6.5" fill="#64748b">{j}</text>
+        <text key={j} x={padL + i * step} y={h - 4} textAnchor="middle" fontSize="4.2" fill="#64748b">{j}</text>
       ))}
       {/* NHV-nulpunt = startpunt telling */}
       <line x1={nx} y1={padT} x2={nx} y2={h - padB} stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
