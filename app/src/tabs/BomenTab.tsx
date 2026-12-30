@@ -36,7 +36,7 @@ function kroonKleur(pct: number) {
 
 function kroonStatusTekst(pct: number, key: string) {
   if (key === "HAV") return "Haven- en bedrijventerrein: de 30%-norm voor woonbuurten geldt hier niet, en dit gebied valt grotendeels buiten de officiële stedelijke ecosysteemgebieden van de NHV.";
-  if (pct >= 30) return "Voldoende: voldoet aan de 30% boomkroonbedekking uit de 3-30-300-vuistregel.";
+  if (pct >= 30) return "Voldoende: voldoet aan de NHV-norm van 30% boomkroonbedekking in woonbuurten (NHV, art. 8).";
   if (pct >= 20) return "Matig: ruim boven het Rotterdamse gemiddelde van 10%, maar nog onder de 30%-norm voor woonbuurten.";
   if (pct >= 10) return "Onvoldoende: duidelijk onder de 30%-norm voor woonbuurten, een vergroeningsopgave.";
   return "Grote vergroeningsopgave: ver ver onder de 30%-norm voor woonbuurten.";
@@ -166,7 +166,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           <div className="mt-0.5 text-xs font-medium text-slate-500">van het gemeentegebied</div>
         </div>
         </ClickTooltip>
-        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">43,9 m² boomkroon per Rotterdammer</p><p className="text-xs text-slate-600">De totale boomkroonoppervlakte gedeeld door het aantal inwoners van Rotterdam (672.565, OIS/wijkprofiel, 1 januari 2025). Ter vergelijking: de NHV-richtlijn 3-30-300 gaat uit van 30% kroon in woonbuurten.</p></div>}>
+        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">43,9 m² boomkroon per Rotterdammer</p><p className="text-xs text-slate-600">De totale boomkroonoppervlakte gedeeld door het aantal inwoners van Rotterdam (672.565, OIS/wijkprofiel, 1 januari 2025). Ter vergelijking: de NHV-richtlijn gaat uit van 30% kroon in woonbuurten.</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_M2_PER_INWONER).replace(".", ",")} <span className="text-lg font-semibold text-slate-400">m²</span></div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">boomkroon per Rotterdammer</div>

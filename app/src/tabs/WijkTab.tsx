@@ -140,7 +140,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                     <div className={"mt-0.5 text-xs font-medium leading-snug " + (perInwoner! >= gem ? "text-emerald-600" : "text-red-600")}>{perInwStr} m² boomkroon per wijkbewoner · {perInwoner! >= gem ? "boven" : "onder"} het Rotterdamse gemiddelde van {KROON_M2_PER_INWONER} m²</div>
                   )}
                   <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
-                  <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: doel 30% (NHV art. 8 / 3-30-300)</div>
+                  <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: doel 30% (NHV art. 8)</div>
                 </div>
                 <div className="mt-2 w-full">
                   <MiniTrend punten={kroonTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
