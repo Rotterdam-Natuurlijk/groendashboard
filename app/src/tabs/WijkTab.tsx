@@ -56,6 +56,39 @@ function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: n
   );
 }
 
+/* Absolute trendlijn voor het bomenaantal — zelfde principe als de grafiek
+   "Bomenbestand: geplant, kapvergunningen en bomen in beheer" in BomenTab:
+   absolute tellingen per jaar, trend start bij het NHV-nulpunt (2024). */
+function AantalTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: number[]; jaren: string[]; nulpuntIdx: number; kleur?: string }) {
+  const w = 132, h = 48, padL = 6, padR = 34, padT = 8, padB = 12;
+  const min = Math.min(...punten), max = Math.max(...punten);
+  const span = Math.max(max - min, 1);
+  const yVan = (v: number) => padT + (h - padB) - ((v - min) / span) * (h - padT - padB);
+  const step = (w - padL - padR) / (punten.length - 1);
+  const xy = punten.map((v, i) => [padL + i * step, yVan(v)] as [number, number]);
+  const lijn = xy.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const nx = padL + nulpuntIdx * step;
+  return (
+    <svg viewBox={"0 0 " + w + " " + h} preserveAspectRatio="none" className="h-14 w-full" role="img" aria-label="Trend bomenaantal vanaf NHV-nulpunt (absolute tellingen)">
+      {/* Y-as met absolute aantallen */}
+      <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
+      <text x={w - padR + 4} y={padT + 4} textAnchor="start" fontSize="6.5" fill="#64748b">{nf.format(max)}</text>
+      <text x={w - padR + 4} y={h - padB} textAnchor="start" fontSize="6.5" fill="#64748b">{nf.format(min)}</text>
+      {/* X-as */}
+      <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
+      {jaren.map((j, i) => (
+        <text key={j} x={padL + i * step} y={h - 2} textAnchor="middle" fontSize="6.5" fill="#64748b">{j}</text>
+      ))}
+      {/* NHV-nulpunt = startpunt telling */}
+      <line x1={nx} y1={padT} x2={nx} y2={h - padB} stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+      {/* trendlijn met absolute bomenaantallen */}
+      <path d={lijn} fill="none" stroke={kleur} strokeWidth="1.8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      <circle cx={xy[0][0]} cy={xy[0][1]} r="2.2" fill="#94a3b8" />
+      <circle cx={xy[xy.length - 1][0]} cy={xy[xy.length - 1][1]} r="2.4" fill={kleur} />
+    </svg>
+  );
+}
+
 export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (key: string) => void }) {
   const info = WIJK_INFO[wijkKey] ?? WIJK_INFO["01"];
   const inwoners = WIJK_INWONERS[wijkKey] ?? 0;
@@ -168,7 +201,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: stabiel of groeiend · elk jaar positieve balans (NHV: geen nettoverlies)</div>
                 </div>
                 <div className="mt-2 w-full">
-                  <MiniTrend punten={bomenWijkTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
+                  <AantalTrend punten={bomenWijkTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
                 </div>
               </div>
             </Card>
