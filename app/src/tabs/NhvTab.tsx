@@ -193,7 +193,7 @@ export default function NhvTab({ onOpenParkhaven, onWijkOpen }: { onOpenParkhave
             </div>
           </div>
           <p className="mt-3 text-xs text-slate-500">
-            Toelichting: de bomenbalans telt alleen bomen in openbaar gebied (bosplantsoen buiten beschouwing gelaten); kap op particuliere grond is daarin niet meegewogen (in 2025: 2.959 bomen in verleende kapvergunningen, geteld in officiële besluiten). De gemeente spreekt van toename van groen, terwijl Natuur &amp; Milieu in 2024 voor Rotterdam een afname van het totale groenoppervlak constateerde; de gemeente gaat dat verschil onderzoeken. Bronnen: jaarlijkse bomenbalans gemeente Rotterdam (2024: +536; 2025: +1.155), officiële gemeentebladpublicaties van verleende kapvergunningen, Klimaateffectatlas (meting april 2025), PBL-nulmeting groen (18 februari 2026; definitieve versie met alle gegevens over startjaar 2024: 25 augustus 2026).
+            Toelichting: de bomenbalans telt alleen bomen in openbaar gebied (bosplantsoen buiten beschouwing gelaten); kap op particuliere grond is daarin niet meegewogen (in 2025: 2.959 bomen in verleende kapvergunningen, geteld in officiële besluiten). Ter vergelijking: <a href="https://natuurenmilieu.nl/app/uploads/NM2024-Onderzoek-Tekort-aan-groen-in-Nederlandse-steden.pdf" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">Natuur &amp; Milieu/Sweco (december 2024)</a> constateerde voor de G4-gemeenten (incl. Rotterdam) sinds 2019 een afname van het aantal buurten dat aan de groennorm voldoet (−13,6%); in de G30 nam het gemiddelde groen per woonadres af met 24,2% en het oppervlak openbaar groen met 2,5%. Bronnen: jaarlijkse bomenbalans gemeente Rotterdam (2024: +536; 2025: +1.155), officiële gemeentebladpublicaties van verleende kapvergunningen, Klimaateffectatlas (meting april 2025), PBL-nulmeting groen (18 februari 2026; definitieve versie met alle gegevens over startjaar 2024: 25 augustus 2026).
           </p>
         </CardContent>
       </Card>
@@ -229,7 +229,7 @@ export default function NhvTab({ onOpenParkhaven, onWijkOpen }: { onOpenParkhave
               <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-amber-900"><IconEye className="h-3.5 w-3.5" /> Signaal: totaal groen daalt</p>
               <p className="mt-1 text-2xl font-extrabold text-amber-800">2024</p>
               <p className="mt-1 text-xs leading-relaxed text-amber-900/80">
-                Natuur &amp; Milieu constateerde voor Rotterdam een afname van het totale groenoppervlak. Groen is een bredere maat dan boomkroon (ook gras en struiken tellen mee), maar het is wel een signaal in dezelfde richting. De gemeente gaat het verschil met eigen cijfers onderzoeken.
+                <a href="https://natuurenmilieu.nl/app/uploads/NM2024-Onderzoek-Tekort-aan-groen-in-Nederlandse-steden.pdf" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">Natuur &amp; Milieu/Sweco (december 2024)</a>: in de G4 (incl. Rotterdam) nam het aantal buurten dat aan de groennorm (75 m² per woonadres) voldoet sinds 2019 af met 13,6%. Groen is een bredere maat dan boomkroon (ook gras en struiken tellen mee), maar het is wel een signaal in dezelfde richting.
               </p>
             </div>
           </div>
