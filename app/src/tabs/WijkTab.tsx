@@ -201,7 +201,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   <div className="mt-1 text-sm font-bold leading-snug text-slate-800">In beheer bij gemeente: <span className="font-extrabold text-emerald-700">{nf.format(registerN)}</span></div>
                   <div className="mt-1 text-sm font-bold leading-snug text-slate-800">Saldo (aanplant − kap): <span className={"font-extrabold " + (!info.mutatie ? "text-slate-500 font-bold" : (info.mutatie.startsWith("-") ? "text-red-600" : "text-emerald-700"))}>{info.mutatie ?? "onbekend"}</span></div>
                   <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className={"font-semibold " + (saldoN === null ? "text-slate-500" : saldoN < 0 ? "text-red-600" : saldoN > 0 ? "text-emerald-700" : "text-slate-700")}>{saldoN === null ? "onbekend" : saldoN < 0 ? "negatief" : saldoN > 0 ? "Positief" : "stabiel"}</span></div>
-                  <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: geen nettoverlies (NHV)</div>
+                  <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: geen nettoverlies</div>
                 </div>
                 <div className="mt-2 w-full">
                   {saldoN !== null ? (<AantalTrend punten={[registerN - saldoN, registerN]} jaren={["2024", "2025"]} nulpuntIdx={0} />) : (<div className="text-xs font-medium text-slate-500">Trend: onbekend (geen wijksaldo)</div>)}
