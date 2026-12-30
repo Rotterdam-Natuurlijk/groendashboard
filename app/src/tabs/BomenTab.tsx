@@ -154,7 +154,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
         </div>
         </ClickTooltip>
         <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">18,7% in het hele stedelijk gebied</p><p className="text-xs text-slate-600">Het aandeel boomkroon binnen het stedelijk gebied van Rotterdam (circa 141 km²), exclusief haven- en bedrijfsterreinen.</p></div>}>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-xl border border-orange-300 bg-[#F36A20]/10 p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">in het hele stedelijk gebied</div>
         </div>
