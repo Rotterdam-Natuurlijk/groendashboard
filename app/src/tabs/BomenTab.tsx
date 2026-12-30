@@ -50,7 +50,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
   const [selMelding, setSelMelding] = useState<string | null>(null);
   const [kroonOpen, setKroonOpen] = useState(false);
   const [selWijk, setSelWijk] = useState<string | null>(null);
-  const bomenteller = useCountUp(NHV_NULPUNT.nettoSinds);
+  const bomenteller = useCountUp(NHV_NULPUNT.mutatie2024);
   const [batenUitlegOpen, setBatenUitlegOpen] = useState(false);
   const [tijdlijnTip, setTijdlijnTip] = useState<{ fase: string; x: number; y: number } | null>(null);
   const [hoverWijk, setHoverWijk] = useState<string | null>(null);
@@ -140,11 +140,11 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           </CardTitle>
         </CardHeader>
         <CardContent>
-      <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Bomenteller sinds NHV</p><p className="text-xs text-slate-600">Netto aantal bomen in Rotterdam sinds de inwerkingtreding van de Natuurherstelverordening (NHV) op {NHV_NULPUNT.datum}: <strong>+{nf.format(NHV_NULPUNT.nettoSinds)} bomen</strong> (stand {nf.format(NHV_NULPUNT.start)} → {nf.format(NHV_NULPUNT.stand)}).</p><p className="text-xs text-slate-500">Bron: jaarlijkse bomenbalans gemeente Rotterdam (Stadsbeheer), gepubliceerd via Rotterdamraad.bestuurlijkeinformatie.nl — netto mutatie 2024: +{NHV_NULPUNT.mutatie2024}, 2025: +{NHV_NULPUNT.mutatie2025}. Dit is een gepubliceerde, herleidbare telling — geen schatting of benadering.</p></div>}>
+      <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Bomenteller — publiek verifieerbaar</p><p className="text-xs text-slate-600">Netto mutatie 2024 — het eerste balansjaar sinds de inwerkingtreding van de NHV op {NHV_NULPUNT.datum}: <strong>+{nf.format(NHV_NULPUNT.mutatie2024)} bomen</strong> (stand 168.061 → 168.597 per 1 januari 2025).</p><p className="text-xs text-slate-500">Bron: jaarlijkse bomenbalans gemeente Rotterdam (Stadsbeheer), raadsept brief gedateerd 30 april 2025 via Rotterdamraad.bestuurlijkeinformatie.nl. Alleen publiek gepubliceerde cijfers worden hier getoond. Over 2025 is nog geen bomenbalans publiek beschikbaar (WOO-verzoek loopt).</p></div>}>
         <div className="mb-4 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 p-4 text-center text-white">
-          <div className="text-xs font-bold uppercase tracking-wide text-emerald-100">Bomenteller — netto bomen sinds NHV ({NHV_NULPUNT.datum})</div>
+          <div className="text-xs font-bold uppercase tracking-wide text-emerald-100">Bomenteller — netto bomen 2024 (eerste balansjaar sinds NHV, {NHV_NULPUNT.datum})</div>
           <div className="mt-1 text-5xl font-extrabold tabular-nums">+{nf.format(bomenteller)} <span className="text-xl font-semibold text-emerald-100">bomen</span></div>
-          <div className="mt-0.5 text-xs font-medium text-emerald-50">netto bijgekomen in Rotterdam sinds inwerkingtreding NHV · bron: bomenbalans gemeente Rotterdam (herleidbaar, geen schatting)</div>
+          <div className="mt-0.5 text-xs font-medium text-emerald-50">laatst publiek gepubliceerde bomenbalans (30 april 2025) · 2025 nog niet publiek — WOO-verzoek loopt</div>
         </div>
       </ClickTooltip>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
