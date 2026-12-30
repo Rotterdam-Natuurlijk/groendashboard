@@ -5,7 +5,7 @@ import { BoomSmiley, boomNiveau } from "@/components/common/BoomSmiley";
 import { ClickTooltip } from "@/components/common";
 import { nf } from "@/model/raads";
 import {
-  BOMEN_TREND, GEM_KROON_PER_BOOM, INWONERS, ITREE, KROON_M2_PER_INWONER,
+  BOMEN_REGISTER_PER_WIJK, BOMEN_TREND, GEM_KROON_PER_BOOM, INWONERS, ITREE, KROON_M2_PER_INWONER,
   KROON_OPP_M2, NHV_NULPUNT, WIJK_INFO, WIJK_INWONERS, kroonStatusKort, wijkOppHa,
 } from "@/model/stedelijk";
 
@@ -105,6 +105,8 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
   const bomenStr = bomenPerInwoner ? bomenPerInwoner.toFixed(2).replace(".", ",") : null;
   /* aanvullende wijk-KPI's (schattingen op basis van kroonoppervlakte + i-Tree/EuroTrees) */
   const aantalBomen = Math.round(kroonM2 / GEM_KROON_PER_BOOM);
+  const registerN = BOMEN_REGISTER_PER_WIJK[wijkKey] ?? 0;
+  const saldoN = info.mutatie ? parseInt((info.mutatie.match(/[+-]\d+/)?.[0] ?? "0"), 10) : null;
   const waterJrL = Math.round(kroonM2 * ITREE.waterLPerM2);
   const luchtJrKg = Math.round((kroonM2 * ITREE.luchtGPerM2) / 1000);
   const eurJr = Math.round(kroonM2 * ITREE.eurPerM2);
@@ -182,25 +184,27 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             </Card>
             </ClickTooltip>
                         <ClickTooltip className="h-full" inhoud={
-              <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Aantal bomen in de wijk (schatting) · bomenbalans</p><p className="text-xs text-slate-600">Aantal bomen = kroonoppervlakte (ha × 10.000 m²) ÷ gemiddelde kroon per boom (±{GEM_KROON_PER_BOOM} m², bomenbalans 2025); de bomenbalans publiceert geen aantallen per wijk. Bomenbalans = jaarmutatie (aangeplant − gekapt) uit de bomenbalans gemeente Rotterdam; bij geen wijkmutatie het gemeentelijke saldo. Bomen per wijkbewoner = kroon per inwoner ÷ ±{GEM_KROON_PER_BOOM} m².</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
+              <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Aantal Bomen in de wijk</p><p className="text-xs text-slate-600">Totaal = schatting via kroon: {nf.format(info.ha)} ha × 10.000 m² ÷ ±{GEM_KROON_PER_BOOM} m² gemiddelde kroon per boom (bomenbalans 2025). De kroon dekt álle bomen in de wijk, inclusief particulier groen.</p><p className="text-xs text-slate-600">In beheer = exacte telling uit het ArcGIS bomenregister (AANWEZIGHEID='Aanwezig', gegroepeerd per wijk via het WIJK-veld + buurt→wijk-koppeling). Dit register telt alleen openbare/gemeentelijke bomen.</p><p className="text-xs text-slate-600">Saldo = jaarmutatie (aanplant − kap) uit de bomenbalans gemeente Rotterdam; zonder wijkmutatie is het saldo onbekend. De trendlijn (2024 → 2025) is gebaseerd op dit saldo.</p><p className="text-xs text-slate-500">Bomen per wijkbewoner = totaal (via kroon) ÷ aantal inwoners ÷ ±{GEM_KROON_PER_BOOM} m².</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: voor deze wijk is geen wijksaldo gepubliceerd — saldo en trend tonen "onbekend".</p>)}</div>
             }
             >
             <Card className="p-4 h-full w-full bg-white border-slate-200" style={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0" }}>
               <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="pr-1 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900">Aantal bomen in de wijk (schatting) · bomenbalans</div>
+                    <div className="pr-1 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900">Aantal Bomen in de wijk</div>
                     
                   </div>
                   <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(aantalBomen)} <span className="text-xl font-semibold text-slate-400">bomen</span></div>
+                  <div className="text-xs font-medium leading-snug text-slate-500">Totaal (schatting via kroon: {nf.format(info.ha)} ha × 10.000 m² ÷ ±{GEM_KROON_PER_BOOM} m² per boom)</div>
                   {bomenStr && (
                     <div className="mt-1 text-xs font-medium text-slate-500">{bomenStr} bomen per wijkbewoner (schatting)</div>
                   )}
-                  <div className="mt-1 text-sm font-bold leading-snug text-slate-800">Bomenbalans (saldo): <span className={"font-extrabold " + (!info.mutatie ? "text-slate-500 font-bold" : (info.mutatie.startsWith("-") ? "text-red-600" : "text-emerald-700"))}>{info.mutatie ?? "geen wijkmutatie gepubliceerd door gemeente"}</span></div>
+                  <div className="mt-1 text-sm font-bold leading-snug text-slate-800">In beheer (ArcGIS register): <span className="font-extrabold text-emerald-700">{nf.format(registerN)}</span></div>
+                  <div className="mt-1 text-sm font-bold leading-snug text-slate-800">Saldo (aanplant − kap): <span className={"font-extrabold " + (!info.mutatie ? "text-slate-500 font-bold" : (info.mutatie.startsWith("-") ? "text-red-600" : "text-emerald-700"))}>{info.mutatie ?? "onbekend"}</span></div>
                   <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span> · Doel/richting: geen nettoverlies (NHV)</div>
                 </div>
                 <div className="mt-2 w-full">
-                  <AantalTrend punten={bomenWijkTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
+                  {saldoN !== null ? (<AantalTrend punten={[registerN - saldoN, registerN]} jaren={["2024", "2025"]} nulpuntIdx={0} />) : (<div className="text-xs font-medium text-slate-500">Trend: onbekend (geen wijksaldo)</div>)}
                 </div>
               </div>
             </Card>
