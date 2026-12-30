@@ -238,11 +238,6 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                         
                       </div>
                       <div className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{k.waarde}</div>
-                      <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
-                      <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: {k.doel}</div>
-                    </div>
-                    <div className="mt-2 w-full">
-                      <MiniTrend punten={k.trend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
                     </div>
                   </div>
                 </Card>
