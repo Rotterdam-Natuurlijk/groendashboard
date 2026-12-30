@@ -11,7 +11,7 @@ import NhvTab from "@/tabs/NhvTab";
 import { BOMENSPOTTER, LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER, THEME } from "@/model/config";
 import { nf } from "@/model/raads";
 import {
-  BOMEN_TOTAAL_INCL_BOS, GEM_KROON_PER_BOOM, INWONERS, KROON_BRON, KROON_OPP_HA, KROON_OPP_M2, KROON_PCT_GEMEENTE, WIJK_INWONERS,
+  NHV_NULPUNT, GEM_KROON_PER_BOOM, INWONERS, KROON_BRON, KROON_OPP_HA, KROON_OPP_M2, KROON_PCT_GEMEENTE, WIJK_INWONERS,
 } from "@/model/stedelijk";
 
 /* ==========================================================================
@@ -43,7 +43,7 @@ export default function App() {
           <div className="flex flex-col gap-3 md:items-end">
             <div className="flex items-center gap-2 text-sm text-slate-500">
               <IconLeaf className="h-5 w-5 text-emerald-700" />
-              <span>{nf.format(BOMEN_TOTAAL_INCL_BOS)} bomen in beheer</span>
+              <span>{nf.format(NHV_NULPUNT.stand)} bomen in beheer (openbaar gebied, bomenbalans 2025)</span>
             </div>
           </div>
         </header>
