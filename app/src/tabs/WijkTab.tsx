@@ -107,11 +107,11 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                         
             <div className="flex flex-col gap-4">
             <ClickTooltip className="flex-1 h-full" inhoud={
-                <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">NHV-status van wijkgebied</p><p className="text-xs text-slate-600">De boomkroonbedekking van de wijk afgezet tegen de 3-30-300-vuistregel: 30% boomkroon in woonbuurten (NHV, art. 8).</p><p className="text-xs text-slate-600">≥ 30% = "voldoet aan 30%-norm"; lager dan 30% = "vergroeningsopgave". De boom-smiley toont het niveau: kaal (&lt;10%), paar blaadjes (10–20%), half vol (20–30%), volle boom (≥30%).</p></div>
+                <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">NHV-status wijkgebied</p><p className="text-xs text-slate-600">De boomkroonbedekking van de wijk afgezet tegen de 3-30-300-vuistregel: 30% boomkroon in woonbuurten (NHV, art. 8).</p><p className="text-xs text-slate-600">≥ 30% = "voldoet aan 30%-norm"; lager dan 30% = "vergroeningsopgave". De boom-smiley toont het niveau: kaal (&lt;10%), paar blaadjes (10–20%), half vol (20–30%), volle boom (≥30%).</p></div>
               }
             >
               <Card className="p-4 h-full w-full" style={kaartStijl}>
-              <div className="flex items-center justify-between gap-2"><div className="text-sm font-bold uppercase tracking-wide text-slate-900">NHV-status van wijkgebied</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-28 w-28 shrink-0" /></div>
+              <div className="flex items-center justify-between gap-2"><div className="whitespace-nowrap text-sm font-bold uppercase tracking-wide text-slate-900">NHV-status wijkgebied</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-28 w-28 shrink-0" /></div>
               <div className="mt-2">{info.pct >= 30 ? <Badge className="bg-emerald-100 text-emerald-800 text-sm px-3 py-0.5">voldoet aan 30%-norm</Badge> : <Badge className="bg-[#dc2626]/10 text-[#dc2626] text-sm px-3 py-0.5">vergroeningsopgave</Badge>}</div>
                           </Card>
             </ClickTooltip>
