@@ -108,7 +108,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             <div className="flex flex-col gap-4">
             <Card className="p-4 flex-1" style={kaartStijl}>
               <div className="flex items-center justify-between gap-2"><div className="text-xs font-medium uppercase tracking-wide text-slate-500">NHV-status boomkroon</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
-              <div className="mt-2"><Badge className={status.kleur}>{status.label}</Badge></div>
+              <div className="mt-2">{info.pct >= 30 ? <Badge className="bg-emerald-100 text-emerald-800">voldoet aan 30%-norm</Badge> : <Badge className="bg-rose-100 text-rose-800">vergroeningsopgave</Badge>}</div>
               <div className="mt-1 text-xs font-medium text-slate-500">3-30-300-vuistregel: 30% in woonbuurten</div>
             </Card>
             <Card className="p-4 flex-1">
