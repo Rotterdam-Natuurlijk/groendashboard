@@ -126,7 +126,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">Boomkroonoppervlakte (% van wijkgebied)</div>
-                    <BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" title={scoreLabel} />
+                    
                   </div>
                   <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(info.ha)} <span className="text-xl font-semibold text-slate-400">ha</span> <span className="text-xl font-bold text-emerald-700">· {pctStr}%</span></div>
                   <div className="mt-1 text-xs font-medium text-slate-500">{pctStr}% bedekking · wijkoppervlak {nf.format(oppHa)} ha</div>
@@ -151,7 +151,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">Aantal bomen in de wijk (schatting) · bomenbalans</div>
-                    <BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" title={scoreLabel} />
+                    
                   </div>
                   <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(aantalBomen)} <span className="text-xl font-semibold text-slate-400">bomen</span></div>
                   {bomenStr && (
@@ -193,7 +193,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">{k.titel}</div>
-                        <BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" title={scoreLabel} />
+                        
                       </div>
                       <div className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{k.waarde}</div>
                       <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
