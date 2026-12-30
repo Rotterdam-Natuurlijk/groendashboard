@@ -121,7 +121,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Boomkroonoppervlakte (% van wijkgebied)</p><p className="text-xs text-slate-600">Totale boomkroon in de wijk (ha) en het aandeel van het wijkoppervlak dat met boomkroon bedekt is (Klimaateffectatlas, april 2025). NHV-norm voor woonbuurten: 30%. Score: ≥30% voldoende, 20–30% matig, &lt;20% onvoldoende.</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
             }
             >
-            <Card className="p-4">
+            <Card className="p-4 h-full w-full" style={kaartStijl}>
               <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
