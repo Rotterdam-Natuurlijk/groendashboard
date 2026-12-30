@@ -153,6 +153,12 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           <div className="mt-0.5 text-xs font-medium text-slate-500">totale boomkroonoppervlakte</div>
         </div>
         </ClickTooltip>
+        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">18,7% in het hele stedelijk gebied</p><p className="text-xs text-slate-600">Het aandeel boomkroon binnen het stedelijk gebied van Rotterdam (circa 141 km²), exclusief haven- en bedrijfsterreinen.</p></div>}>
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</div>
+          <div className="mt-0.5 text-xs font-medium text-slate-500">in het hele stedelijk gebied</div>
+        </div>
+        </ClickTooltip>
         <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">10,0% van het gemeentegebied</p><p className="text-xs text-slate-600">Het aandeel van het totale gemeentegebied van Rotterdam (circa 294 km²) dat met boomkroon bedekt is.</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_PCT_GEMEENTE).replace(".", ",")}%</div>
@@ -165,12 +171,6 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           <div className="mt-0.5 text-xs font-medium text-slate-500">boomkroon per Rotterdammer</div>
         </div>
         </ClickTooltip>
-        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">18,7% in het hele stedelijk gebied</p><p className="text-xs text-slate-600">Het aandeel boomkroon binnen het stedelijk gebied van Rotterdam (circa 141 km²), exclusief haven- en bedrijfsterreinen.</p></div>}>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</div>
-          <div className="mt-0.5 text-xs font-medium text-slate-500">in het hele stedelijk gebied</div>
-        </div>
-        </ClickTooltip>
         <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Bomen per Rotterdammer</p><p className="text-xs text-slate-600">Totaal aantal bomen in Rotterdam incl. particulier terrein en bosplantsoen (683.700) gedeeld door het aantal inwoners (672.565, OIS/wijkprofiel 1 januari 2025)</p><p className="text-xs text-slate-500">Bronnen: bomenbalans 2025 incl. bosplantsoen (totaal 683.700) · OIS/wijkprofiel Rotterdam (1 januari 2025).</p></div>}>
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{(BOMEN_TOTAAL_INCL_BOS / INWONERS).toFixed(2).replace(".", ",")}</div>
@@ -178,7 +178,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           </div>
         </ClickTooltip>
       </div>
-        </CardContent>
+        </ClickTooltip></CardContent>
       </Card>
       {/* Wijkkaart boomkroonoppervlakte */}
       <Card>
