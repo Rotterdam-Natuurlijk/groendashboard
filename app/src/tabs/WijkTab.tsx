@@ -107,11 +107,11 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                         
             <div className="flex flex-col gap-4">
             <Card className="p-4 flex-1" style={kaartStijl}>
-              <div className="flex items-center justify-between gap-2"><div className="text-xs font-medium uppercase tracking-wide text-slate-500">NHV-status boomkroon</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
+              <div className="flex items-center justify-between gap-2"><div className="text-xs font-bold uppercase tracking-wide text-slate-900">NHV-status boomkroon</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
               <div className="mt-2">{info.pct >= 30 ? <Badge className="bg-emerald-100 text-emerald-800">voldoet aan 30%-norm</Badge> : <Badge className="bg-rose-100 text-rose-800">vergroeningsopgave</Badge>}</div>
                           </Card>
             <Card className="p-4 flex-1">
-              <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Inwoners</div>
+              <div className="text-xs font-bold uppercase tracking-wide text-slate-900">Inwoners</div>
               <div className="mt-1 text-3xl font-extrabold tabular-nums text-slate-800">{nf.format(inwoners)}</div>
               <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconUsers2 className="h-3.5 w-3.5" /> CBS-wijk {wijkKey}</div>
             </Card>
@@ -124,7 +124,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">Boomkroonoppervlakte (% van wijkgebied)</div>
+                    <div className="pr-1 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900">Boomkroonoppervlakte (% van wijkgebied)</div>
                     
                   </div>
                   <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(info.ha)} <span className="text-xl font-semibold text-slate-400">ha</span> <span className="text-xl font-bold text-emerald-700">· {pctStr}%</span></div>
@@ -149,7 +149,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">Aantal bomen in de wijk (schatting) · bomenbalans</div>
+                    <div className="pr-1 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900">Aantal bomen in de wijk (schatting) · bomenbalans</div>
                     
                   </div>
                   <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(aantalBomen)} <span className="text-xl font-semibold text-slate-400">bomen</span></div>
@@ -191,7 +191,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   <div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">{k.titel}</div>
+                        <div className="pr-1 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900">{k.titel}</div>
                         
                       </div>
                       <div className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{k.waarde}</div>
