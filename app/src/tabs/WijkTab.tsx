@@ -38,13 +38,13 @@ function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: n
     <svg viewBox={"0 0 " + w + " " + h} preserveAspectRatio="none" className="h-24 w-full" role="img" aria-label="Mini-trend vanaf NHV-nulpunt met assen">
       {/* Y-as */}
       <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
-      <text x={padL + 1} y={midY + 2.5} textAnchor="start" fontSize="4.2" fill="#475569">0%</text>
+      <text x={padL + 1} y={midY + 2.5} textAnchor="start" fontSize="5.6" fill="#475569">0%</text>
       {/* nulpunt = 0% */}
       <line x1={padL} y1={midY} x2={w - padR} y2={midY} stroke="#e2e8f0" strokeWidth="1" />
       {/* X-as */}
       <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
       {jaren.map((j, i) => (
-        <text key={j} x={padL + i * step} y={h - 2} textAnchor="middle" fontSize="4.2" fill="#475569">{j}</text>
+        <text key={j} x={padL + i * step} y={h - 2} textAnchor="middle" fontSize="5.6" fill="#475569">{j}</text>
       ))}
       {/* NHV-nulpunt = startpunt */}
       <line x1={nx} y1={padT} x2={nx} y2={h - padB} stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
