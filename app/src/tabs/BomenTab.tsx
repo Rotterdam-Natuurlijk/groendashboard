@@ -148,7 +148,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
       </ClickTooltip>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Totale boomkroonoppervlakte</p><p className="text-xs text-slate-600">De som van alle boomkronen in Rotterdam (straatbomen, park- en bosbomen), gemeten met remote sensing via de Klimaateffectatlas — Bomen per buurt (meting april 2025).</p></div>}>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-xl border border-orange-300 bg-[#F36A20]/10 p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{nf.format(KROON_OPP_HA)} <span className="text-lg font-semibold text-slate-400">ha</span></div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">totale boomkroonoppervlakte</div>
         </div>
