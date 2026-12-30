@@ -196,7 +196,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   {bomenStr && (
                     <div className="mt-1 text-xs font-medium text-slate-500">{bomenStr} bomen per wijkbewoner (schatting, via ±{GEM_KROON_PER_BOOM} m² kroon per boom)</div>
                   )}
-                  <div className="text-xs font-medium leading-snug text-slate-500">Bomenbalans: <span className="font-semibold text-slate-700">{info.mutatie ?? ("gemeente 2025: +" + nf.format(NHV_NULPUNT.mutatie2025))}</span></div>
+                  <div className="mt-1 text-sm font-bold leading-snug text-slate-800">Bomenbalans (saldo): <span className={"font-extrabold " + ((info.mutatie ?? "").startsWith("-") ? "text-red-600" : "text-emerald-700")}>{info.mutatie ?? ("gemeente 2025: +" + nf.format(NHV_NULPUNT.mutatie2025))}</span></div>
                   <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
                   <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: stabiel of groeiend · elk jaar positieve balans (NHV: geen nettoverlies)</div>
                 </div>
