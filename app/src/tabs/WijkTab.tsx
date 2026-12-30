@@ -159,14 +159,14 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             </Card>
           </div>
           <ClickTooltip className="h-full" inhoud={
-              <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Boomkroonoppervlakte (% van wijkgebied)</p><p className="text-xs text-slate-600">Totale boomkroon in de wijk (ha) en het aandeel van het wijkoppervlak dat met boomkroon bedekt is (Klimaateffectatlas, april 2025). NHV-norm voor woonbuurten: 30%. Score: ≥30% voldoende, 20–30% matig, &lt;20% onvoldoende.</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
+              <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Boomkroonoppervlakte in de wijk</p><p className="text-xs text-slate-600">Totale boomkroon in de wijk (ha) en het aandeel van het wijkoppervlak dat met boomkroon bedekt is (Klimaateffectatlas, april 2025). NHV-norm voor woonbuurten: 30%. Score: ≥30% voldoende, 20–30% matig, &lt;20% onvoldoende.</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
             }
             >
             <Card className="p-4 h-full w-full bg-white border-slate-200" style={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0" }}>
               <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="pr-1 flex items-center gap-1.5 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900"><IconLeaf className="h-4 w-4" />Boomkroonoppervlakte (% van wijkgebied)</div>
+                    <div className="pr-1 flex items-center gap-1.5 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900"><IconLeaf className="h-4 w-4" />Boomkroonoppervlakte in de wijk</div>
                     
                   </div>
                   <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(info.ha)} <span className="text-xl font-semibold text-slate-400">ha</span> <span className="text-xl font-bold text-emerald-700">· {pctStr}%</span></div>
