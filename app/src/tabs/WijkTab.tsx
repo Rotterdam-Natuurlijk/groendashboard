@@ -1,6 +1,7 @@
+import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { IconChart, IconLeaf, IconMapPin, IconUsers2 } from "@/lib/icons";
+import { IconArrowTrendDown, IconChart, IconClock, IconGavel, IconLeaf, IconMapPin, IconUsers2 } from "@/lib/icons";
 import { BoomSmiley, boomNiveau } from "@/components/common/BoomSmiley";
 import { ClickTooltip } from "@/components/common";
 import { nf } from "@/model/raads";
@@ -148,12 +149,12 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               }
             >
               <Card className="p-4 h-full w-full" style={kaartStijl}>
-              <div className="flex items-center justify-between gap-2"><div className="whitespace-nowrap text-sm font-bold uppercase tracking-wide text-slate-900">Status wijkgebied</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-28 w-28 shrink-0" /></div>
+              <div className="flex items-center justify-between gap-2"><div className="flex items-center gap-1.5 whitespace-nowrap text-sm font-bold uppercase tracking-wide text-slate-900"><IconMapPin className="h-4 w-4" />Status wijkgebied</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-28 w-28 shrink-0" /></div>
               <div className="mt-2">{info.pct >= 30 ? <Badge className="bg-emerald-100 text-emerald-800 text-sm px-3 py-0.5">voldoet aan 30%-norm</Badge> : info.pct >= 20 ? <Badge className="bg-[#D7DE00]/25 text-[#6b7200] text-sm px-3 py-0.5">vergroeningsopgave</Badge> : info.pct >= 10 ? <Badge className="bg-[#F36A20]/10 text-[#c2410c] text-sm px-3 py-0.5">vergroeningsopgave</Badge> : <Badge className="bg-[#dc2626]/10 text-[#dc2626] text-sm px-3 py-0.5">vergroeningsopgave</Badge>}</div>
                           </Card>
             </ClickTooltip>
             <Card className="p-4 flex-1">
-              <div className="text-xs font-bold uppercase tracking-wide text-slate-900">Inwoners</div>
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-900"><IconUsers2 className="h-4 w-4" />Inwoners</div>
               <div className="mt-1 text-3xl font-extrabold tabular-nums text-slate-800">{nf.format(inwoners)}</div>
               <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconUsers2 className="h-3.5 w-3.5" /> CBS-wijk {wijkKey}</div>
             </Card>
@@ -166,7 +167,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="pr-1 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900">Boomkroonoppervlakte (% van wijkgebied)</div>
+                    <div className="pr-1 flex items-center gap-1.5 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900"><IconLeaf className="h-4 w-4" />Boomkroonoppervlakte (% van wijkgebied)</div>
                     
                   </div>
                   <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(info.ha)} <span className="text-xl font-semibold text-slate-400">ha</span> <span className="text-xl font-bold text-emerald-700">· {pctStr}%</span></div>
@@ -191,7 +192,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="pr-1 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900">Aantal Bomen in de wijk</div>
+                    <div className="pr-1 flex items-center gap-1.5 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900"><IconChart className="h-4 w-4" />Aantal Bomen in de wijk</div>
                     
                   </div>
                   <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(aantalBomen)} <span className="text-xl font-semibold text-slate-400">bomen</span></div>
@@ -218,13 +219,13 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 
                 
                 
-                { titel: "Schaduw (gemeten kroon)", waarde: nf.format(Math.round(kroonM2 / 100) / 100) + " ha", doel: "meer kroon = meer schaduw/koeling", trend: benefitsWijkTrend(1), uitleg: "De boomkroon zelf is de schaduw: kroonoppervlakte (m²) van de wijk. Groei van de kroon volgt de trend van het bomenbestand." },
-                { titel: "Luchtzuivering", waarde: nf.format(luchtJrKg) + " kg/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.luchtGPerM2 / 1000), uitleg: "Luchtzuivering door de kroon van de wijk: m² kroon × " + String(ITREE.luchtGPerM2).replace(".", ",") + " g/m²/jr (i-Tree NL)." },
-                { titel: "Waterafvang", waarde: nf.format(Math.round(waterJrL / 100) / 100) + " m³/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.waterLPerM2), uitleg: "Waterafvang door de kroon: m² kroon × " + String(ITREE.waterLPerM2).replace(".", ",") + " L/m²/jr (i-Tree NL)." },
-                { titel: "Boombaten p/j", waarde: "€ " + nf.format(eurJr) + "/jr", doel: "hoger is meer ecosysteemdienst", trend: benefitsWijkTrend(ITREE.eurPerM2), uitleg: "Jaarlijkse waarde van de ecosysteemdiensten van de kroon: m² kroon × € " + String(ITREE.eurPerM2).replace(".", ",") + "/m²/jr (EuroTrees)." },
-                { titel: "CO₂ al vastgelegd", waarde: nf.format(Math.round(co2VoorraadKg / 100) / 10) + " ton", doel: "voorraad groeit mee met kroon", trend: benefitsWijkTrend(ITREE.co2KgPerM2 * 50), uitleg: "Geschatte CO₂-voorraad in de kroon: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr × 50 jaar (volwassen boom)." },
-                { titel: "CO₂-vastlegging", waarde: nf.format(Math.round(co2JrKg / 100) / 10) + " ton/jr", doel: "elk jaar positief", trend: benefitsWijkTrend(ITREE.co2KgPerM2), uitleg: "Jaarlijkse CO₂-vastlegging door de kroon van de wijk: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr (i-Tree NL)." },
-              ] as { titel: string; waarde: string; doel: string; trend: number[]; uitleg: string }[]
+                { icon: <IconLeaf className="h-4 w-4" />, titel: "Schaduw (gemeten kroon)", waarde: nf.format(Math.round(kroonM2 / 100) / 100) + " ha", doel: "meer kroon = meer schaduw/koeling", trend: benefitsWijkTrend(1), uitleg: "De boomkroon zelf is de schaduw: kroonoppervlakte (m²) van de wijk. Groei van de kroon volgt de trend van het bomenbestand." },
+                { icon: <IconLeaf className="h-4 w-4" />, titel: "Luchtzuivering", waarde: nf.format(luchtJrKg) + " kg/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.luchtGPerM2 / 1000), uitleg: "Luchtzuivering door de kroon van de wijk: m² kroon × " + String(ITREE.luchtGPerM2).replace(".", ",") + " g/m²/jr (i-Tree NL)." },
+                { icon: <IconChart className="h-4 w-4" />, titel: "Waterafvang", waarde: nf.format(Math.round(waterJrL / 100) / 100) + " m³/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.waterLPerM2), uitleg: "Waterafvang door de kroon: m² kroon × " + String(ITREE.waterLPerM2).replace(".", ",") + " L/m²/jr (i-Tree NL)." },
+                { icon: <IconGavel className="h-4 w-4" />, titel: "Boombaten p/j", waarde: "€ " + nf.format(eurJr) + "/jr", doel: "hoger is meer ecosysteemdienst", trend: benefitsWijkTrend(ITREE.eurPerM2), uitleg: "Jaarlijkse waarde van de ecosysteemdiensten van de kroon: m² kroon × € " + String(ITREE.eurPerM2).replace(".", ",") + "/m²/jr (EuroTrees)." },
+                { icon: <IconClock className="h-4 w-4" />, titel: "CO₂ al vastgelegd", waarde: nf.format(Math.round(co2VoorraadKg / 100) / 10) + " ton", doel: "voorraad groeit mee met kroon", trend: benefitsWijkTrend(ITREE.co2KgPerM2 * 50), uitleg: "Geschatte CO₂-voorraad in de kroon: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr × 50 jaar (volwassen boom)." },
+                { icon: <IconArrowTrendDown className="h-4 w-4" />, titel: "CO₂-vastlegging", waarde: nf.format(Math.round(co2JrKg / 100) / 10) + " ton/jr", doel: "elk jaar positief", trend: benefitsWijkTrend(ITREE.co2KgPerM2), uitleg: "Jaarlijkse CO₂-vastlegging door de kroon van de wijk: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr (i-Tree NL)." },
+              ] as { icon: ReactNode; titel: string; waarde: string; doel: string; trend: number[]; uitleg: string }[]
             ).map((k) => (
                             <ClickTooltip key={k.titel} inhoud={
                 <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p></div>
@@ -234,7 +235,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   <div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <div className="pr-1 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900">{k.titel}</div>
+                        <div className="pr-1 flex items-center gap-1.5 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900">{k.icon}{k.titel}</div>
                         
                       </div>
                       <div className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{k.waarde}</div>
