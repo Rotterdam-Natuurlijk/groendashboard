@@ -73,12 +73,12 @@ function AantalTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten:
     <svg viewBox={"0 0 " + w + " " + h} preserveAspectRatio="none" className="h-24 w-full" role="img" aria-label="Trend bomenaantal vanaf NHV-nulpunt (absolute tellingen)">
       {/* Y-as met absolute aantallen */}
       <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
-      <text x={w - padR + 4} y={padT + 5} textAnchor="start" fontSize="4.2" fill="#475569">{nf.format(max)}</text>
-      <text x={w - padR + 4} y={h - padB - 2} textAnchor="start" fontSize="4.2" fill="#475569">{nf.format(min)}</text>
+      <text x={w - padR + 4} y={padT + 5} textAnchor="start" fontSize="5.6" fill="#475569">{nf.format(max)}</text>
+      <text x={w - padR + 4} y={h - padB - 2} textAnchor="start" fontSize="5.6" fill="#475569">{nf.format(min)}</text>
       {/* X-as */}
       <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
       {jaren.map((j, i) => (
-        <text key={j} x={padL + i * step} y={h - 4} textAnchor="middle" fontSize="4.2" fill="#475569">{j}</text>
+        <text key={j} x={padL + i * step} y={h - 4} textAnchor="middle" fontSize="5.6" fill="#475569">{j}</text>
       ))}
       {/* NHV-nulpunt = startpunt telling */}
       <line x1={nx} y1={padT} x2={nx} y2={h - padB} stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
