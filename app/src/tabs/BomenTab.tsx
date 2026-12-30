@@ -181,7 +181,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
         </CardContent>
       </Card>
       {/* Wijkkaart boomkroonoppervlakte */}
-      <Card>
+      <Card className="border-emerald-300 bg-[#15803d]/10">
         <CardHeader>
           <CardTitle className="flex flex-wrap items-center gap-2">
             <IconMapPin className="h-5 w-5 text-emerald-700" /> Netto boomkroonoppervlakte per wijk
