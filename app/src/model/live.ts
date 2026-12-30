@@ -15,6 +15,9 @@ export const LIVE_KAP_KAART = "https://experience.arcgis.com/experience/e340ee1c
    de Minimalist-viewer toont alleen de kaart op de volle breedte. */
 export const LIVE_KAP_MINI = "https://www.arcgis.com/apps/instant/minimalist/index.html?webmap=986eda8d3c714e6cacbc6070be1bff1f";
 
+export const LIVE_NIEUW_URL =
+  "https://diensten.rotterdam.nl/arcgis/rest/services/SB_Infra/Bomen/MapServer/0/query?where=AANLEGJAAR%3D2026%20AND%20AANWEZIGHEID%3D%27Aanwezig%27&outFields=BOOMSORTIMENT_NEDERLANDS,AANLEGJAAR,ELEMENTNUMMER&returnGeometry=true&outSR=4326&f=json";
+
 /* Omrekening van WGS84 (lon/lat) naar de SVG-kaart van het dashboard (640x280),
    bepaald met kleinste-kwadraten via de wijkcentra van de bekende meldingen (17-11-2026). */
 export const KAP_SVG = { ax: 951.2355, bx: 26.3105, cx: -5109.2663, ay: 25.8251, by: -1394.3266, cy: 72424.4326 };

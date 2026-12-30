@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { LiveData, LiveKapPunt } from "@/types";
-import { LIVE_BOMEN_URL, LIVE_KAP_URL, KAP_SVG } from "@/model/live";
+import type { LiveData, LiveKapPunt, LiveNieuwPunt } from "@/types";
+import { LIVE_BOMEN_URL, LIVE_KAP_URL, LIVE_NIEUW_URL, KAP_SVG } from "@/model/live";
 
 /* ==========================================================================
    HOOK: LIVE DATA — bomenregister en kapvergunningenregister direct bij de
@@ -41,10 +41,27 @@ export function useLiveData() {
             ky: KAP_SVG.ay * g.x + KAP_SVG.by * g.y + KAP_SVG.cy,
           };
         });
+        let nieuw2026: LiveNieuwPunt[] = [];
+        try {
+          const nieuwJson = await (await fetch(LIVE_NIEUW_URL)).json();
+          const nFeatures: { attributes?: Record<string, unknown>; geometry?: { x: number; y: number } }[] = nieuwJson.features || [];
+          nieuw2026 = nFeatures.map((f) => {
+            const a = (f.attributes || {}) as Record<string, unknown>;
+            const g = (f.geometry || { x: 0, y: 0 }) as { x: number; y: number };
+            return {
+              id: "NIEUW-" + String(a.ELEMENTNUMMER ?? g.x + "-" + g.y),
+              soort: String(a.BOOMSORTIMENT_NEDERLANDS || "onbekende soort"),
+              jaar: Number(a.AANLEGJAAR || 2026),
+              kx: KAP_SVG.ax * g.x + KAP_SVG.bx * g.y + KAP_SVG.cx,
+              ky: KAP_SVG.ay * g.x + KAP_SVG.by * g.y + KAP_SVG.cy,
+            };
+          });
+        } catch { /* aanplant 2026 blijft leeg */ }
         if (!actief) return;
         setLive({
           bomen,
           kap,
+          nieuw2026,
           verleend: kap.filter((i) => i.status === "verleend").length,
           aangevraagd: kap.filter((i) => i.status === "aangevraagd").length,
           verwijderen: kap.filter((i) => i.maatregel === "Boom verwijderen").length,

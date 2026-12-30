@@ -27,4 +27,19 @@ export const MELDING_KLEUR: Record<string, string> = {
   ziek: "#d97706",
   kapVerleend: "#7f1d1d",
   kapAangevraagd: "#ea580c",
+  nieuw2026: THEME.voor,
+  kapUitgevoerd: "#94a3b8",
+  bomendepot: "#a16207",
+};
+
+/* Vorm per meldingstype op de kaart */
+export const MELDING_VORM: Record<string, "cirkel" | "vierkant" | "driehoek"> = {
+  geplant: "cirkel",
+  gekapt: "cirkel",
+  ziek: "cirkel",
+  kapVerleend: "cirkel",
+  kapAangevraagd: "vierkant",
+  nieuw2026: "driehoek",
+  kapUitgevoerd: "vierkant",
+  bomendepot: "driehoek",
 };
