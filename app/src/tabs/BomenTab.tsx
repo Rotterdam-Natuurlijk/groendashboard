@@ -139,6 +139,13 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           </CardTitle>
         </CardHeader>
         <CardContent>
+      <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Bomenteller sinds NHV</p><p className="text-xs text-slate-600">Netto aantal bomen in Rotterdam sinds de inwerkingtreding van de Natuurherstelverordening (NHV) op {NHV_NULPUNT.datum}: <strong>+{nf.format(NHV_NULPUNT.nettoSinds)} bomen</strong> (stand {nf.format(NHV_NULPUNT.start)} → {nf.format(NHV_NULPUNT.stand)}).</p><p className="text-xs text-slate-500">Bron: jaarlijkse bomenbalans gemeente Rotterdam (Stadsbeheer), gepubliceerd via Rotterdamraad.bestuurlijkeinformatie.nl — netto mutatie 2024: +{NHV_NULPUNT.mutatie2024}, 2025: +{NHV_NULPUNT.mutatie2025}. Dit is een gepubliceerde, herleidbare telling — geen schatting of benadering.</p></div>}>
+        <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-center">
+          <div className="text-xs font-bold uppercase tracking-wide text-emerald-800">Bomenteller — netto bomen sinds NHV ({NHV_NULPUNT.datum})</div>
+          <div className="mt-1 text-4xl font-extrabold tabular-nums text-emerald-700">+{nf.format(NHV_NULPUNT.nettoSinds)}</div>
+          <div className="mt-0.5 text-xs font-medium text-slate-500">bomen netto bijgekomen in Rotterdam sinds inwerkingtreding NHV · bron: bomenbalans gemeente (herleidbaar)</div>
+        </div>
+      </ClickTooltip>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Totale boomkroonoppervlakte</p><p className="text-xs text-slate-600">De som van alle boomkronen in Rotterdam (straatbomen, park- en bosbomen), gemeten met remote sensing via de Klimaateffectatlas — Bomen per buurt (meting april 2025).</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
