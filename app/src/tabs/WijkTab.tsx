@@ -144,7 +144,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Aantal bomen in de wijk (schatting) · bomenbalans</p><p className="text-xs text-slate-600">Aantal bomen = kroonoppervlakte (ha × 10.000 m²) ÷ gemiddelde kroon per boom (±{GEM_KROON_PER_BOOM} m², bomenbalans 2025); de bomenbalans publiceert geen aantallen per wijk. Bomenbalans = jaarmutatie (aangeplant − gekapt) uit de bomenbalans gemeente Rotterdam; bij geen wijkmutatie het gemeentelijke saldo. Bomen per wijkbewoner = kroon per inwoner ÷ ±{GEM_KROON_PER_BOOM} m².</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
             }
             >
-            <Card className="p-4">
+            <Card className="p-4 h-full">
               <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
@@ -186,7 +186,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (stippellijn in de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
               }
               >
-                <Card className="p-4">
+                <Card className="p-4 h-full">
                   <div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
