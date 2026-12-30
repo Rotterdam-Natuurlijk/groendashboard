@@ -177,7 +177,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
                   <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: doel 30% (NHV art. 8)</div>
                 </div>
-                <div className="mt-2 w-full">
+                <div className="mt-auto w-full pt-2">
                   <MiniTrend punten={kroonTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
                 </div>
               </div>
@@ -203,7 +203,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className={"font-semibold " + (saldoN === null || saldoN < 0 ? "text-red-600" : "text-emerald-700")}>{saldoN === null || saldoN < 0 ? "onvoldoende" : "voldoende"}</span></div>
                   <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: geen nettoverlies</div>
                 </div>
-                <div className="mt-2 w-full">
+                <div className="mt-auto w-full pt-2">
                   {saldoN !== null ? (<AantalTrend punten={[registerN - saldoN, registerN]} jaren={["2024", "2025"]} nulpuntIdx={0} />) : (<div className="text-xs font-medium text-slate-500">Trend: onbekend (geen wijksaldo)</div>)}
                 </div>
               </div>
