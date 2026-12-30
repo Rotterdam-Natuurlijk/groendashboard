@@ -127,11 +127,18 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               </div>
             </Card>
             </ClickTooltip>
-            <Card className="p-4">
+            <div className="flex flex-col gap-4">
+            <Card className="p-4 flex-1">
               <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Inwoners</div>
               <div className="mt-1 text-3xl font-extrabold tabular-nums text-slate-800">{nf.format(inwoners)}</div>
               <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconUsers2 className="h-3.5 w-3.5" /> CBS-wijk {wijkKey}</div>
             </Card>
+            <Card className="p-4 flex-1">
+              <div className="flex items-center justify-between gap-2"><div className="text-xs font-medium uppercase tracking-wide text-slate-500">NHV-status boomkroon</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
+              <div className="mt-2"><Badge className={status.kleur}>{status.label}</Badge></div>
+              <div className="mt-1 text-xs font-medium text-slate-500">3-30-300-vuistregel: 30% in woonbuurten</div>
+            </Card>
+          </div>
                         <ClickTooltip inhoud={
               <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Aantal bomen in de wijk (schatting) · bomenbalans</p><p className="text-xs text-slate-600">Aantal bomen = kroonoppervlakte (ha × 10.000 m²) ÷ gemiddelde kroon per boom (±{GEM_KROON_PER_BOOM} m², bomenbalans 2025); de bomenbalans publiceert geen aantallen per wijk. Bomenbalans = jaarmutatie (aangeplant − gekapt) uit de bomenbalans gemeente Rotterdam; bij geen wijkmutatie het gemeentelijke saldo. Bomen per wijkbewoner = kroon per inwoner ÷ ±{GEM_KROON_PER_BOOM} m².</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
             }
@@ -157,11 +164,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               </div>
             </Card>
             </ClickTooltip>
-            <Card className="p-4">
-              <div className="flex items-center justify-between gap-2"><div className="text-xs font-medium uppercase tracking-wide text-slate-500">NHV-status boomkroon</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
-              <div className="mt-2"><Badge className={status.kleur}>{status.label}</Badge></div>
-              <div className="mt-1 text-xs font-medium text-slate-500">3-30-300-vuistregel: 30% in woonbuurten</div>
-            </Card>
+            
           </div>
           {/* aanvullende wijk-KPI's: tooltip + mini-trend (NHV-nulpunt) + stand/doel + boom-smiley */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
