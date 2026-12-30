@@ -218,7 +218,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 
                 
                 
-                { titel: "Schaduw (gemeten kroon)", waarde: nf.format(kroonM2) + " m²", doel: "meer kroon = meer schaduw/koeling", trend: benefitsWijkTrend(1), uitleg: "De boomkroon zelf is de schaduw: kroonoppervlakte (m²) van de wijk. Groei van de kroon volgt de trend van het bomenbestand." },
+                { titel: "Schaduw (gemeten kroon)", waarde: nf.format(Math.round(kroonM2 / 100) / 100) + " ha", doel: "meer kroon = meer schaduw/koeling", trend: benefitsWijkTrend(1), uitleg: "De boomkroon zelf is de schaduw: kroonoppervlakte (m²) van de wijk. Groei van de kroon volgt de trend van het bomenbestand." },
                 { titel: "Luchtzuivering", waarde: nf.format(luchtJrKg) + " kg/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.luchtGPerM2 / 1000), uitleg: "Luchtzuivering door de kroon van de wijk: m² kroon × " + String(ITREE.luchtGPerM2).replace(".", ",") + " g/m²/jr (i-Tree NL)." },
                 { titel: "Waterafvang", waarde: nf.format(waterJrL) + " L/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.waterLPerM2), uitleg: "Waterafvang door de kroon: m² kroon × " + String(ITREE.waterLPerM2).replace(".", ",") + " L/m²/jr (i-Tree NL)." },
                 { titel: "Boombaten p/j", waarde: "€ " + nf.format(eurJr) + "/jr", doel: "hoger is meer ecosysteemdienst", trend: benefitsWijkTrend(ITREE.eurPerM2), uitleg: "Jaarlijkse waarde van de ecosysteemdiensten van de kroon: m² kroon × € " + String(ITREE.eurPerM2).replace(".", ",") + "/m²/jr (EuroTrees)." },
