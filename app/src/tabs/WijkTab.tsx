@@ -104,15 +104,15 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
                         
             <div className="flex flex-col gap-4">
-            
+            <Card className="p-4 flex-1">
+              <div className="flex items-center justify-between gap-2"><div className="text-xs font-medium uppercase tracking-wide text-slate-500">NHV-status boomkroon</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
+              <div className="mt-2"><Badge className={status.kleur}>{status.label}</Badge></div>
+              <div className="mt-1 text-xs font-medium text-slate-500">3-30-300-vuistregel: 30% in woonbuurten</div>
+            </Card>
             <Card className="p-4 flex-1">
               <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Inwoners</div>
               <div className="mt-1 text-3xl font-extrabold tabular-nums text-slate-800">{nf.format(inwoners)}</div>
               <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconUsers2 className="h-3.5 w-3.5" /> CBS-wijk {wijkKey}</div>
-            </Card
-          </div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
-              <div className="mt-2"><Badge className={status.kleur}>{status.label}</Badge></div>
-              <div className="mt-1 text-xs font-medium text-slate-500">3-30-300-vuistregel: 30% in woonbuurten</div>
             </Card>
           </div>
           <ClickTooltip inhoud={
