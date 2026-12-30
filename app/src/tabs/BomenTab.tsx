@@ -56,6 +56,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
   const [hoverWijk, setHoverWijk] = useState<string | null>(null);
   const [wijkTip, setWijkTip] = useState<{ x: number; y: number } | null>(null);
   const [kaartTypes, setKaartTypes] = useState<Record<string, boolean>>({ geplant: true, gekapt: true, ziek: true, kapVerleend: true, kapAangevraagd: true });
+  const [kaartCat, setKaartCat] = useState<Record<string, boolean>>({ kapAangevraagd: true, kapVerleend: true, nieuw2026: true, kapUitgevoerd: true, bomendepot: true });
   const [kaartGeladen, setKaartGeladen] = useState(false);
   const countUp = useCountUp(KROON_OPP_M2);
 
@@ -122,6 +123,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
     [live],
   );
   const arcgisPunten = useMemo(() => [...livePunten, ...nieuwPunten], [livePunten, nieuwPunten]);
+  const zichtbarePunten = useMemo(() => arcgisPunten.filter((m) => kaartCat[m.type]), [arcgisPunten, kaartCat]);
 
   /* Kapvergunningen per aanvraag gegroepeerd: aantal bomen per aanvraag */
   const kapGroepen = useMemo(() => {
@@ -367,8 +369,16 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           {view === "kaart" ? (
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5" role="group" aria-label="Legenda kaartcategorieën">
-                {(["kapAangevraagd", "kapVerleend", "nieuw2026", "kapUitgevoerd", "bomendepot"] as const).map((t) => (
-                  <span key={t} className="flex items-center gap-1.5 text-xs text-slate-600">
+                {(["kapAangevraagd", "kapVerleend", "nieuw2026", "kapUitgevoerd", "bomendepot"] as const).map((t) => {
+                  const aan = kaartCat[t];
+                  return (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setKaartCat((c) => ({ ...c, [t]: !c[t] }))}
+                    aria-pressed={aan}
+                    className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 ${aan ? "border-slate-400 bg-white text-slate-700" : "border-slate-200 bg-slate-50 text-slate-400 line-through"}`}
+                  >
                     <svg width="12" height="12" viewBox="-8 -8 16 16" aria-hidden="true">
                       {MELDING_VORM[t] === "vierkant" ? <rect x={-6} y={-6} width={12} height={12} rx={2} fill={MELDING_KLEUR[t]} stroke="#ffffff" strokeWidth="1.6" />
                         : MELDING_VORM[t] === "driehoek" ? <path d="M0 -7.5 L6.5 5.5 L-6.5 5.5 Z" fill={MELDING_KLEUR[t]} stroke="#ffffff" strokeWidth="1.6" strokeLinejoin="round" />
@@ -376,10 +386,12 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
                     </svg>
                     {MELDING_LABEL[t]}
                     {t === "kapAangevraagd" && !laden && liveOk ? ` (${liveKapAangevraagd})` : t === "kapVerleend" && !laden && liveOk ? ` (${liveKapVerleend})` : t === "nieuw2026" && !laden && live ? ` (${live.nieuw2026.length})` : (t === "kapUitgevoerd" || t === "bomendepot") ? " — nog niet gepubliceerd (WOO)" : ""}
-                  </span>
-                ))}
+                  </button>
+                  );
+                })}
+                <span className="ml-auto text-xs text-slate-500">{zichtbarePunten.length} stippen zichtbaar</span>
               </div>
-              <MeldingenKaart meldingen={arcgisPunten} geselecteerd={selMelding} onSelect={(id) => setSelMelding(selMelding === id ? null : id)} />
+              <MeldingenKaart meldingen={zichtbarePunten} geselecteerd={selMelding} onSelect={(id) => setSelMelding(selMelding === id ? null : id)} />
               {selMelding && (() => {
                 const m = alleKaartMeldingen.find((x) => x.id === selMelding);
                 if (!m) return null;
