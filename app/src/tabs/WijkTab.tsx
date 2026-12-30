@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { IconArrowTrendDown, IconChart, IconClock, IconGavel, IconLeaf, IconMapPin, IconUsers2 } from "@/lib/icons";
+import { IconArrowTrendDown, IconChart, IconGavel, IconLeaf, IconMapPin, IconUsers2 } from "@/lib/icons";
 import { BoomSmiley, boomNiveau } from "@/components/common/BoomSmiley";
 import { ClickTooltip } from "@/components/common";
 import { nf } from "@/model/raads";
@@ -112,7 +112,6 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
   const luchtJrKg = Math.round((kroonM2 * ITREE.luchtGPerM2) / 1000);
   const eurJr = Math.round(kroonM2 * ITREE.eurPerM2);
   const co2JrKg = Math.round(kroonM2 * ITREE.co2KgPerM2);
-  const co2VoorraadKg = Math.round(co2JrKg * 50); /* voorraad bij 50-jarige boom (schatting) */
   /* trend start bij de ingangsdatum van de NHV (18-08-2024 = nulpunt) */
   const trendJaren = BOMEN_TREND.filter((b) => b.jaar >= "2024");
   const jarenTrend = trendJaren.map((b) => b.jaar);
@@ -223,7 +222,6 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 { icon: <IconLeaf className="h-4 w-4" />, titel: "Luchtzuivering", waarde: nf.format(Math.round(luchtJrKg / 100) / 10) + " ton/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.luchtGPerM2 / 1000), uitleg: "Luchtzuivering (fijnstof, ozon) door de kroon van de wijk: m² kroon × " + String(ITREE.luchtGPerM2).replace(".", ",") + " g/m²/jr (i-Tree NL)." },
                 { icon: <IconChart className="h-4 w-4" />, titel: "Waterafvang", waarde: nf.format(Math.round(waterJrL / 100) / 100) + " m³/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.waterLPerM2), uitleg: "Waterafvang (regenwater-interceptie) door de kroon van de wijk: m² kroon × " + String(ITREE.waterLPerM2).replace(".", ",") + " L/m²/jr (i-Tree NL)." },
                 { icon: <IconGavel className="h-4 w-4" />, titel: "Boombaten", waarde: "€ " + nf.format(eurJr) + "/jr", doel: "hoger is meer ecosysteemdienst", trend: benefitsWijkTrend(ITREE.eurPerM2), uitleg: "Jaarlijkse waarde van alle ecosysteemdiensten van de kroon van de wijk: m² kroon × € " + String(ITREE.eurPerM2).replace(".", ",") + "/m²/jr (EuroTrees)." },
-                { icon: <IconClock className="h-4 w-4" />, titel: "CO₂ al vastgelegd", waarde: nf.format(Math.round(co2VoorraadKg / 100) / 10) + " ton", doel: "voorraad groeit mee met kroon", trend: benefitsWijkTrend(ITREE.co2KgPerM2 * 50), uitleg: "Geschatte CO₂-voorraad in de kroon van de wijk: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr × 50 jaar (volwassen boom)." },
                 { icon: <IconArrowTrendDown className="h-4 w-4" />, titel: "CO₂-vastlegging", waarde: nf.format(Math.round(co2JrKg / 100) / 10) + " ton/jr", doel: "elk jaar positief", trend: benefitsWijkTrend(ITREE.co2KgPerM2), uitleg: "Jaarlijkse CO₂-vastlegging door de kroon van de wijk: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr (i-Tree NL)." },
               ] as { icon: ReactNode; titel: string; waarde: string; doel: string; trend: number[]; uitleg: string }[]
             ).map((k) => (
