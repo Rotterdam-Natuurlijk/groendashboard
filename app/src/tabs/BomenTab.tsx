@@ -422,7 +422,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
                 );
               })()}
               <p className="text-xs text-slate-500">
-                Donkerrode en oranje stippen zijn live kapvergunningen uit het officiële register van de gemeente, op hun exacte locatie; elke stip is precies één boom ({liveKapVerwijderen}× boom verwijderen, {liveKapSnoei}× zware snoei). De overige meldingen (verleende kapvergunningen uit officiële publicaties en bomenbalans-cijfers) staan indicatief op de wijk geschat: die 12 kapmeldingen omvatten samen ±656 bomen en de 3 meldingen "bomen erbij" samen 785 bomen.
+                Op de kaart zie je live data uit de officiële registers van de gemeente: kap aangevraagd (oranje vierkant), kap verleend (donkerrode cirkel) en nieuwe bomen uit 2026 (groene driehoek), elk op de exacte locatie; elke stip is precies één boom ({liveKapVerwijderen}× boom verwijderen, {liveKapSnoei}× zware snoei). Kap: uitgevoerd en bomen uit het bomendepot publiceert de gemeente nog niet (volgt na WOO).
                 <a href={LIVE_KAP_KAART} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">De officiële kapvergunningenkaart van de gemeente</a>{" "}
                 staat onder het tabblad "Gemeentekaart". De{" "}
                 <a href={NHV_KAARTVIEWER} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">NHV-kaartviewer</a>{" "}
