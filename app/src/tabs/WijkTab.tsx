@@ -211,7 +211,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             </ClickTooltip>
             
           </div>
-          {/* aanvullende wijk-KPI's: tooltip + mini-trend (NHV-nulpunt) + stand/doel + boom-smiley */}
+          <div className="text-xs font-bold uppercase tracking-wide text-slate-500">Ecosysteemdiensten van de kroon (schatting via i-Tree NL / EuroTrees)</div>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
             {(
               [
