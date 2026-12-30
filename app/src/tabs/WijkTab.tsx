@@ -107,7 +107,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                         
             <div className="flex flex-col gap-4">
             <ClickTooltip className="flex-1 h-full" inhoud={
-                <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">NHV-status wijkgebied</p><p className="text-xs text-slate-600">De boomkroonbedekking van de wijk afgezet tegen de 3-30-300-vuistregel: 30% boomkroon in woonbuurten (NHV, art. 8).</p><p className="text-xs text-slate-600">≥ 30% = "voldoet aan 30%-norm"; lager dan 30% = "vergroeningsopgave". De boom-smiley toont het niveau: kaal (&lt;10%), paar blaadjes (10–20%), half vol (20–30%), volle boom (≥30%).</p></div>
+                <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">NHV-status wijkgebied</p><p className="text-xs text-slate-600">De boomkroonbedekking van de wijk afgezet tegen de NHV-norm voor woonbuurten: 30% boomkroon (NHV, art. 8).</p><p className="text-xs text-slate-600">≥ 30% = "voldoet aan 30%-norm"; lager dan 30% = "vergroeningsopgave". De boom-smiley toont het niveau: kaal (&lt;10%), paar blaadjes (10–20%), half vol (20–30%), volle boom (≥30%).</p></div>
               }
             >
               <Card className="p-4 h-full w-full" style={kaartStijl}>
