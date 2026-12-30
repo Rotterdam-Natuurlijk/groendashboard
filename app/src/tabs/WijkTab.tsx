@@ -229,7 +229,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p></div>
               }
               >
-                <Card className="p-4 h-full w-full bg-white border-slate-200" style={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0" }}>
+                <Card className="p-4 h-full w-full bg-emerald-50 border-emerald-200" style={{ backgroundColor: "#f0fdf4", borderColor: "#bbf7d0" }}>
                   <div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
