@@ -242,8 +242,8 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 </Card>
               </ClickTooltip>
             ))}
-            <div className="flex h-full flex-wrap content-center items-center gap-x-5 gap-y-2 rounded-lg border border-slate-200 bg-white p-4">
-            <span className="text-xs font-bold uppercase tracking-wide text-slate-500">Legenda</span>
+            <div className="grid h-full grid-cols-2 content-center gap-x-5 gap-y-2 rounded-lg border border-slate-200 bg-white p-4">
+            <span className="col-span-2 text-xs font-bold uppercase tracking-wide text-slate-500">Legenda</span>
             {([0, 1, 2, 3] as const).map((n) => (
               <span key={n} className="flex items-center gap-1.5 text-xs text-slate-600">
                 <BoomSmiley niveau={n} className="h-7 w-7" />
