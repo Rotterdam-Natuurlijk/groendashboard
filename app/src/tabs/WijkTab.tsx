@@ -104,14 +104,120 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
                         
             <div className="flex flex-col gap-4">
-            <Card className="p-4 flex-1">
-              <div className="flex items-center justify-between gap-2"><div className="text-xs font-medium uppercase tracking-wide text-slate-500">NHV-status boomkroon</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
-              <div className="mt-2"><Badge className={status.kleur}>{status.label}</Badge></div>
-              <div className="mt-1 text-xs font-medium text-slate-500">3-30-300-vuistregel: 30% in woonbuurten</div>
-            </Card>
+            
             <Card className="p-4 flex-1">
               <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Inwoners</div>
               <div className="mt-1 text-3xl font-extrabold tabular-nums text-slate-800">{nf.format(inwoners)}</div>
               <div className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-500"><IconUsers2 className="h-3.5 w-3.5" /> CBS-wijk {wijkKey}</div>
+            </Card
+          </div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
+              <div className="mt-2"><Badge className={status.kleur}>{status.label}</Badge></div>
+              <div className="mt-1 text-xs font-medium text-slate-500">3-30-300-vuistregel: 30% in woonbuurten</div>
             </Card>
           </div>
+          <ClickTooltip inhoud={
+              <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Boomkroonoppervlakte (% van wijkgebied)</p><p className="text-xs text-slate-600">Totale boomkroon in de wijk (ha) en het aandeel van het wijkoppervlak dat met boomkroon bedekt is (Klimaateffectatlas, april 2025). NHV-norm voor woonbuurten: 30%. Score: ≥30% voldoende, 20–30% matig, &lt;20% onvoldoende.</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
+            }
+            >
+            <Card className="p-4">
+              <div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">Boomkroonoppervlakte (% van wijkgebied)</div>
+                    <BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" title={scoreLabel} />
+                  </div>
+                  <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(info.ha)} <span className="text-xl font-semibold text-slate-400">ha</span> <span className="text-xl font-bold text-emerald-700">· {pctStr}%</span></div>
+                  <div className="mt-1 text-xs font-medium text-slate-500">{pctStr}% bedekking · wijkoppervlak {nf.format(oppHa)} ha</div>
+                  {perInwStr && (
+                    <div className={"mt-0.5 text-xs font-medium leading-snug " + (perInwoner! >= gem ? "text-emerald-600" : "text-red-600")}>{perInwStr} m² boomkroon per wijkbewoner · {perInwoner! >= gem ? "boven" : "onder"} het Rotterdamse gemiddelde van {KROON_M2_PER_INWONER} m²</div>
+                  )}
+                  <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
+                  <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: doel 30% (NHV art. 8 / 3-30-300)</div>
+                </div>
+                <div className="mt-2 w-full">
+                  <MiniTrend punten={kroonTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
+                </div>
+              </div>
+            </Card>
+            </ClickTooltip>
+                        <ClickTooltip inhoud={
+              <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Aantal bomen in de wijk (schatting) · bomenbalans</p><p className="text-xs text-slate-600">Aantal bomen = kroonoppervlakte (ha × 10.000 m²) ÷ gemiddelde kroon per boom (±{GEM_KROON_PER_BOOM} m², bomenbalans 2025); de bomenbalans publiceert geen aantallen per wijk. Bomenbalans = jaarmutatie (aangeplant − gekapt) uit de bomenbalans gemeente Rotterdam; bij geen wijkmutatie het gemeentelijke saldo. Bomen per wijkbewoner = kroon per inwoner ÷ ±{GEM_KROON_PER_BOOM} m².</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
+            }
+            >
+            <Card className="p-4">
+              <div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">Aantal bomen in de wijk (schatting) · bomenbalans</div>
+                    <BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" title={scoreLabel} />
+                  </div>
+                  <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-700">{nf.format(aantalBomen)} <span className="text-xl font-semibold text-slate-400">bomen</span></div>
+                  {bomenStr && (
+                    <div className="mt-1 text-xs font-medium text-slate-500">{bomenStr} bomen per wijkbewoner (schatting, via ±{GEM_KROON_PER_BOOM} m² kroon per boom)</div>
+                  )}
+                  <div className="text-xs font-medium leading-snug text-slate-500">Bomenbalans: <span className="font-semibold text-slate-700">{info.mutatie ?? ("gemeente 2025: +" + nf.format(NHV_NULPUNT.mutatie2025))}</span></div>
+                  <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
+                  <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: stabiel of groeiend · elk jaar positieve balans (NHV: geen nettoverlies)</div>
+                </div>
+                <div className="mt-2 w-full">
+                  <MiniTrend punten={bomenWijkTrend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
+                </div>
+              </div>
+            </Card>
+            </ClickTooltip>
+            
+          </div>
+          {/* aanvullende wijk-KPI's: tooltip + mini-trend (NHV-nulpunt) + stand/doel + boom-smiley */}
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+            {(
+              [
+                
+                
+                
+                { titel: "Schaduw (gemeten kroon)", waarde: nf.format(kroonM2) + " m²", doel: "meer kroon = meer schaduw/koeling", trend: benefitsWijkTrend(1), uitleg: "De boomkroon zelf is de schaduw: kroonoppervlakte (m²) van de wijk. Groei van de kroon volgt de trend van het bomenbestand." },
+                { titel: "Luchtzuivering", waarde: nf.format(luchtJrKg) + " kg/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.luchtGPerM2 / 1000), uitleg: "Luchtzuivering door de kroon van de wijk: m² kroon × " + String(ITREE.luchtGPerM2).replace(".", ",") + " g/m²/jr (i-Tree NL)." },
+                { titel: "Waterafvang", waarde: nf.format(waterJrL) + " L/jr", doel: "hoger is beter", trend: benefitsWijkTrend(ITREE.waterLPerM2), uitleg: "Waterafvang door de kroon: m² kroon × " + String(ITREE.waterLPerM2).replace(".", ",") + " L/m²/jr (i-Tree NL)." },
+                { titel: "Boombaten p/j", waarde: "€ " + nf.format(eurJr) + "/jr", doel: "hoger is meer ecosysteemdienst", trend: benefitsWijkTrend(ITREE.eurPerM2), uitleg: "Jaarlijkse waarde van de ecosysteemdiensten van de kroon: m² kroon × € " + String(ITREE.eurPerM2).replace(".", ",") + "/m²/jr (EuroTrees)." },
+                { titel: "CO₂ al vastgelegd", waarde: nf.format(co2VoorraadKg) + " kg", doel: "voorraad groeit mee met kroon", trend: benefitsWijkTrend(ITREE.co2KgPerM2 * 50), uitleg: "Geschatte CO₂-voorraad in de kroon: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr × 50 jaar (volwassen boom)." },
+                { titel: "CO₂-vastlegging", waarde: nf.format(co2JrKg) + " kg/jr", doel: "elk jaar positief", trend: benefitsWijkTrend(ITREE.co2KgPerM2), uitleg: "Jaarlijkse CO₂-vastlegging door de kroon van de wijk: m² kroon × " + String(ITREE.co2KgPerM2).replace(".", ",") + " kg/m²/jr (i-Tree NL)." },
+              ] as { titel: string; waarde: string; doel: string; trend: number[]; uitleg: string }[]
+            ).map((k) => (
+                            <ClickTooltip key={k.titel} inhoud={
+                <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (stippellijn in de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
+              }
+              >
+                <Card className="p-4">
+                  <div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="pr-1 text-xs font-medium uppercase leading-snug tracking-wide text-slate-500">{k.titel}</div>
+                        <BoomSmiley niveau={scoreNiveau} className="h-7 w-7 shrink-0" title={scoreLabel} />
+                      </div>
+                      <div className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{k.waarde}</div>
+                      <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span></div>
+                      <div className="text-xs font-medium leading-snug text-slate-500">Doel/richting: {k.doel}</div>
+                    </div>
+                    <div className="mt-2 w-full">
+                      <MiniTrend punten={k.trend} jaren={jarenTrend} nulpuntIdx={nulpuntIdx} />
+                    </div>
+                  </div>
+                </Card>
+              </ClickTooltip>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg bg-slate-100 p-3">
+            <span className="text-xs font-bold uppercase tracking-wide text-slate-500">Boom-smiley</span>
+            {([0, 1, 2, 3] as const).map((n) => (
+              <span key={n} className="flex items-center gap-1.5 text-xs text-slate-600">
+                <BoomSmiley niveau={n} className="h-7 w-7" />
+                {n === 0 ? "kaal (<10%)" : n === 1 ? "paar blaadjes (10-20%)" : n === 2 ? "half vol (20-30%)" : "volle boom (≥30%)"}
+              </span>
+            ))}
+          </div>
+          {inwoners === 0 && (
+            <p className="text-sm text-slate-600">Haven- en bedrijventerreinen is virtually onbewoond: per bewoner is geen betekenisvol gemiddelde. De wijk telt wel {nf.format(info.ha)} ha boomkroon ({pctStr}% bedekking).</p>
+          )}
+      </div>
+    </div>
+  );
+}
