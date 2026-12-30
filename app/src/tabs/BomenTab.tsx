@@ -272,7 +272,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           <CardTitle>Bomenbestand: geplant, gekapt en bomen in beheer (2021–2025)</CardTitle>
           <span className="flex shrink-0 items-center gap-2 text-sm text-slate-500">
             <IconLeaf className="h-4 w-4 text-emerald-700" />
-            {nf.format(NHV_NULPUNT.stand)} bomen in beheer (openbaar gebied, bomenbalans 2025)
+            {nf.format(NHV_NULPUNT.stand)} bomen in beheer
           </span>
         </CardHeader>
         <CardContent className="space-y-3">
