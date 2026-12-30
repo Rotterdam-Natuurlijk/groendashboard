@@ -242,8 +242,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 </Card>
               </ClickTooltip>
             ))}
-          </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg bg-slate-100 p-3">
+            <div className="flex h-full flex-wrap content-center items-center gap-x-5 gap-y-2 rounded-lg border border-slate-200 bg-white p-4">
             <span className="text-xs font-bold uppercase tracking-wide text-slate-500">Legenda</span>
             {([0, 1, 2, 3] as const).map((n) => (
               <span key={n} className="flex items-center gap-1.5 text-xs text-slate-600">
@@ -251,6 +250,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 {n === 0 ? "kaal (<10%)" : n === 1 ? "paar blaadjes (10-20%)" : n === 2 ? "half vol (20-30%)" : "volle boom (≥30%)"}
               </span>
             ))}
+            </div>
           </div>
           {inwoners === 0 && (
             <p className="text-sm text-slate-600">Haven- en bedrijventerreinen is virtually onbewoond: per bewoner is geen betekenisvol gemiddelde. De wijk telt wel {nf.format(info.ha)} ha boomkroon ({pctStr}% bedekking).</p>
