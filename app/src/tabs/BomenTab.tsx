@@ -9,7 +9,7 @@ import { useCountUp } from "@/hooks/useCountUp";
 import { useLiveData } from "@/hooks/useLiveData";
 import { SkeletonBadge, SkeletonList, SkeletonMap } from "@/components/common/Skeleton";
 import type { Melding, ZoekFocus } from "@/types";
-import { THEME, LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER, BOMENSPOTTER } from "@/model/config";
+import { THEME, LAATST_BIJGEWERKT, NHV_BRON, NHV_KAARTVIEWER } from "@/model/config";
 import { nf } from "@/model/raads";
 import {
   BOMEN_TREND, NETTO_TOENAME_2025, NHV_NULPUNT, BOMEN_KAP_2025,
@@ -320,7 +320,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
       <div className="grid gap-4 md:grid-cols-3">
       </div>
 
-      {/* Eén interactieve kaart: live gemeentedata plus Bomenspotter-meldingen; gemeentekaart 760px hoog */}
+      {/* Eén interactieve kaart: live gemeentedata (ArcGIS); gemeentekaart 760px hoog */}
       <Card>
         <CardHeader>
           <CardTitle className="flex flex-wrap items-center gap-2">
@@ -328,7 +328,6 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
             <span className={liveOk ? "rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-800" : "rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500"}>
               {liveOk ? "Live opgehaald" : laden ? "Live ophalen…" : `Momentopname ${LIVE_SNAPSHOT.dag}`}
             </span>
-            <a href={BOMENSPOTTER} target="_blank" rel="noreferrer" className="ml-auto text-xs font-medium text-emerald-700 underline-offset-2 hover:underline">bomenspotter.nl ↗</a>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -423,10 +422,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
                 );
               })()}
               <p className="text-xs text-slate-500">
-                Donkerrode en oranje stippen zijn live kapvergunningen uit het officiële register van de gemeente, op hun exacte locatie; elke stip is precies één boom ({liveKapVerwijderen}× boom verwijderen, {liveKapSnoei}× zware snoei). De overige meldingen (verleende kapvergunningen uit officiële publicaties en bomenbalans-cijfers) staan indicatief op de wijk geschat: die 12 kapmeldingen omvatten samen ±656 bomen en de 3 meldingen "bomen erbij" samen 785 bomen. Zelf een boom melden (bomen erbij, bomen weg, ziek of dood) of boomgegevens opvragen kan op{" "}
-                <a href={BOMENSPOTTER} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">Bomenspotter</a>{" "}
-                (login nodig) en{" "}
-                <a href={LIVE_KAP_KAART} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">de officiële kapvergunningenkaart van de gemeente</a>{" "}
+                Donkerrode en oranje stippen zijn live kapvergunningen uit het officiële register van de gemeente, op hun exacte locatie; elke stip is precies één boom ({liveKapVerwijderen}× boom verwijderen, {liveKapSnoei}× zware snoei). De overige meldingen (verleende kapvergunningen uit officiële publicaties en bomenbalans-cijfers) staan indicatief op de wijk geschat: die 12 kapmeldingen omvatten samen ±656 bomen en de 3 meldingen "bomen erbij" samen 785 bomen.
+                <a href={LIVE_KAP_KAART} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">De officiële kapvergunningenkaart van de gemeente</a>{" "}
                 staat onder het tabblad "Gemeentekaart". De{" "}
                 <a href={NHV_KAARTVIEWER} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">NHV-kaartviewer</a>{" "}
                 is de officiële laag voor herstelzones.
