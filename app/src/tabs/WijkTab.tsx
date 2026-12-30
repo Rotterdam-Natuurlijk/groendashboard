@@ -62,6 +62,8 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
   const bomenPerInwoner = perInwoner && perInwoner > 0 ? perInwoner / GEM_KROON_PER_BOOM : null;
   const gem = KROON_OPP_M2 / INWONERS;
   const status = kroonStatusKort(info.pct);
+  const kaartKleur = info.pct >= 30 ? "#15803d" : info.pct >= 20 ? "#D7DE00" : info.pct >= 10 ? "#F36A20" : "#dc2626";
+  const kaartStijl = { backgroundColor: kaartKleur + "1a", borderColor: kaartKleur } as React.CSSProperties;
   const oppHa = wijkOppHa(wijkKey);
   const pctStr = String(info.pct).replace(".", ",");
   const perInwStr = perInwoner ? perInwoner.toFixed(1).replace(".", ",") : null;
@@ -104,7 +106,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
                         
             <div className="flex flex-col gap-4">
-            <Card className="p-4 flex-1">
+            <Card className="p-4 flex-1" style={kaartStijl}>
               <div className="flex items-center justify-between gap-2"><div className="text-xs font-medium uppercase tracking-wide text-slate-500">NHV-status boomkroon</div><BoomSmiley niveau={boomNiveau(info.pct)} className="h-9 w-9 shrink-0" /></div>
               <div className="mt-2"><Badge className={status.kleur}>{status.label}</Badge></div>
               <div className="mt-1 text-xs font-medium text-slate-500">3-30-300-vuistregel: 30% in woonbuurten</div>
@@ -144,7 +146,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Aantal bomen in de wijk (schatting) · bomenbalans</p><p className="text-xs text-slate-600">Aantal bomen = kroonoppervlakte (ha × 10.000 m²) ÷ gemiddelde kroon per boom (±{GEM_KROON_PER_BOOM} m², bomenbalans 2025); de bomenbalans publiceert geen aantallen per wijk. Bomenbalans = jaarmutatie (aangeplant − gekapt) uit de bomenbalans gemeente Rotterdam; bij geen wijkmutatie het gemeentelijke saldo. Bomen per wijkbewoner = kroon per inwoner ÷ ±{GEM_KROON_PER_BOOM} m².</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (startpunt van de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
             }
             >
-            <Card className="p-4 h-full">
+            <Card className="p-4 h-full" style={kaartStijl}>
               <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
