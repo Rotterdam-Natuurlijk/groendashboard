@@ -269,7 +269,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
       {/* Trendgrafiek */}
       <Card>
         <CardHeader className="flex-row items-center justify-between gap-3">
-          <CardTitle>Bomenbestand: geplant, gekapt en bomen in beheer (2021–2025)</CardTitle>
+          <CardTitle>Bomenbestand: geplant, kapvergunningen en bomen in beheer (2021–2025)</CardTitle>
           <span className="flex shrink-0 items-center gap-2 text-sm text-slate-500">
             <IconLeaf className="h-4 w-4 text-emerald-700" />
             {nf.format(NHV_NULPUNT.stand)} bomen in beheer
@@ -284,16 +284,16 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
               <YAxis yAxisId="links" tickFormatter={(v: number) => `${v / 1000}k`} />
               <YAxis yAxisId="rechts" orientation="right" domain={[160000, 172000]} tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} />
               <Tooltip
-                formatter={(value: number, name: string) => [nf.format(value), name === "stand" ? "Bomen in beheer" : name === "geplant" ? "Geplant" : "Gekapt"]}
+                formatter={(value: number, name: string) => [nf.format(value), name === "stand" ? "Bomen in beheer" : name === "geplant" ? "Geplant" : "Kapvergunningen (verleend)"]}
               />
-              <Legend formatter={(v: string) => (v === "stand" ? "Bomen in beheer (rechts)" : v === "geplant" ? "Geplant" : "Gekapt")} />
+              <Legend formatter={(v: string) => (v === "stand" ? "Bomen in beheer (rechts)" : v === "geplant" ? "Geplant" : "Kapvergunningen (verleend)")} />
               <Bar yAxisId="links" dataKey="geplant" fill={THEME.voor} radius={[4, 4, 0, 0]} />
               <Bar yAxisId="links" dataKey="gekapt" fill={THEME.tegen} radius={[4, 4, 0, 0]} />
               <Line yAxisId="rechts" type="monotone" dataKey="stand" stroke={THEME.primair} strokeWidth={3} dot={{ r: 4 }} />
             </ComposedChart>
             </ResponsiveContainer>
           </div>
-          <p className="mt-2 text-xs text-slate-500">Balken (links): nieuw aangeplante bomen en gerooide bomen volgens het inboetprogramma (vervanging van dode en zieke bomen); 2025: kap = bomen in verleende kapvergunningen (nog niet per se allemaal uitgevoerd, inclusief particuliere bomen). Lijn (rechts): bomen in beheer volgens de jaarlijkse bomenbalans (Stadsbeheer), per 1 januari van het opvolgende jaar. Let op: geplant - gekapt is niet gelijk aan de jaarmutatie van de lijn (+536 in 2024, +1.155 in 2025), omdat bomen ook verdwijnen door ruimtelijke projecten, uitgifte en overdracht van gebied. Aanplant over 2025 is niet afzonderlijk gepubliceerd (alleen de netto balans van +1.155). Aanplant 2025 (2.351) direct uit het ArcGIS-bomenregister van de gemeente: AANLEGJAAR=2025 AND AANWEZIGHEID='Aanwezig' — zelfde kalenderjaar als de bomenbalans 2025. Bronnen: jaarlijkse bomenbalans gemeente Rotterdam (Stadsbeheer) — <a href="https://rotterdamraad.bestuurlijkeinformatie.nl/Document/View/81a7e53e-072d-461e-98c0-c6dae0140864" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">bomenbalans 2024 (brief 30-04-2025)</a> en <a href="https://gemeenteraad.rotterdam.nl/Reports/Document/17e428db-4cd6-46ea-9483-0896c06fd18c?documentId=072599dd-7a96-4a85-999e-82ce017eb94a" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">bomenbalans 2025 (wethoudersbrief Lansink-Bastemeijer)</a> — en verleende kapvergunningen, gepubliceerd in de officiële gemeentebladpublicaties van gemeente Rotterdam.</p>
+          <p className="mt-2 text-xs text-slate-500">Balken (links): nieuw aangeplante bomen en gerooide bomen volgens het inboetprogramma (vervanging van dode en zieke bomen); 2025: kap = bomen in verleende kapvergunningen (nog niet per se allemaal uitgevoerd, inclusief particuliere bomen). Lijn (rechts): bomen in beheer volgens de jaarlijkse bomenbalans (Stadsbeheer), per 1 januari van het opvolgende jaar. Let op: geplant - kapvergunningen is niet gelijk aan de jaarmutatie van de lijn (+536 in 2024, +1.155 in 2025), omdat bomen ook verdwijnen door ruimtelijke projecten, uitgifte en overdracht van gebied. Aanplant over 2025 is niet afzonderlijk gepubliceerd (alleen de netto balans van +1.155). Aanplant 2025 (2.351) direct uit het ArcGIS-bomenregister van de gemeente: AANLEGJAAR=2025 AND AANWEZIGHEID='Aanwezig' — zelfde kalenderjaar als de bomenbalans 2025. Bronnen: jaarlijkse bomenbalans gemeente Rotterdam (Stadsbeheer) — <a href="https://rotterdamraad.bestuurlijkeinformatie.nl/Document/View/81a7e53e-072d-461e-98c0-c6dae0140864" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">bomenbalans 2024 (brief 30-04-2025)</a> en <a href="https://gemeenteraad.rotterdam.nl/Reports/Document/17e428db-4cd6-46ea-9483-0896c06fd18c?documentId=072599dd-7a96-4a85-999e-82ce017eb94a" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">bomenbalans 2025 (wethoudersbrief Lansink-Bastemeijer)</a> — en verleende kapvergunningen, gepubliceerd in de officiële gemeentebladpublicaties van gemeente Rotterdam.</p>
         </CardContent>
       </Card>
 
