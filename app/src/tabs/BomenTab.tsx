@@ -146,7 +146,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           <div className="mt-1 text-5xl font-extrabold tabular-nums">+{nf.format(bomenteller)} <span className="text-xl font-semibold text-emerald-100">bomen</span></div>
         </div>
       </ClickTooltip>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Totale boomkroonoppervlakte</p><p className="text-xs text-slate-600">De som van alle boomkronen in Rotterdam (straatbomen, park- en bosbomen), gemeten met remote sensing via de Klimaateffectatlas — Bomen per buurt (meting april 2025).</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{nf.format(KROON_OPP_HA)} <span className="text-lg font-semibold text-slate-400">ha</span></div>
@@ -170,6 +170,12 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">in het hele stedelijk gebied</div>
         </div>
+        </ClickTooltip>
+        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Bomen per Rotterdammer</p><p className="text-xs text-slate-600">Stand bomen in beheer (169.752, bomenbalans 2025) gedeeld door het aantal inwoners (672.565, OIS/wijkprofiel 1 januari 2025). Alleen bomen in openbaar gebied; bosplantsoen buiten beschouwing.</p><p className="text-xs text-slate-500">Bronnen: wethoudersbrief bomenbalans 2025 (gemeenteraad.rotterdam.nl) · OIS/wijkprofiel Rotterdam (1 januari 2025).</p></div>}>
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{(NHV_NULPUNT.stand / INWONERS).toFixed(2).replace(".", ",")}</div>
+            <div className="mt-0.5 text-xs font-medium text-slate-500">bomen per Rotterdammer</div>
+          </div>
         </ClickTooltip>
       </div>
         </CardContent>
