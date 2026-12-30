@@ -188,7 +188,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                 <div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">{k.titel}</p><p className="text-xs text-slate-600">{k.uitleg}</p><p className="text-xs text-slate-500">NHV-nulpunt: {NHV_NULPUNT.datum} (stippellijn in de trend).</p>{!info.mutatie && (<p className="text-xs font-medium text-amber-600">Let op: de trendlijn is hier een schatting — geen wijkmutatie bekend, geschaald op de gemeentelijke trend sinds het NHV-nulpunt.</p>)}</div>
               }
               >
-                <Card className="p-4 h-full">
+                <Card className="p-4 h-full bg-white border-slate-200" style={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0" }}>
                   <div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
