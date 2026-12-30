@@ -198,7 +198,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   {bomenStr && (
                     <div className="mt-1 text-xs font-medium text-slate-500">{bomenStr} bomen per wijkbewoner</div>
                   )}
-                  <div className="mt-1 text-sm font-bold leading-snug text-slate-800">In beheer (ArcGIS register): <span className="font-extrabold text-emerald-700">{nf.format(registerN)}</span></div>
+                  <div className="mt-1 text-sm font-bold leading-snug text-slate-800">In beheer bij gemeente: <span className="font-extrabold text-emerald-700">{nf.format(registerN)}</span></div>
                   <div className="mt-1 text-sm font-bold leading-snug text-slate-800">Saldo (aanplant − kap): <span className={"font-extrabold " + (!info.mutatie ? "text-slate-500 font-bold" : (info.mutatie.startsWith("-") ? "text-red-600" : "text-emerald-700"))}>{info.mutatie ?? "onbekend"}</span></div>
                   <div className="mt-0.5 text-xs font-medium leading-snug text-slate-500">Score: <span className="font-semibold">{scoreLabel}</span> · Doel/richting: geen nettoverlies (NHV)</div>
                 </div>
