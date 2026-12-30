@@ -395,7 +395,7 @@ export default function NhvTab({ onOpenParkhaven, onWijkOpen }: { onOpenParkhave
                   </div>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-slate-500">Onder 10% boomkroonbedekking wijst de NHV-norm (minimaal 30% in woonbuurten) op een vergroeningsopgave. Haven- en bedrijventerreinen: Botlek, Europoort/Maasvlakte, Waalhaven, Eemhaven, Vondelingenplaat e.a.</p>
+              <p className="mt-2 text-xs text-slate-500">Onder 10% boomkroonbedekking wijst de 3-30-300 Vuistregel (minimaal 30% in woonbuurten) op een vergroeningsopgave. Haven- en bedrijventerreinen: Botlek, Europoort/Maasvlakte, Waalhaven, Eemhaven, Vondelingenplaat e.a.</p>
             </div>
 
             <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
