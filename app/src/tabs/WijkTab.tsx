@@ -211,7 +211,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
             </ClickTooltip>
             
           </div>
-          <div className="text-xs font-bold uppercase tracking-wide text-slate-500">Wat de bomen in de wijk opleveren</div>
+          <div className="text-xs font-bold uppercase tracking-wide text-slate-500">Dit leveren de bomen in de wijk op</div>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
             {(
               [
