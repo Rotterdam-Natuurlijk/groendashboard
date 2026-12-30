@@ -75,7 +75,7 @@ export function ClickTooltip({
         tabIndex={0}
         aria-expanded={open}
         aria-label="Toelichting"
-        className="block cursor-pointer rounded-xl outline-none transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-emerald-600"
+        className="block h-full cursor-pointer rounded-xl outline-none transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-emerald-600"
       >
         {children}
       </div>
