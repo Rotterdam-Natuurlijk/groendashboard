@@ -144,7 +144,6 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
         <div className="mb-4 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 p-4 text-center text-white">
           <div className="text-xs font-bold uppercase tracking-wide text-emerald-100">Bomenteller — netto bomen sinds NHV ({NHV_NULPUNT.datum})</div>
           <div className="mt-1 text-5xl font-extrabold tabular-nums">+{nf.format(bomenteller)} <span className="text-xl font-semibold text-emerald-100">bomen</span></div>
-          <div className="mt-0.5 text-xs font-medium text-emerald-50">bijgekomen in Rotterdam sinds inwerkingtreding NHV · bron: gepubliceerde bomenbalansen 2024 + 2025 (herleidbaar)</div>
         </div>
       </ClickTooltip>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
