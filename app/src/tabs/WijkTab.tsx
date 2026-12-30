@@ -30,13 +30,14 @@ function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: n
   const xy = punten.map((v, i) => [padL + i * step, midY - clamp((v - v0) / (Math.abs(v0) * ref)) * half] as [number, number]);
   const lijn = xy.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
   const nx = padL + nulpuntIdx * step;
+  const delta = (punten[punten.length - 1] - v0) / Math.abs(v0) * 100;
+  const deltaStr = Math.abs(delta) < 0.05 ? "0%" : (delta > 0 ? "+" : "−") + Math.abs(delta).toFixed(1).replace(".", ",") + "%";
   const fmt = (v: number) => (Math.abs(v) >= 1000 ? (v / 1000).toFixed(1).replace(".", ",") + "k" : String(Math.round(v)));
   return (
     <svg viewBox={"0 0 " + w + " " + h} preserveAspectRatio="none" className="h-14 w-full" role="img" aria-label="Mini-trend vanaf NHV-nulpunt met assen">
       {/* Y-as */}
       <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="#cbd5e1" strokeWidth="1" />
-      <text x={w - padR + 4} y={padT + 4} textAnchor="start" fontSize="6.5" fill="#64748b">+2%</text>
-      <text x={w - padR + 4} y={h - padB} textAnchor="start" fontSize="6.5" fill="#64748b">−2%</text>
+      <text x={padL + 1} y={midY + 2.5} textAnchor="start" fontSize="6.5" fill="#94a3b8">0%</text>
       {/* nulpunt = 0% */}
       <line x1={padL} y1={midY} x2={w - padR} y2={midY} stroke="#e2e8f0" strokeWidth="1" />
       {/* X-as */}
@@ -50,6 +51,7 @@ function MiniTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten: n
       <path d={lijn} fill="none" stroke={kleur} strokeWidth="1.8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       <circle cx={xy[0][0]} cy={xy[0][1]} r="2.2" fill="#94a3b8" />
       <circle cx={xy[xy.length - 1][0]} cy={xy[xy.length - 1][1]} r="2.4" fill={kleur} />
+      <text x={w - padR + 4} y={xy[xy.length - 1][1] + 2.5} textAnchor="start" fontSize="7" fontWeight="bold" fill={kleur}>{deltaStr}</text>
     </svg>
   );
 }
