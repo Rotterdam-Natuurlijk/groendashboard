@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import { IconMapPin } from "@/lib/icons";
 import type { Melding } from "@/types";
-import { MELDING_KLEUR, MELDING_LABEL, MELDING_WIJK } from "@/model/meldingen";
+import { MELDING_KLEUR, MELDING_LABEL, MELDING_VORM, MELDING_WIJK } from "@/model/meldingen";
 import { WIJK_INFO, WIJK_LABELS, WIJK_PADEN, WIJK_MIDDEN } from "@/model/stedelijk";
 
 /* Zwevende tooltip die de muis volgt; positie in beeldschermcoordinaten. */
@@ -135,7 +135,13 @@ export function MeldingenKaart({ meldingen, geselecteerd, onSelect }: { meldinge
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(m.id); } }}
             >
               {actief && <circle r="10.5" fill="none" stroke="#0f172a" strokeWidth="1.4" />}
-              <circle r={7} fill={MELDING_KLEUR[m.type]} stroke="#ffffff" strokeWidth="1.6" />
+              {MELDING_VORM[m.type] === "vierkant" ? (
+                <rect x={-6} y={-6} width={12} height={12} rx={2} fill={MELDING_KLEUR[m.type]} stroke="#ffffff" strokeWidth="1.6" />
+              ) : MELDING_VORM[m.type] === "driehoek" ? (
+                <path d="M0 -7.5 L6.5 5.5 L-6.5 5.5 Z" fill={MELDING_KLEUR[m.type]} stroke="#ffffff" strokeWidth="1.6" strokeLinejoin="round" />
+              ) : (
+                <circle r={7} fill={MELDING_KLEUR[m.type]} stroke="#ffffff" strokeWidth="1.6" />
+              )}
               <text y="2.2" fontSize="7" fill="#ffffff" textAnchor="middle" className="pointer-events-none select-none font-bold">{m.type === "geplant" ? "+" : m.type === "ziek" ? "!" : "−"}</text>
             </g>
           );

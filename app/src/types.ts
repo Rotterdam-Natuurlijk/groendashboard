@@ -66,7 +66,7 @@ export interface Uitspraak {
 export interface Melding {
   id: string;
   datum: string;
-  type: "geplant" | "gekapt" | "ziek" | "kapVerleend" | "kapAangevraagd";
+  type: "geplant" | "gekapt" | "ziek" | "kapVerleend" | "kapAangevraagd" | "nieuw2026" | "kapUitgevoerd" | "bomendepot";
   locatie: string;
   status: string;
   detail?: string;
@@ -93,6 +93,14 @@ export type LiveKapPunt = {
   ky: number;
 };
 
+export type LiveNieuwPunt = {
+  id: string;
+  soort: string;
+  jaar: number;
+  kx: number;
+  ky: number;
+};
+
 export type LiveData = {
   bomen: number | null;
   kap: LiveKapPunt[];
@@ -100,6 +108,7 @@ export type LiveData = {
   aangevraagd: number;
   verwijderen: number;
   snoei: number;
+  nieuw2026: LiveNieuwPunt[];
 };
 
 /* --- Zoeken -------------------------------------------------------------- */

@@ -22,7 +22,7 @@ import {
   WIJK_VIEWBOX, WIJK_LABELS, WIJK_PADEN, STADSDEEL_KLEUR,
 } from "@/model/stedelijk";
 import { LIVE_KAP_KAART, LIVE_KAP_MINI } from "@/model/live";
-import { MELDINGEN, MELDING_LABEL } from "@/model/meldingen";
+import { MELDING_KLEUR, MELDING_VORM, MELDINGEN, MELDING_LABEL } from "@/model/meldingen";
 import { Bar, CartesianGrid, ComposedChart, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import WijkTab from "@/tabs/WijkTab";
 
@@ -101,6 +101,28 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
     [live]
   );
 
+  /* Live aanplant 2026 (AANLEGJAAR=2026, AANWEZIGHEID=Aanwezig) als punten op de kaart */
+  const nieuwPunten: Melding[] = useMemo(
+    () =>
+      live?.nieuw2026
+        ? live.nieuw2026.map((p) => ({
+            id: p.id,
+            datum: String(p.jaar),
+            type: "nieuw2026" as const,
+            locatie: p.soort,
+            status: "boom erbij: nieuw",
+            detail: "AANLEGJAAR " + p.jaar,
+            bron: "Bomenregister gemeente Rotterdam (live)",
+            link: LIVE_KAP_KAART,
+            x: 0, y: 0, lat: 0, lon: 0,
+            kx: p.kx,
+            ky: p.ky,
+          }))
+        : [],
+    [live],
+  );
+  const arcgisPunten = useMemo(() => [...livePunten, ...nieuwPunten], [livePunten, nieuwPunten]);
+
   /* Kapvergunningen per aanvraag gegroepeerd: aantal bomen per aanvraag */
   const kapGroepen = useMemo(() => {
     if (!live) return [];
@@ -122,13 +144,6 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
   const liveKapVerwijderen = live ? live.verwijderen : LIVE_SNAPSHOT.verwijderen;
   const liveKapSnoei = live ? live.snoei : LIVE_SNAPSHOT.snoei;
   const alleKaartMeldingen = useMemo(() => [...MELDINGEN, ...livePunten], [livePunten]);
-  const kaartMeldingen = alleKaartMeldingen.filter((m) => kaartTypes[m.type]);
-
-  const typeTelling = {
-    geplant: MELDINGEN.filter((m) => m.type === "geplant").length,
-    gekapt: MELDINGEN.filter((m) => m.type === "gekapt").length,
-    ziek: MELDINGEN.filter((m) => m.type === "ziek").length,
-  };
 
   return (
     <div className="space-y-5">
@@ -316,20 +331,12 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge className="bg-emerald-100 text-emerald-800"><IconLeaf className="mr-1 h-3 w-3" /> {typeTelling.geplant} meldingen: bomen erbij</Badge>
-            <Badge className="bg-red-100 text-red-800"><IconXmark className="mr-1 h-3 w-3" /> {typeTelling.gekapt} meldingen: bomen weg</Badge>
-            <Badge className="bg-amber-100 text-amber-800"><IconClock className="mr-1 h-3 w-3" /> {typeTelling.ziek} melding: zieke of dode bomen</Badge>
-            {laden ? (
-              <>
-                <SkeletonBadge />
-                <SkeletonBadge />
-              </>
-            ) : (
-              <>
-                <Badge className="border border-emerald-300 bg-white text-emerald-800"><IconLeaf className="mr-1 h-3 w-3" /> {nf.format(liveBomen)} bomen in het gemeentelijk register</Badge>
-                <Badge className="border border-red-500 bg-white text-red-800"><IconXmark className="mr-1 h-3 w-3" /> {liveKapAantal} bomen met kapvergunning: {liveKapVerleend} verleend · {liveKapAangevraagd} aangevraagd</Badge>
-              </>
-            )}
+            <Badge className="border border-orange-400 bg-orange-50 text-orange-800"><IconClock className="mr-1 h-3 w-3" /> Kap: aangevraagd{!laden && liveOk ? `: ${liveKapAangevraagd}` : ""}</Badge>
+            <Badge className="border border-red-500 bg-white text-red-800"><IconXmark className="mr-1 h-3 w-3" /> Kap: verleend{!laden && liveOk ? `: ${liveKapVerleend}` : ""}</Badge>
+            <Badge className="bg-emerald-100 text-emerald-800"><IconLeaf className="mr-1 h-3 w-3" /> Nieuw 2026{!laden && live ? `: ${live.nieuw2026.length}` : ""}</Badge>
+            <Badge className="bg-slate-100 text-slate-500">Kap: uitgevoerd — nog niet gepubliceerd (WOO)</Badge>
+            <Badge className="bg-slate-100 text-slate-500">Bomendepot — nog niet gepubliceerd (WOO)</Badge>
+            {!laden && liveOk && <Badge className="border border-emerald-300 bg-white text-emerald-800"><IconLeaf className="mr-1 h-3 w-3" /> {nf.format(liveBomen)} bomen in het gemeentelijk register</Badge>}
             <div className="ml-auto inline-flex overflow-hidden rounded-lg border border-slate-300" role="tablist" aria-label="Weergave">
               <button
                 className={`px-3 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 ${view === "kaart" ? "bg-emerald-700 text-white" : "bg-white text-slate-700 hover:bg-slate-50"}`}
@@ -359,52 +366,20 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           </div>
           {view === "kaart" ? (
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter meldingen op type">
-                {(["geplant", "gekapt", "ziek"] as const).map((t) => {
-                  const aan = kaartTypes[t];
-                  const aantal = MELDINGEN.filter((m) => m.type === t).length;
-                  return (
-                    <button
-                      key={t}
-                      onClick={() => setKaartTypes({ ...kaartTypes, [t]: !aan })}
-                      aria-pressed={aan}
-                      className={`rounded-full border px-3 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 ${
-                        aan && t === "geplant" ? "border-emerald-600 bg-emerald-100 text-emerald-800"
-                        : aan && t === "gekapt" ? "border-red-500 bg-red-100 text-red-800"
-                        : aan ? "border-amber-500 bg-amber-100 text-amber-900"
-                        : "border-slate-300 bg-white text-slate-400 hover:bg-slate-50"
-                      }`}
-                    >
-                      {MELDING_LABEL[t]} ({aantal})
-                    </button>
-                  );
-                })}
-                {laden ? (
-                  <>
-                    <SkeletonBadge />
-                    <SkeletonBadge />
-                  </>
-                ) : liveOk && (["kapVerleend", "kapAangevraagd"] as const).map((t) => {
-                  const aan = kaartTypes[t];
-                  const aantal = t === "kapVerleend" ? liveKapVerleend : liveKapAangevraagd;
-                  return (
-                    <button
-                      key={t}
-                      onClick={() => setKaartTypes({ ...kaartTypes, [t]: !aan })}
-                      aria-pressed={aan}
-                      className={`rounded-full border px-3 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 ${
-                        aan && t === "kapVerleend" ? "border-red-500 bg-red-100 text-red-800"
-                        : aan ? "border-amber-500 bg-amber-100 text-amber-900"
-                        : "border-slate-300 bg-white text-slate-400 hover:bg-slate-50"
-                      }`}
-                    >
-                      {MELDING_LABEL[t]} ({aantal})
-                    </button>
-                  );
-                })}
-                <span className="ml-auto text-xs text-slate-500">{kaartMeldingen.length} van {alleKaartMeldingen.length} op de kaart</span>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5" role="group" aria-label="Legenda kaartcategorieën">
+                {(["kapAangevraagd", "kapVerleend", "nieuw2026", "kapUitgevoerd", "bomendepot"] as const).map((t) => (
+                  <span key={t} className="flex items-center gap-1.5 text-xs text-slate-600">
+                    <svg width="12" height="12" viewBox="-8 -8 16 16" aria-hidden="true">
+                      {MELDING_VORM[t] === "vierkant" ? <rect x={-6} y={-6} width={12} height={12} rx={2} fill={MELDING_KLEUR[t]} stroke="#ffffff" strokeWidth="1.6" />
+                        : MELDING_VORM[t] === "driehoek" ? <path d="M0 -7.5 L6.5 5.5 L-6.5 5.5 Z" fill={MELDING_KLEUR[t]} stroke="#ffffff" strokeWidth="1.6" strokeLinejoin="round" />
+                        : <circle r={7} fill={MELDING_KLEUR[t]} stroke="#ffffff" strokeWidth="1.6" />}
+                    </svg>
+                    {MELDING_LABEL[t]}
+                    {t === "kapAangevraagd" && !laden && liveOk ? ` (${liveKapAangevraagd})` : t === "kapVerleend" && !laden && liveOk ? ` (${liveKapVerleend})` : t === "nieuw2026" && !laden && live ? ` (${live.nieuw2026.length})` : (t === "kapUitgevoerd" || t === "bomendepot") ? " — nog niet gepubliceerd (WOO)" : ""}
+                  </span>
+                ))}
               </div>
-              <MeldingenKaart meldingen={kaartMeldingen} geselecteerd={selMelding} onSelect={(id) => setSelMelding(selMelding === id ? null : id)} />
+              <MeldingenKaart meldingen={arcgisPunten} geselecteerd={selMelding} onSelect={(id) => setSelMelding(selMelding === id ? null : id)} />
               {selMelding && (() => {
                 const m = alleKaartMeldingen.find((x) => x.id === selMelding);
                 if (!m) return null;
