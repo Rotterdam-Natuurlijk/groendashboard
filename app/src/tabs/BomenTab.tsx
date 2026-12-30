@@ -178,7 +178,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           </div>
         </ClickTooltip>
       </div>
-        </ClickTooltip></CardContent>
+        </CardContent>
       </Card>
       {/* Wijkkaart boomkroonoppervlakte */}
       <Card>
