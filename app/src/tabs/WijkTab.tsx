@@ -64,9 +64,9 @@ function AantalTrend({ punten, jaren, nulpuntIdx, kleur = "#059669" }: { punten:
   const w = 132, h = 64, padL = 6, padR = 34, padT = 10, padB = 16;
   const min = Math.min(...punten), max = Math.max(...punten);
   const span = Math.max(max - min, 1);
-  const yVan = (v: number) => padT + (h - padB) - ((v - min) / span) * (h - padT - padB);
+  const yVan = (v: number) => Math.max(padT + 3, Math.min(h - padB - 3, padT + (h - padB) - ((v - min) / span) * (h - padT - padB)));
   const step = (w - padL - padR) / (punten.length - 1);
-  const xy = punten.map((v, i) => [padL + i * step, yVan(v)] as [number, number]);
+  const xy = punten.map((v, i) => [Math.max(padL, Math.min(w - padR, padL + i * step)), yVan(v)] as [number, number]);
   const lijn = xy.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
   const nx = padL + nulpuntIdx * step;
   return (
