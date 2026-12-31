@@ -184,7 +184,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
           <div className="mt-0.5 text-xs font-medium text-slate-500">in het hele stedelijk gebied</div>
         </div>
         </ClickTooltip>
-        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">10,1% van het gemeentegebied</p><p className="text-xs text-slate-600">Het aandeel van het totale gemeentegebied van Rotterdam (circa 308 km²) dat met boomkroon bedekt is.</p></div>}>
+        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-bold text-slate-800">10,1% van het totale gemeentegebied is bedekt met boomkronen.</p><p className="text-xs text-slate-600">Dit betekent dat ongeveer één op de tien vierkante meter van Rotterdam onder de kruinen van bomen ligt. Het gaat om het hele gemeentegebied (circa 308 km²), inclusief haven- en bedrijfsterreinen.</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_PCT_GEMEENTE).replace(".", ",")}%</div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">van het gemeentegebied</div>
