@@ -45,7 +45,7 @@ function kroonStatusTekst(pct: number, key: string) {
 /* ==========================================================================
    TAB: BOMEN & GROEN — kroonoppervlakte, balansen, kaarten, live data
    ========================================================================== */
-export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { focus: ZoekFocus | null; onFocusHandled: () => void; onOpenParkhaven: () => void }) {
+export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpenNHV }: { focus: ZoekFocus | null; onFocusHandled: () => void; onOpenParkhaven: () => void; onOpenNHV: () => void }) {
   const [view, setView] = useState<"kaart" | "lijst" | "gemeente">("kaart");
   const [selMelding, setSelMelding] = useState<string | null>(null);
   const [kroonOpen, setKroonOpen] = useState(false);
@@ -153,8 +153,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
       <div className="space-y-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-700">
         <p className="text-base font-semibold text-slate-900">Hoe staat het met de bomen in Rotterdam?</p>
         <p>Bomen zorgen voor schaduw, verkoeling, schonere lucht en een leefbare stad. Maar hoeveel bomen heeft Rotterdam eigenlijk? En hoeveel ruimte krijgen ze?</p>
-        <p>Met de Bomenmonitor van Stichting Rotterdam Natuurlijk! ontdek je hoe het met de bomen in Rotterdam staat en welke verschillen er zijn tussen wijken.</p>
-        <p>Wil je meer weten over de cijfers? Bekijk dan ook de NHV-monitor voor extra uitleg en achtergrond.</p>
+        <p>Met de Bomenmonitor van <a href="https://rotterdamnatuurlijk.nl/" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline hover:text-emerald-800">Stichting Rotterdam Natuurlijk!</a> ontdek je hoe het met de bomen in Rotterdam staat en welke verschillen er zijn tussen wijken.</p>
+        <p>Wil je meer weten over de cijfers? Bekijk dan ook de <button type="button" onClick={onOpenNHV} className="font-medium text-emerald-700 underline hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">NHV-monitor</button> voor extra uitleg en achtergrond.</p>
       </div>
       {/* TOTAAL-KPI's gemeente (statisch — verandert niet mee bij wijkselectie) */}
       <Card>
