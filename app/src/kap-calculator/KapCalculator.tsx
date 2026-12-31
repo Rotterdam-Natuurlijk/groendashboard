@@ -5,7 +5,6 @@ import { IconArrowTrendDown, IconChart, IconGavel, IconLeaf } from "@/lib/icons"
 import { LAATST_BIJGEWERKT, THEME } from "@/model/config";
 import { nf } from "@/model/raads";
 import { BOOM_GROEI, ITREE, WIJK_INFO } from "@/model/stedelijk";
-import ParkhavenVoorbeeld from "./ParkhavenVoorbeeld";
 
 /* ==========================================================================
    KAP-CALCULATOR — standalone pagina (kap-calculator.html).
@@ -157,8 +156,6 @@ export default function KapCalculator() {
             </p>
           </CardContent>
         </Card>
-
-        <ParkhavenVoorbeeld />
 
         <footer className="space-y-1 text-xs text-slate-500">
           <p>
