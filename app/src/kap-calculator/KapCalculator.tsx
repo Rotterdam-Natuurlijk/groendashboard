@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { IconArrowTrendDown, IconChart, IconGavel, IconLeaf } from "@/lib/icons";
-import { Area, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { LAATST_BIJGEWERKT, THEME } from "@/model/config";
 import { nf } from "@/model/raads";
 import { BOOM_GROEI, ITREE, WIJK_INFO } from "@/model/stedelijk";
@@ -48,36 +47,6 @@ export default function KapCalculator() {
     };
   }, [aantal, klasseInfo, info]);
 
-  /* Toekomstbeeld op basis van de invoer: na kap daalt de kroon van de wijk,
-     daarna groeien de herplantbomen volgens de groeicurve (BOOM_GROEI) weer
-     aan (halfvolwassen aangeplant = circa 12 jaar, zelfde als Parkhaven). */
-  const groeiM2 = (l: number) => {
-    if (l <= BOOM_GROEI[0].leeftijd) return BOOM_GROEI[0].m2;
-    for (let gi = 1; gi < BOOM_GROEI.length; gi++) {
-      if (l <= BOOM_GROEI[gi].leeftijd) {
-        const a = BOOM_GROEI[gi - 1], b = BOOM_GROEI[gi];
-        return a.m2 + ((b.m2 - a.m2) * (l - a.leeftijd)) / (b.leeftijd - a.leeftijd);
-      }
-    }
-    const laatste = BOOM_GROEI[BOOM_GROEI.length - 1];
-    const vorige = BOOM_GROEI[BOOM_GROEI.length - 2];
-    return laatste.m2 + ((laatste.m2 - vorige.m2) / (laatste.leeftijd - vorige.leeftijd)) * (l - laatste.leeftijd);
-  };
-  const toekomst = useMemo(() => {
-    const kapJaar = 2026;
-    const startM2 = Math.max(0, info.ha * 10000 - result.kroonM2);
-    const rows: { jaar: number; scenario: number; nu: number }[] = [];
-    for (let jaar = 2026; jaar <= 2075; jaar++) {
-      const l = jaar - kapJaar;
-      const nieuwM2 = l < 0 ? 0 : result.herplant * Math.min(VOLGROEID_M2, groeiM2(12 + l));
-      rows.push({ jaar, scenario: Math.round((startM2 + nieuwM2) / 100) / 100, nu: Math.round(info.ha * 100) / 100 });
-    }
-    return rows;
-  }, [info, result]);
-  /* Y-as zoomt in op het relevante bereik, anders liggen beide lijnen
-     (bijna) over elkaar en is de scenario-dip niet zichtbaar. */
-  const yMin = Math.floor((Math.min(...toekomst.map((r) => Math.min(r.scenario, r.nu))) - 0.5) * 100) / 100;
-  const yMax = Math.ceil((Math.max(...toekomst.map((r) => Math.max(r.scenario, r.nu))) + 0.5) * 100) / 100;
 
   return (
     <div className="min-h-screen p-4 text-slate-900 sm:p-6" style={{ backgroundColor: THEME.bg }}>
@@ -185,36 +154,6 @@ export default function KapCalculator() {
               Bronnen: <a href="https://www.platform-itree-nederland.nl/" target="_blank" rel="noreferrer" className={LINK}>i-Tree NL</a>{" "}
               · <a href="https://www.norminstituutbomen.nl/eurotrees/" target="_blank" rel="noreferrer" className={LINK}>EuroTrees (Norminstituut Bomen)</a>{" "}
               · <a href="https://diensten.rotterdam.nl/arcgis/rest/services/SB_Infra/Bomen/MapServer/0" target="_blank" rel="noreferrer" className={LINK}>Bomenregister gemeente Rotterdam (ArcGIS)</a>.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="flex flex-wrap items-center gap-2 text-sm font-medium uppercase tracking-wide text-slate-500">
-              <IconChart className="h-4 w-4" /> Toekomstbeeld: kroonoppervlak in {info.naam} na kap + herplant (2026–2075)
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={toekomst} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="jaar" tick={{ fontSize: 10, fill: "#64748b" }} tickLine={false} axisLine={false} />
-                  <YAxis domain={[yMin, yMax]} tickFormatter={(v: number) => v.toString().replace(".", ",") + " ha"} tick={{ fontSize: 10, fill: "#64748b" }} tickLine={false} axisLine={false} />
-                  <Tooltip
-                    formatter={(value: number, name: string) => [value.toFixed(2).replace(".", ",") + " ha", name === "scenario" ? "Kroon na kap + herplant (scenario)" : "Kroon nu (vóór kap)"]}
-                    labelFormatter={(jaar: number) => "Jaar " + jaar}
-                    contentStyle={{ fontSize: 12, borderRadius: 8, border: "1px solid #e2e8f0", padding: "6px 10px" }}
-                  />
-                  <Area type="monotone" dataKey="scenario" stroke={THEME.primair} fill={THEME.voor} fillOpacity={0.35} strokeWidth={2.5} name="Kroon na kap + herplant (scenario)" />
-                  <Line type="monotone" dataKey="nu" stroke={THEME.tegen} strokeWidth={2} strokeDasharray="6 3" dot={false} name="Kroon nu (vóór kap)" />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
-                </ComposedChart>
-              </ResponsiveContainer>
-            </div>
-            <p className="mt-2 text-xs leading-relaxed text-slate-500">
-              Scenario bij {Math.max(0, Math.round(aantal))} {klasseInfo.label.toLowerCase()} in {info.naam}: de kroon zakt direct na kap naar {(Math.max(0, info.ha * 10000 - result.kroonM2) / 10000).toFixed(2).replace(".", ",")} ha en groeit daarna door herplant ({result.herplant} bomen, halfvolwassen aangeplant) volgens de groeicurve uit het bomenregister (BOOM_GROEI). Schatting, geen garantie.
             </p>
           </CardContent>
         </Card>
