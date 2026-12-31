@@ -149,6 +149,13 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
 
   return (
     <div className="space-y-5">
+      {/* INTRO */}
+      <div className="space-y-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-700">
+        <p className="text-base font-semibold text-slate-900">Hoe staat het met de bomen in Rotterdam?</p>
+        <p>Bomen zorgen voor schaduw, verkoeling, schonere lucht en een leefbare stad. Maar hoeveel bomen heeft Rotterdam eigenlijk? En hoeveel ruimte krijgen ze?</p>
+        <p>Met de Bomenmonitor van Stichting Rotterdam Natuurlijk! ontdek je hoe het met de bomen in Rotterdam staat en welke verschillen er zijn tussen wijken.</p>
+        <p>Wil je meer weten over de cijfers? Bekijk dan ook de NHV-monitor voor extra uitleg en achtergrond.</p>
+      </div>
       {/* TOTAAL-KPI's gemeente (statisch — verandert niet mee bij wijkselectie) */}
       <Card>
         <CardHeader>
