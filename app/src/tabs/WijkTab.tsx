@@ -166,7 +166,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="pr-1 flex items-center gap-1.5 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900"><IconLeaf className="h-4 w-4" />Boomkroonoppervlakte in de wijk</div>
+                    <div className="pr-1 flex min-w-0 items-center gap-1.5 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900 [overflow-wrap:anywhere]"><IconLeaf className="h-4 w-4" />Boomkroonoppervlakte in de wijk</div>
                     
                   </div>
                   <div className="mt-1 break-words text-2xl font-extrabold tabular-nums text-emerald-700 sm:text-3xl">{nf.format(info.ha)} <span className="text-xl font-semibold text-slate-400">ha</span> <span className="text-xl font-bold text-emerald-700">· {pctStr}%</span></div>
@@ -191,7 +191,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
               <div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="pr-1 flex items-center gap-1.5 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900"><IconChart className="h-4 w-4" />Aantal Bomen in de wijk</div>
+                    <div className="pr-1 flex min-w-0 items-center gap-1.5 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900 [overflow-wrap:anywhere]"><IconChart className="h-4 w-4" />Aantal Bomen in de wijk</div>
                     
                   </div>
                   <div className="mt-1 break-words text-2xl font-extrabold tabular-nums text-emerald-700 sm:text-3xl">{nf.format(aantalBomen)} <span className="text-xl font-semibold text-slate-400">bomen</span></div>
@@ -233,7 +233,7 @@ export default function WijkTab({ wijkKey }: { wijkKey: string; onWijkChange?: (
                   <div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <div className="pr-1 flex items-center gap-1.5 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900">{k.icon}{k.titel}</div>
+                        <div className="pr-1 flex min-w-0 items-center gap-1.5 text-xs font-bold uppercase leading-snug tracking-wide text-slate-900 [overflow-wrap:anywhere]">{k.icon}{k.titel}</div>
                         
                       </div>
                       <div className="mt-1 break-words text-xl font-extrabold tabular-nums text-emerald-700 sm:text-2xl">{k.waarde}</div>
