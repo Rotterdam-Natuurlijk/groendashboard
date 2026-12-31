@@ -353,6 +353,7 @@ ArcGIS APIs are blocked (test by opening the map tab with network throttled/offl
   (e.g. copy the patterns from `BomenTab.tsx` / `components/common/index.tsx`).
 - Update `README.md` / `DEPLOYMENT.md` / this file in the same PR when behaviour,
   structure or commands change.
+- **Altijd `LAATST_BIJGEWERKT` meeveranderen:** elke PR die het dashboard wijzigt (content, data, UI, tooltips) moet ook `LAATST_BIJGEWERKT` in `app/src/data/config.json` op de datum van de wijziging zetten — dit staat boven in het dashboard als "Laatst bijgewerkt".
 
 **Don't**
 
