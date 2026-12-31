@@ -153,12 +153,9 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
       {/* INTRO */}
       <div className="space-y-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-700">
         <p className="text-base font-semibold text-slate-900">Hoe staat het met de bomen in Rotterdam?</p>
-        <p>Bomen zorgen voor schaduw, verkoeling, schonere lucht en een leefbare stad. Maar hoeveel bomen heeft Rotterdam eigenlijk? En hoeveel ruimte krijgen ze?</p>
-        <p>Met de Bomenmonitor van <a href="https://rotterdamnatuurlijk.nl/" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline hover:text-emerald-800">Stichting Rotterdam Natuurlijk!</a> ontdek je hoe het met de bomen in Rotterdam staat en welke verschillen er zijn tussen wijken.</p>
-        <p>Wil je meer weten over de cijfers? Bekijk dan ook de <button type="button" onClick={onOpenNHV} className="font-medium text-emerald-700 underline hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">NHV-monitor</button> voor extra uitleg en achtergrond.</p>
-        <p className="pt-2 text-base font-semibold text-slate-900">Wat kost het kappen van bomen een wijk?</p>
-        <p>Wil je weten hoeveel groen en ecosysteemdiensten er indicatief verloren gaan door het kappen van bomen in een wijk? Gebruik dan de <a href={import.meta.env.BASE_URL + "kap-calculator.html"} className="font-medium text-emerald-700 underline hover:text-emerald-800">Kap-calculator →</a>.</p>
-              </div>
+        <p>Bomen zorgen voor schaduw, verkoeling en een gezonde, leefbare stad. Maar hoeveel bomen heeft Rotterdam eigenlijk? En hoe staat het met de bomen in jouw wijk?</p>
+        <p>Ontdek het met de Bomenmonitor. Bekijk ook de <button type="button" onClick={onOpenNHV} className="font-medium text-emerald-700 underline hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">NHV-monitor</button> voor meer achtergrond en de <a href={import.meta.env.BASE_URL + "kap-calculator.html"} className="font-medium text-emerald-700 underline hover:text-emerald-800">Kap-calculator →</a> om zelf de gevolgen van geplande bomenkap in jouw wijk te berekenen.</p>
+      </div>
       {/* TOTAAL-KPI's gemeente (statisch — verandert niet mee bij wijkselectie) */}
       <Card>
         <CardHeader>
