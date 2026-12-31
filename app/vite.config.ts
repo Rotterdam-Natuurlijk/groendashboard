@@ -17,5 +17,11 @@ export default defineConfig({
   build: {
     // The dashboard embeds ~350 KB of council data; keep chunks readable.
     chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        "kap-calculator": path.resolve(__dirname, "kap-calculator.html"),
+      },
+    },
   },
 });

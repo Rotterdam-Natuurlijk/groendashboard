@@ -47,6 +47,7 @@ groendashboard/                  ← git root
 ├── .github/workflows/deploy.yml ← builds & publishes app/dist on every push to main
 └── app/                         ← THE React application (all UI work happens here)
     ├── index.html
+    ├── kap-calculator.html     ← 2e entrypoint: standalone kap-impactcalculator (…/groendashboard/kap-calculator.html)
     ├── package.json             ← scripts: dev, build, preview, typecheck
     ├── vite.config.ts           ← base = /groendashboard/ (override with VITE_BASE)
     ├── tailwind.config.js
