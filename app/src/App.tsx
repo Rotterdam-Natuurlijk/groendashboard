@@ -54,7 +54,7 @@ export default function App() {
           {/* KPI'S: alleen op Bomenmonitor */}
           
 
-          <TabsContent value="bomen"><BomenTab focus={null} onFocusHandled={() => {}} onOpenParkhaven={() => setActiveTab("parkhaven")} /></TabsContent>
+          <TabsContent value="bomen"><BomenTab focus={null} onFocusHandled={() => {}} onOpenParkhaven={() => setActiveTab("parkhaven")} onOpenNHV={() => setActiveTab("nhv")} /></TabsContent>
           <TabsContent value="parkhaven"><ParkhavenTab /></TabsContent>
           <TabsContent value="compensatie"><CompensatieTab /></TabsContent>
           <TabsContent value="nhv"><NhvTab onOpenParkhaven={() => setActiveTab("parkhaven")} /></TabsContent>
