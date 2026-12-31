@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IconClock, IconEye, IconLeaf } from "@/lib/icons";
+import { IconEye, IconLeaf } from "@/lib/icons";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -38,9 +38,6 @@ export default function App() {
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
               <span style={{ color: THEME.primair }}>Groen</span> Dashboard Rotterdam
             </h1>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
-              <IconClock className="h-3.5 w-3.5" /> Laatst bijgewerkt: {LAATST_BIJGEWERKT}
-            </p>
           </div>
           <div className="flex flex-col gap-3 md:items-end" />
         </header>
