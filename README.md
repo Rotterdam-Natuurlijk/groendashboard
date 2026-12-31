@@ -40,7 +40,7 @@ Open `dashboard.html` in een browser (dubbelklikken is voldoende). Vanuit GitHub
 
 ### Tabbladen in de React-app
 
-De app op GitHub Pages heeft vier tabbladen: **Bomenmonitor** (standaard; klik op een wijk in de kaart "Netto boomkroonoppervlakte per wijk" voor de wijk-KPI's direct onder de kaart), **Parkhaven**, **Compensatie** en **NHV**. De tabbladen Overzicht, Stemgedrag, Juridische uitspraken en Over het dashboard zijn uit de app verwijderd; die content staat nog in de legacy bestanden `dashboard.html` / `RotterdamGroenDashboard.tsx`.
+De app op GitHub Pages heeft vier tabbladen: **Bomenmonitor** (standaard; klik op een wijk in de kaart "Netto boomkroonoppervlakte per wijk" voor de wijk-KPI's direct onder de kaart), **Parkhaven**, **Compensatie** en **NHV Monitor**. De tabbladen Overzicht, Stemgedrag, Juridische uitspraken en Over het dashboard zijn uit de app verwijderd; die content staat nog in de legacy bestanden `dashboard.html` / `RotterdamGroenDashboard.tsx`.
 
 ### Op een website integreren (iframe)
 
