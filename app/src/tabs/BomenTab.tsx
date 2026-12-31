@@ -295,7 +295,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
       {/* Trendgrafiek */}
       <Card>
         <CardHeader className="flex-row flex-wrap items-center justify-between gap-x-3 gap-y-1">
-          <CardTitle className="min-w-0 break-words">Bomenbestand: geplant, kapvergunningen en bomen in beheer (2021–2025)</CardTitle>
+          <CardTitle className="min-w-0 break-words">Bomenbestand gemeente Rotterdam</CardTitle>
           <span className="flex items-center gap-2 whitespace-nowrap text-sm text-slate-500">
             <IconLeaf className="h-4 w-4 text-emerald-700" />
             {nf.format(NHV_NULPUNT.stand)} bomen in beheer
