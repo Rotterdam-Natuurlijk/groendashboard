@@ -13,15 +13,15 @@ import {
   AANPLANT_5JAAR, AANPLANT_REG, BOMEN_KAP_2025, BOMEN_REGISTER, BOMEN_TOTAAL_INCL_BOS,
   BOMEN_TREND, GEM_KROON_PER_BOOM, INWONERS, ITREE, KAP_2026_REG, KROON_BRON,
   KROON_KM2_STED, KROON_M2_PER_INWONER, KROON_OPP_HA, KROON_OPP_M2, KROON_PCT_GEMEENTE,
-  KROON_PCT_STED, KROON_PER_TYPE, KROON_PER_WIJK, NETTO_TOENAME_2025, NHV_NULPUNT,
-  PARKHAVEN, STADSDEEL_KLEUR, WIJK_INFO, WIJK_TABEL, kroonStatusKort,
+  KROON_PCT_STED, KROON_HA_STED, STED_WIJKEN, KROON_PER_TYPE, KROON_PER_WIJK, NETTO_TOENAME_2025, NHV_NULPUNT,
+  PARKHAVEN, STADSDEEL_KLEUR, WIJK_INFO, WIJK_INWONERS, WIJK_TABEL, kroonStatusKort,
 } from "@/model/stedelijk";
 
 /* ==========================================================================
    TAB: NHV — doelen artikel 8, stand t.o.v. het nulpunt, boomkroontrend
    (verplaatst uit BomenTab)
    ========================================================================== */
-export default function NhvTab({ onOpenParkhaven, onWijkOpen }: { onOpenParkhaven?: () => void; onWijkOpen?: (key: string) => void }) {
+export default function NhvTab({ onOpenParkhaven, onWijkOpen, onOpenBomen }: { onOpenParkhaven?: () => void; onWijkOpen?: (key: string) => void; onOpenBomen?: () => void }) {
   const [tijdlijnTip, setTijdlijnTip] = useState<{ fase: string; x: number; y: number } | null>(null);
   const [kroonOpen, setKroonOpen] = useState(false);
   const [batenUitlegOpen, setBatenUitlegOpen] = useState(false);
@@ -31,6 +31,9 @@ export default function NhvTab({ onOpenParkhaven, onWijkOpen }: { onOpenParkhave
   const [wijkRestOpen, setWijkRestOpen] = useState(false);
   const [batenPeriode, setBatenPeriode] = useState<"aanplant2026" | "aanplant5jaar">("aanplant5jaar");
   const [batenLocatie, setBatenLocatie] = useState<"stad" | "parkhaven">("stad");
+  const stedInwoners = STED_WIJKEN.reduce((tot, k) => tot + (WIJK_INWONERS[k] ?? 0), 0);
+  const statusSted = kroonStatusKort(parseFloat(KROON_PCT_STED.replace(",", ".")));
+  const kroonM2StedPerInw = (KROON_HA_STED * 10000 / stedInwoners).toFixed(1).replace(".", ",");
 
   return (
     <div className="space-y-5">
@@ -297,6 +300,81 @@ export default function NhvTab({ onOpenParkhaven, onWijkOpen }: { onOpenParkhave
             </div>
           </CardContent>
         </Card>
+
+      {/* KPI'S STEDELIJK GEBIED */}
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="flex flex-wrap items-center gap-2 text-sm font-medium uppercase tracking-wide text-slate-500">
+            <IconChart className="h-4 w-4" /> KPI's stedelijk gebied
+            <Badge variant="outline" className="border-emerald-300 bg-emerald-50 text-emerald-800"><IconLeaf className="mr-1 h-3 w-3" /> {STED_WIJKEN.length} CBS-wijken · excl. haven- en bedrijfsterreinen</Badge>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+            <ClickTooltip
+              inhoud={
+                <div className="max-w-xs space-y-1">
+                  <p className="text-sm font-bold text-slate-800">{KROON_PCT_STED}% van het stedelijk gebied is bedekt met boomkronen.</p>
+                  <p className="text-xs text-slate-600">Dit betekent dat bijna één op de vijf vierkante meter in het stedelijk gebied van Rotterdam onder de kruinen van bomen ligt (circa {KROON_KM2_STED} km²). Haven- en bedrijfsterreinen zijn hierbij niet meegerekend.</p>
+                </div>
+              }
+            >
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Boomkroonbedekking</p>
+                <p className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</p>
+                <p className="mt-1 text-xs text-slate-600">{nf.format(KROON_HA_STED)} ha boomkroon op {KROON_KM2_STED} km² stedelijk gebied</p>
+                <Badge className={"mt-2 " + statusSted.kleur}>{statusSted.label}</Badge>
+              </div>
+            </ClickTooltip>
+            <ClickTooltip
+              inhoud={
+                <div className="max-w-xs space-y-1">
+                  <p className="text-sm font-bold text-slate-800">{kroonM2StedPerInw} m² boomkroon per inwoner in het stedelijk gebied.</p>
+                  <p className="text-xs text-slate-600">Gemiddeld is er per inwoner van het stedelijk gebied {kroonM2StedPerInw} vierkante meter aan boomkronen. Berekend door de boomkroonoppervlakte van de {STED_WIJKEN.length} CBS-wijken te delen door {nf.format(stedInwoners)} inwoners. Ter vergelijking: de NHV streeft naar minimaal 30% boomkroonbedekking in woonbuurten.</p>
+                </div>
+              }
+            >
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Boomkroon per inwoner</p>
+                <p className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{kroonM2StedPerInw} <span className="text-sm font-semibold text-slate-400">m²</span></p>
+                <p className="mt-1 text-xs text-slate-600">in het stedelijk gebied ({nf.format(stedInwoners)} inwoners)</p>
+              </div>
+            </ClickTooltip>
+            <ClickTooltip
+              inhoud={
+                <div className="max-w-xs space-y-1">
+                  <p className="text-sm font-bold text-slate-800">Bomen per inwoner</p>
+                  <p className="text-xs text-slate-600">In Rotterdam staan naar schatting {nf.format(BOMEN_TOTAAL_INCL_BOS)} bomen. Dat zijn gemiddeld ongeveer {(BOMEN_TOTAAL_INCL_BOS / INWONERS).toFixed(2).replace(".", ",")} boom per inwoner, incl. particulier terrein en bosplantsoen. Van deze bomen beheert de gemeente er {nf.format(NHV_NULPUNT.stand)} (0,25 per inwoner).</p>
+                </div>
+              }
+            >
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Bomen per inwoner</p>
+                <p className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">{(BOMEN_TOTAAL_INCL_BOS / INWONERS).toFixed(2).replace(".", ",")}</p>
+                <p className="mt-1 text-xs text-slate-600">± 1 boom per Rotterdammer ({nf.format(BOMEN_TOTAAL_INCL_BOS)} bomen incl. bosplantsoen)</p>
+              </div>
+            </ClickTooltip>
+            <ClickTooltip
+              inhoud={
+                <div className="max-w-xs space-y-1">
+                  <p className="text-sm font-bold text-slate-800">Netto aanwas bomen sinds het NHV-nulpunt</p>
+                  <p className="text-xs text-slate-600">Hoeveel bomen heeft Rotterdam er netto bij gekregen sinds 18 augustus 2024? De teller laat zien hoeveel bomen de gemeente beheert en hoeveel er sinds die datum zijn bijgekomen, na aftrek van de verdwenen bomen. De cijfers zijn gebaseerd op de jaarlijkse bomenbalansen van de gemeente Rotterdam.</p>
+                </div>
+              }
+            >
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Netto aanwas sinds 18 aug 2024</p>
+                <p className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-700">+{nf.format(NHV_NULPUNT.nettoSinds)}</p>
+                <p className="mt-1 text-xs text-slate-600">bomen netto erbij (bomenbalans, gemeente)</p>
+              </div>
+            </ClickTooltip>
+          </div>
+          <p className="mt-3 text-xs text-slate-500">
+            Het stedelijk gebied umfasst de {STED_WIJKEN.length} CBS-wijken van Rotterdam samen (zonder het haven- en bedrijfsterrein): {KROON_KM2_STED} km² en {nf.format(stedInwoners)} inwoners.{" "}
+            <button type="button" onClick={() => onOpenBomen?.()} className="font-medium text-emerald-700 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Bekijk de KPI's per wijk in de Bomenmonitor →</button>
+          </p>
+        </CardContent>
+      </Card>
 
         <Card>
           <CardHeader className="pb-2">
