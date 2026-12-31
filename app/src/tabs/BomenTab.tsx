@@ -212,7 +212,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
             <IconMapPin className="h-5 w-5 text-emerald-700" /> Hoe groot is de vergroeningsopgave in jouw wijk?
             <span className="block w-full text-xs font-medium text-slate-600">Bekijk hoeveel ruimte boomkronen innemen in jouw wijk en ontdek waar Rotterdam nog kan vergroenen</span>
             <span className="ml-auto block w-full sm:w-64">
-              <label htmlFor="wijk-kaart-select" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Kies je wijk</label>
+              <label htmlFor="wijk-kaart-select" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Kies je wijk</label><p className="mt-1 text-xs text-slate-500">Wil je zelf uitrekenen wat kap van bomen in een wijk kost aan groen en ecosysteemdiensten? <a href={import.meta.env.BASE_URL + "kap-calculator.html"} className="font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Open de Kap-calculator →</a></p>
               <select
                 id="wijk-kaart-select"
                 value={selWijk ?? ""}
