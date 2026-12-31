@@ -57,7 +57,7 @@ export default function App() {
           <TabsContent value="bomen"><BomenTab focus={null} onFocusHandled={() => {}} onOpenParkhaven={() => setActiveTab("parkhaven")} onOpenNHV={() => setActiveTab("nhv")} /></TabsContent>
           <TabsContent value="parkhaven"><ParkhavenTab /></TabsContent>
           <TabsContent value="compensatie"><CompensatieTab /></TabsContent>
-          <TabsContent value="nhv"><NhvTab onOpenParkhaven={() => setActiveTab("parkhaven")} /></TabsContent>
+          <TabsContent value="nhv"><NhvTab onOpenParkhaven={() => setActiveTab("parkhaven")} onOpenBomen={() => setActiveTab("bomen")} /></TabsContent>
                             </Tabs>
 
         {/* FOOTER */}
