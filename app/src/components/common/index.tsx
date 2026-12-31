@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { IconCheck, IconXmark, IconMinus } from "@/lib/icons";
 import { Badge } from "@/components/ui/badge";
 import type { Stem } from "@/types";
@@ -61,14 +61,19 @@ export function ClickTooltip({
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Open direct bij hover/focus; bij weggehen pas na 250 ms sluiten, zodat de
+  // cursor rustig de tooltip in kan (incl. hyperlinks/selecteerbare tekst).
+  const openNow = () => { if (timer.current) { clearTimeout(timer.current); timer.current = null; } setOpen(true); };
+  const closeLater = () => { if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(false), 250); };
   return (
     <div
       className={`relative ${className}`}
       onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
+      onMouseEnter={openNow}
+      onMouseLeave={closeLater}
+      onFocus={openNow}
+      onBlur={closeLater}
     >
       <div
         role="button"
@@ -82,6 +87,8 @@ export function ClickTooltip({
       {open && (
         <div
           role="tooltip"
+          onMouseEnter={openNow}
+          onMouseLeave={closeLater}
           className={`absolute left-0 z-50 w-72 max-w-[calc(100vw-3rem)] rounded-xl border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-600 shadow-xl ${
             placement === "bottom" ? "top-full mt-2" : "bottom-full mb-2"
           }`}
