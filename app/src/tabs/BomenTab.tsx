@@ -153,7 +153,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
       <Card>
         <CardHeader>
           <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-            <IconMapPin className="h-5 w-5 text-emerald-700" /> Netto boomkroonoppervlakte Rotterdam
+            <IconMapPin className="h-5 w-5 text-emerald-700" /> De bomen van Rotterdam in cijfers
           </CardTitle>
         </CardHeader>
         <CardContent>
