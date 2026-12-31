@@ -156,6 +156,11 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
         <p>Bomen zorgen voor schaduw, verkoeling, schonere lucht en een leefbare stad. Maar hoeveel bomen heeft Rotterdam eigenlijk? En hoeveel ruimte krijgen ze?</p>
         <p>Met de Bomenmonitor van <a href="https://rotterdamnatuurlijk.nl/" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline hover:text-emerald-800">Stichting Rotterdam Natuurlijk!</a> ontdek je hoe het met de bomen in Rotterdam staat en welke verschillen er zijn tussen wijken.</p>
         <p>Wil je meer weten over de cijfers? Bekijk dan ook de <button type="button" onClick={onOpenNHV} className="font-medium text-emerald-700 underline hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">NHV-monitor</button> voor extra uitleg en achtergrond.</p>
+        <p className="pt-2 text-base font-semibold text-slate-900">Wat kost het kappen van bomen een wijk?</p>
+        <p>Wil je weten hoeveel groen en ecosysteemdiensten er indicatief verloren gaan door het kappen van bomen in een wijk? Gebruik dan de <a href={import.meta.env.BASE_URL + "kap-calculator.html"} className="font-medium text-emerald-700 underline hover:text-emerald-800">Kap-calculator →</a>.</p>
+        <p className="pt-2 text-base font-semibold text-slate-900">Meer inzicht nodig om bomenkap te voorkomen?</p>
+        <p>Stichting Rotterdam Natuurlijk! kan uitgebreidere berekeningen en overzichten aanleveren. Daarmee brengen we in beeld wat de gevolgen van bomenkap zijn voor het groen en de ecosysteemdiensten in een wijk. Deze informatie kan helpen om bomenkap te voorkomen en betere keuzes te maken.</p>
+        <p>Wil je hier meer over weten of gebruikmaken van onze kennis? Neem dan contact met ons op via <a href="mailto:info@rotterdamnatuurlijk.nl" className="font-medium text-emerald-700 underline hover:text-emerald-800">info@rotterdamnatuurlijk.nl</a>.</p>
       </div>
       {/* TOTAAL-KPI's gemeente (statisch — verandert niet mee bij wijkselectie) */}
       <Card>
@@ -213,7 +218,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
             <IconMapPin className="h-5 w-5 text-emerald-700" /> Hoe groot is de vergroeningsopgave in jouw wijk?
             <span className="block w-full text-xs font-medium text-slate-600">Bekijk hoeveel ruimte boomkronen innemen in jouw wijk en ontdek waar Rotterdam nog kan vergroenen</span>
             <span className="ml-auto block w-full sm:w-64">
-              <label htmlFor="wijk-kaart-select" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Kies je wijk</label><p className="mt-1 text-xs text-slate-500">Wil je zelf uitrekenen wat kap van bomen in een wijk kost aan groen en ecosysteemdiensten? <a href={import.meta.env.BASE_URL + "kap-calculator.html"} className="font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Open de Kap-calculator →</a></p>
+              <label htmlFor="wijk-kaart-select" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Kies je wijk</label>
               <select
                 id="wijk-kaart-select"
                 value={selWijk ?? ""}
