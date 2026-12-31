@@ -1,6 +1,6 @@
 # Berekeningen — controleerbaar overzicht
 
-Alle berekeningen achter de tabbladen **Bomen & Groen**, **Parkhaven**, **Compensatie** en **NHV**, met formules en uitgewerkte voorbeelden. Automatische controle: `python3 compensatiemodel-controle.py` (checkt elke telling hieronder tegen de bronwaarden).
+Alle berekeningen achter de tabbladen **Bomenmonitor**, **Parkhaven**, **Compensatie** en **NHV**, met formules en uitgewerkte voorbeelden. Automatische controle: `python3 compensatiemodel-controle.py` (checkt elke telling hieronder tegen de bronwaarden).
 
 ## 1. Constanten (uit `ITREE`-blok in `RotterdamGroenDashboard.tsx`)
 
@@ -83,7 +83,7 @@ Formule: `n = ceil(jaarwaarde boom / jaarwaarde per herplantboom)`; koeling = wa
 - n: 7 / 7 / 7 / 9 · koeling 3.700 × 0,68 = **2.516 kWh/jr** · compleet 2051/2054/2054/2057 · voorraad 2048
 - schaduwindicatie: Boom A 382 m² (water) / 381 m² (lucht); Boom B 154 m²
 
-## 5. Bomen & Groen — gemeente- en wijkcijfers
+## 5. Bomenmonitor — gemeente- en wijkcijfers
 
 | Grootheid | Formule | Waarde |
 |---|---|---|
