@@ -190,7 +190,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
           <div className="mt-0.5 text-xs font-medium text-slate-500">van het gemeentegebied</div>
         </div>
         </ClickTooltip>
-        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">46,1 m² boomkroon per Rotterdammer</p><p className="text-xs text-slate-600">De totale boomkroonoppervlakte gedeeld door het aantal inwoners van Rotterdam (672.565, OIS/wijkprofiel, 1 januari 2025). Ter vergelijking: de NHV-richtlijn gaat uit van 30% kroon in woonbuurten.</p></div>}>
+        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-bold text-slate-800">46,1 m² boomkroon per Rotterdammer.</p><p className="text-xs text-slate-600">Gemiddeld is er voor iedere inwoner van Rotterdam 46,1 vierkante meter aan boomkronen. Dit is berekend door de totale oppervlakte van alle boomkronen te delen door het aantal inwoners (672.565 op 1 januari 2025).</p><p className="text-xs text-slate-600">Ter vergelijking: de NHV streeft naar minimaal 30% boomkroonbedekking in woonbuurten.</p><p className="text-xs text-slate-600">Let op: dit is een gemiddelde voor heel Rotterdam. De hoeveelheid bomen verschilt sterk per wijk. Niet iedere Rotterdammer heeft dus evenveel bomen in de buurt.</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_M2_PER_INWONER).replace(".", ",")} <span className="text-lg font-semibold text-slate-400">m²</span></div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">boomkroon per Rotterdammer</div>
