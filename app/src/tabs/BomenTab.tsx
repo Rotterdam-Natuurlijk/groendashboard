@@ -158,10 +158,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
         <p>Wil je meer weten over de cijfers? Bekijk dan ook de <button type="button" onClick={onOpenNHV} className="font-medium text-emerald-700 underline hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">NHV-monitor</button> voor extra uitleg en achtergrond.</p>
         <p className="pt-2 text-base font-semibold text-slate-900">Wat kost het kappen van bomen een wijk?</p>
         <p>Wil je weten hoeveel groen en ecosysteemdiensten er indicatief verloren gaan door het kappen van bomen in een wijk? Gebruik dan de <a href={import.meta.env.BASE_URL + "kap-calculator.html"} className="font-medium text-emerald-700 underline hover:text-emerald-800">Kap-calculator →</a>.</p>
-        <p className="pt-2 text-base font-semibold text-slate-900">Meer inzicht nodig om bomenkap te voorkomen?</p>
-        <p>Stichting Rotterdam Natuurlijk! kan uitgebreidere berekeningen en overzichten aanleveren. Daarmee brengen we in beeld wat de gevolgen van bomenkap zijn voor het groen en de ecosysteemdiensten in een wijk. Deze informatie kan helpen om bomenkap te voorkomen en betere keuzes te maken.</p>
-        <p>Wil je hier meer over weten of gebruikmaken van onze kennis? Neem dan contact met ons op via <a href="mailto:info@rotterdamnatuurlijk.nl" className="font-medium text-emerald-700 underline hover:text-emerald-800">info@rotterdamnatuurlijk.nl</a>.</p>
-      </div>
+              </div>
       {/* TOTAAL-KPI's gemeente (statisch — verandert niet mee bij wijkselectie) */}
       <Card>
         <CardHeader>

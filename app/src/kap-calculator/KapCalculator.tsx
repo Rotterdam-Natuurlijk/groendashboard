@@ -60,6 +60,9 @@ export default function KapCalculator() {
             ecosysteemdiensten die daarbij verloren gaan: schaduw/koeling, CO₂-vastlegging, wateropvang en luchtzuivering, plus de
             geschatte geldwaarde per jaar. Ook zie je hoeveel volgroeide bomen je zou moeten herplanten om dat verlies te compenseren.
           </p>
+          <p className="mt-2 text-sm font-semibold text-slate-900">Meer inzicht nodig om bomenkap te voorkomen?</p>
+          <p className="mt-1">Stichting Rotterdam Natuurlijk! kan uitgebreidere berekeningen en overzichten aanleveren. Daarmee brengen we in beeld wat de gevolgen van bomenkap zijn voor het groen en de ecosysteemdiensten in een wijk. Deze informatie kan helpen om bomenkap te voorkomen en betere keuzes te maken.</p>
+          <p className="mt-1">Wil je hier meer over weten of gebruikmaken van onze kennis? Neem dan contact met ons op via <a href="mailto:info@rotterdamnatuurlijk.nl" className={LINK}>info@rotterdamnatuurlijk.nl</a>.</p>
         </header>
 
         <Card>
