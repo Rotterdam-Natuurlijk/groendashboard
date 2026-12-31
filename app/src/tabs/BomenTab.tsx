@@ -189,10 +189,11 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven }: { f
           <div className="mt-0.5 text-xs font-medium text-slate-500">boomkroon per Rotterdammer</div>
         </div>
         </ClickTooltip>
-        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Bomen per Rotterdammer</p><p className="text-xs text-slate-600">Totaal aantal bomen in Rotterdam incl. particulier terrein en bosplantsoen (683.700) gedeeld door het aantal inwoners (672.565, OIS/wijkprofiel 1 januari 2025)</p><p className="text-xs text-slate-500">Bronnen: bomenbalans 2025 incl. bosplantsoen (totaal 683.700) · OIS/wijkprofiel Rotterdam (1 januari 2025).</p></div>}>
+        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Bomen per Rotterdammer</p><p className="text-xs text-slate-600">Totaal aantal bomen in Rotterdam incl. particulier terrein en bosplantsoen (683.700) gedeeld door het aantal inwoners (672.565, OIS/wijkprofiel 1 januari 2025). Van deze bomen zijn er {nf.format(NHV_NULPUNT.stand)} in beheer van de gemeente (Bomenregister Rotterdam), oftewel {(NHV_NULPUNT.stand / INWONERS).toFixed(2).replace(".", ",")} boom per inwoner.</p><p className="text-xs text-slate-500">Bronnen: bomenbalans 2025 incl. bosplantsoen (totaal 683.700) · OIS/wijkprofiel Rotterdam (1 januari 2025).</p></div>}>
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{(BOMEN_TOTAAL_INCL_BOS / INWONERS).toFixed(2).replace(".", ",")}</div>
             <div className="mt-0.5 text-xs font-medium text-slate-500">bomen per Rotterdammer</div>
+            <div className="text-xs text-slate-500">waarvan {(NHV_NULPUNT.stand / INWONERS).toFixed(2).replace(".", ",")} in beheer van de gemeente</div>
           </div>
         </ClickTooltip>
       </div>
