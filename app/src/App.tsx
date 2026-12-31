@@ -88,7 +88,7 @@ export default function App() {
             >
               <IconEye className="h-3.5 w-3.5" /> Embedden &amp; integreren
             </button>
-            <span>Data: echte raadsbesluiten, bomenbalans- en rechtspraakcijfers; stemverdelingen worden aangevuld na elke publicatie van het raadsverslag. Dagelijkse verversing om 08:00 vanuit JSON/CSV-bronbestanden.</span>
+            <span>Data: bomenbalans gemeente Rotterdam, bomenregister en kapvergunningen (live via ArcGIS), boomkroon uit de Klimaateffectatlas en gemeentebladpublicaties — als momentopname gebundeld in JSON-bestanden. Laatst bijgewerkt: {LAATST_BIJGEWERKT}.</span>
           </div>
         </footer>
 
@@ -121,7 +121,7 @@ export default function App() {
                 <ul className="list-disc space-y-1 pl-5 text-sm text-slate-600">
                   <li><strong>Responsive:</strong> werkt op mobiel en desktop; breedte volgt de container, hoogte via parameter (minimaal 640px aanbevolen).</li>
                   <li><strong>Toegankelijk:</strong> kleuren altijd gecombineerd met iconen, toetsenbordnavigatie en aria-labels.</li>
-                  <li><strong>Data:</strong> losse JSON/CSV-bestanden per onderwerp (stemmen, standpunten, bomen, uitspraken); dagelijkse verversing om 08:00, met tijdstempel "laatst bijgewerkt" in het dashboard.</li>
+                  <li><strong>Data:</strong> losse JSON-bestanden per onderwerp (bomen, boomkroon, kapvergunningen); momentopname met tijdstempel "laatst bijgewerkt" in het dashboard.</li>
                   <li><strong>Bronvermelding:</strong> elk datapunt verwijst naar bron en datum.</li>
                 </ul>
               </div>
