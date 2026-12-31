@@ -1,4 +1,4 @@
-# KPI's — Bomen & Groen in Jip-en-Janneke-taal
+# KPI's — Bomenmonitor in Jip-en-Janneke-taal
 
 Eenvoudige meters waarmee iedereen (zonder domeinkennis) snapt hoe het met het groen in Rotterdam staat. Alle waarden komen uit het dashboard en zijn traceerbaar via BRONNEN.md.
 
