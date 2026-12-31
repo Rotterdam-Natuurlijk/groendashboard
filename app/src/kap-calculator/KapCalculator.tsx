@@ -74,6 +74,10 @@ export default function KapCalculator() {
     }
     return rows;
   }, [info, result]);
+  /* Y-as zoomt in op het relevante bereik, anders liggen beide lijnen
+     (bijna) over elkaar en is de scenario-dip niet zichtbaar. */
+  const yMin = Math.floor((Math.min(...toekomst.map((r) => Math.min(r.scenario, r.nu))) - 0.5) * 100) / 100;
+  const yMax = Math.ceil((Math.max(...toekomst.map((r) => Math.max(r.scenario, r.nu))) + 0.5) * 100) / 100;
 
   return (
     <div className="min-h-screen p-4 text-slate-900 sm:p-6" style={{ backgroundColor: THEME.bg }}>
@@ -197,7 +201,7 @@ export default function KapCalculator() {
                 <ComposedChart data={toekomst} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} />
                   <XAxis dataKey="jaar" tick={{ fontSize: 10, fill: "#64748b" }} tickLine={false} axisLine={false} />
-                  <YAxis domain={[0, "auto"]} tickFormatter={(v: number) => v.toString().replace(".", ",")} tick={{ fontSize: 10, fill: "#64748b" }} tickLine={false} axisLine={false} />
+                  <YAxis domain={[yMin, yMax]} tickFormatter={(v: number) => v.toString().replace(".", ",") + " ha"} tick={{ fontSize: 10, fill: "#64748b" }} tickLine={false} axisLine={false} />
                   <Tooltip
                     formatter={(value: number, name: string) => [value.toFixed(2).replace(".", ",") + " ha", name === "scenario" ? "Kroon na kap + herplant (scenario)" : "Kroon nu (vóór kap)"]}
                     labelFormatter={(jaar: number) => "Jaar " + jaar}
