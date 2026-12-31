@@ -285,7 +285,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
             <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#dc2626" }} /> &lt; 10% — vergroeningsopgave</span>
           </div>
           <p className="mt-3 text-xs text-slate-500">
-            Klik op een wijk (of Tab + Enter) voor de netto-uitkomst. NHV (EU) 2024/1991, art. 8: geen nettoverlies tot 2030, elke 6 jaar aantoonbaar zunehmende trend vanaf 2031.
+            Klik op een wijk om te zien hoeveel bomen er netto bijkomen of verdwijnen. Volgens de Europese Natuurherstelverordening (EU 2024/1991), artikel 8, mag er tot 2030 geen nettoverlies van stedelijk groen zijn. Vanaf 2031 moet elke zes jaar aantoonbaar sprake zijn van een stijgende trend in stedelijk groen.
           </p>
           <p className="mt-1 text-xs text-slate-400">
             Bronnen: boomkroonbedekking per wijk — <a href={KROON_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">Klimaateffectatlas — Bomen per buurt</a> (meting april 2025); wijkvormen op basis van CBS-wijken · inwoners per wijk OIS/wijkprofiel Rotterdam (1 januari 2025) · bomenaantal per wijk is een schatting via de gemiddelde kroonoppervlakte per boom (bomenbalans 2025).
