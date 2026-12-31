@@ -49,6 +49,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
   const [view, setView] = useState<"kaart" | "lijst" | "gemeente">("kaart");
   const [selMelding, setSelMelding] = useState<string | null>(null);
   const [kroonOpen, setKroonOpen] = useState(false);
+  const [bomenbestandUitlegOpen, setBomenbestandUitlegOpen] = useState(false);
   const [selWijk, setSelWijk] = useState<string | null>(null);
   const bomenteller = useCountUp(NHV_NULPUNT.nettoSinds);
   const [batenUitlegOpen, setBatenUitlegOpen] = useState(false);
@@ -319,7 +320,12 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
             </ComposedChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-2 space-y-2 text-xs leading-relaxed text-slate-600">
+          <div className="mt-2">
+            <button type="button" onClick={() => setBomenbestandUitlegOpen((v) => !v)} aria-expanded={bomenbestandUitlegOpen} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">
+              {bomenbestandUitlegOpen ? "Verberg uitleg ▲" : "Toon uitleg ▼"}
+            </button>
+            {bomenbestandUitlegOpen && (
+            <div className="mt-2 space-y-2 text-xs leading-relaxed text-slate-600">
           <p><strong className="font-semibold text-slate-800">Uitleg grafiek:</strong> de grafiek laat zien hoeveel bomen erbij zijn gekomen en hoeveel bomen zijn verdwenen. Ook zie je hoe het totale aantal bomen in beheer van de gemeente zich heeft ontwikkeld.</p>
           <p><strong className="font-semibold text-slate-800">Geplante bomen en kapvergunningen.</strong> De groene balken laten zien hoeveel bomen zijn geplant en de rode balken voor hoeveel bomen een kapvergunning is verleend.</p>
           <p>Voor 2025 gaat het om 2.351 bomen die volgens het gemeentelijke bomenregister in dat jaar zijn geplant en nog aanwezig zijn. Een verleende kapvergunning betekent niet dat al die bomen daadwerkelijk zijn gekapt; het kan ook om bomen op particulier terrein gaan.</p>
@@ -333,6 +339,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
           <p>Voor 2025 heeft de gemeente geen afzonderlijk totaal van alle geplante bomen gepubliceerd. Daarom gebruiken we voor de balken de gegevens uit het gemeentelijke bomenregister.</p>
           <p className="text-slate-500">Bronnen: jaarlijkse bomenbalans gemeente Rotterdam (Stadsbeheer) — <a href="https://rotterdamraad.bestuurlijkeinformatie.nl/Document/View/81a7e53e-072d-461e-98c0-c6dae0140864" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">bomenbalans 2024 (brief 30-04-2025)</a> en <a href="https://gemeenteraad.rotterdam.nl/Reports/Document/17e428db-4cd6-46ea-9483-0896c06fd18c?documentId=072599dd-7a96-4a85-999e-82ce017eb94a" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">bomenbalans 2025 (wethoudersbrief Lansink-Bastemeijer)</a> — en verleende kapvergunningen, gepubliceerd in de officiële gemeentebladpublicaties van gemeente Rotterdam.</p>
         </div>
+            )}
+          </div>
         </CardContent>
       </Card>
 
