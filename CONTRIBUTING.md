@@ -60,6 +60,8 @@ The full annotated tree, layer rules and reusability conventions are in
 
 ## 3. Git workflow
 
+> **Datumregel — "Laatst bijgewerkt":** bovenaan het dashboard staat de datum uit `LAATST_BIJGEWERKT` in `app/src/data/config.json`. Zet deze in **elke PR die het dashboard wijzigt** (content, data, UI, tooltips, kaarten) op de datum van de wijziging, bijv. `"31 december 2026"`. Zo ziet de bezoeker altijd wanneer het dashboard voor het laatst is aangepast.
+
 ### Branches — when and how
 
 - **Always create a branch** for anything beyond a one-line typo fix in docs. `main`
