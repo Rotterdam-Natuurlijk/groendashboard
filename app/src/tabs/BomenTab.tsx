@@ -200,7 +200,6 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{(BOMEN_TOTAAL_INCL_BOS / INWONERS).toFixed(2).replace(".", ",")}</div>
             <div className="mt-0.5 text-xs font-medium text-slate-500">bomen per Rotterdammer</div>
-            <div className="text-xs text-slate-500">({(NHV_NULPUNT.stand / INWONERS).toFixed(2).replace(".", ",")} in beheer van de gemeente)</div>
           </div>
         </ClickTooltip>
       </div>
