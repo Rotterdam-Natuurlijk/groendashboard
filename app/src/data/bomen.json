@@ -44,12 +44,12 @@
  "BOMEN_KAP_2025": 2959,
  "BOMEN_TOTAAL_INCL_BOS": 683700,
  "INWONERS": 672565,
- "KROON_OPP_M2": 29533306,
- "KROON_OPP_HA": 2953,
- "GEMEENTE_OPP_M2": 294298579,
- "KROON_PCT_GEMEENTE": "10,0",
+ "KROON_OPP_M2": 31013306,
+ "KROON_OPP_HA": 3101,
+ "GEMEENTE_OPP_M2": 308298579,
+ "KROON_PCT_GEMEENTE": "10,1",
  "KROON_BRON": "https://www.klimaateffectatlas.nl/nl/boomkroonbedekking",
- "KROON_M2_PER_INWONER": "43,9",
+ "KROON_M2_PER_INWONER": "46,1",
  "KROON_PER_TYPE": [
   {
    "label": "Openbaar gebied (parken, plantsoenen, straatbomen)",
@@ -142,6 +142,11 @@
    "wijk": "Haven- en bedrijventerreinen",
    "pct": 2,
    "ha": 310
+  },
+  {
+   "wijk": "Hoek van Holland",
+   "pct": 10.6,
+   "ha": 148
   }
  ],
  "WIJK_INFO": {
@@ -232,6 +237,12 @@
    "pct": 2,
    "ha": 310,
    "opp": "153,3 km2"
+  },
+  "18": {
+   "naam": "Hoek van Holland",
+   "pct": 10.6,
+   "ha": 148,
+   "opp": "14,0 km2"
   }
  },
  "WIJK_INWONERS": {
@@ -248,7 +259,8 @@
   "05": 52306,
   "06": 44887,
   "08": 55885,
-  "HAV": 0
+  "HAV": 0,
+  "18": 10545
  },
  "GEM_KROON_PER_BOOM": 43,
  "BOMEN_REGISTER": {
@@ -270,7 +282,8 @@
   "15": 21847,
   "16": 13475,
   "17": 11797,
-  "HAV": 74
+  "HAV": 74,
+  "18": 4443
  },
  "LIVE_SNAPSHOT": {
   "bomen": 194000,
