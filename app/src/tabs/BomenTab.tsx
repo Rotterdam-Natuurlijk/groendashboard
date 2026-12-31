@@ -178,7 +178,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
           <div className="mt-0.5 text-xs font-medium text-slate-500">totale boomkroonoppervlakte</div>
         </div>
         </ClickTooltip>
-        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">18,0% in het hele stedelijk gebied</p><p className="text-xs text-slate-600">Het aandeel boomkroon binnen het stedelijk gebied van Rotterdam (circa 155 km²), exclusief haven- en bedrijfsterreinen.</p></div>}>
+        <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-bold text-slate-800">18,0% van het stedelijk gebied is bedekt met boomkronen.</p><p className="text-xs text-slate-600">Dit betekent dat bijna één op de vijf vierkante meter in het stedelijk gebied van Rotterdam onder de kruinen van bomen ligt (circa 155 km²). Haven- en bedrijfsterreinen zijn hierbij niet meegerekend.</p></div>}>
         <div className="rounded-xl border border-orange-300 bg-[#F36A20]/10 p-4">
           <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">in het hele stedelijk gebied</div>
