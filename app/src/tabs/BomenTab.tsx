@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { IconArrowTrendDown, IconArrowTrendUp, IconChart, IconCheck, IconClock, IconEye, IconGavel, IconLeaf, IconMapPin, IconXmark } from "@/lib/icons";
+import { IconArrowTrendDown, IconArrowTrendUp, IconChart, IconCheck, IconClock, IconEye, IconGavel, IconLeaf, IconMapPin, IconUsers2, IconXmark } from "@/lib/icons";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -152,7 +152,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
     <div className="space-y-5">
       {/* INTRO */}
       <div className="space-y-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-700">
-        <p className="text-base font-semibold text-slate-900">Hoe staat het met de bomen in Rotterdam?</p>
+        <p className="text-lg font-bold text-slate-900">Hoe groen is Rotterdam?</p>
+        <p className="text-sm text-slate-600">Ontdek de cijfers en zie wat groen voor onze stad betekent.</p>
         <p>Bomen zorgen voor schaduw, verkoeling en een gezonde, leefbare stad. Maar hoeveel bomen heeft Rotterdam eigenlijk? En hoe staat het met de bomen in jouw wijk?</p>
         <p>Ontdek het met de Bomenmonitor. Bekijk ook de <button type="button" onClick={onOpenNHV} className="font-medium text-emerald-700 underline hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">NHV-monitor</button> voor meer achtergrond en de <a href={import.meta.env.BASE_URL + "kap-calculator.html"} className="font-medium text-emerald-700 underline hover:text-emerald-800">Kap-calculator →</a> om zelf de gevolgen van geplande bomenkap in jouw wijk te berekenen.</p>
       </div>
@@ -166,7 +167,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
         <CardContent>
       <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Bomenteller</p><p className="text-xs text-slate-600">Hoeveel bomen heeft Rotterdam er netto bij gekregen sinds 18 augustus 2024?</p><p className="text-xs text-slate-600">De teller laat zien hoeveel bomen de gemeente beheert en hoeveel er sinds die datum zijn bijgekomen, na aftrek van de verdwenen bomen.</p><p className="text-xs text-slate-600">De cijfers zijn gebaseerd op de jaarlijkse bomenbalansen van de gemeente Rotterdam.</p><p className="mt-2 text-xs text-slate-500">Bronnen: <a href="https://rotterdamraad.bestuurlijkeinformatie.nl/Document/View/81a7e53e-072d-461e-98c0-c6dae0140864" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">bomenbalans 2024 (brief 30-04-2025)</a> · <a href="https://gemeenteraad.rotterdam.nl/Reports/Document/17e428db-4cd6-46ea-9483-0896c06fd18c?documentId=072599dd-7a96-4a85-999e-82ce017eb94a" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline">bomenbalans 2025 (wethoudersbrief Lansink-Bastemeijer)</a></p></div>}>
         <div className="mb-4 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 p-4 text-center text-white">
-          <div className="text-xl font-bold uppercase tracking-wide text-emerald-100">Bomenteller</div>
+          <div className="flex items-center justify-center gap-2 text-xl font-bold uppercase tracking-wide text-emerald-100"><IconLeaf className="h-6 w-6" />Bomenteller</div>
           <div className="mt-1 text-5xl font-extrabold tabular-nums">+{nf.format(bomenteller)} <span className="text-xl font-semibold text-emerald-100">bomen</span></div>
           <div className="mt-1 text-xs text-emerald-100">netto bomen sinds NHV ({NHV_NULPUNT.datum})</div>
         </div>
@@ -174,31 +175,36 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Totale boomkroonoppervlakte</p><p className="text-xs text-slate-600">Het totaal van alle boomkronen in Rotterdam (straatbomen, park- en bosbomen), gemeten met remote sensing via de <a href={KROON_BRON} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline hover:text-emerald-800">Klimaateffectatlas</a> — Bomen per buurt (meting april 2025).</p></div>}>
         <div className="rounded-xl border border-orange-300 bg-[#F36A20]/10 p-4">
-          <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{nf.format(KROON_OPP_HA)} <span className="text-lg font-semibold text-slate-400">ha</span></div>
+          <div className="mb-1 flex items-center gap-1.5 text-emerald-700"><IconLeaf className="h-5 w-5" /></div>
+        <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{nf.format(KROON_OPP_HA)} <span className="text-lg font-semibold text-slate-400">ha</span></div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">totale boomkroonoppervlakte</div>
         </div>
         </ClickTooltip>
         <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-bold text-slate-800">18,0% van het stedelijk gebied is bedekt met boomkronen.</p><p className="text-xs text-slate-600">Dit betekent dat bijna één op de vijf vierkante meter in het stedelijk gebied van Rotterdam onder de kruinen van bomen ligt (circa 155 km²). Haven- en bedrijfsterreinen zijn hierbij niet meegerekend.</p></div>}>
         <div className="rounded-xl border border-orange-300 bg-[#F36A20]/10 p-4">
-          <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</div>
+          <div className="mb-1 flex items-center gap-1.5 text-emerald-700"><IconMapPin className="h-5 w-5" /></div>
+        <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{KROON_PCT_STED}%</div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">in het hele stedelijk gebied</div>
         </div>
         </ClickTooltip>
         <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-bold text-slate-800">10,1% van het totale gemeentegebied is bedekt met boomkronen.</p><p className="text-xs text-slate-600">Dit betekent dat ongeveer één op de tien vierkante meter van Rotterdam onder de kruinen van bomen ligt. Het gaat om het hele gemeentegebied (circa 308 km²), inclusief haven- en bedrijfsterreinen.</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_PCT_GEMEENTE).replace(".", ",")}%</div>
+          <div className="mb-1 flex items-center gap-1.5 text-emerald-700"><IconMapPin className="h-5 w-5" /></div>
+        <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_PCT_GEMEENTE).replace(".", ",")}%</div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">van het gemeentegebied</div>
         </div>
         </ClickTooltip>
         <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-bold text-slate-800">46,1 m² boomkroon per Rotterdammer.</p><p className="text-xs text-slate-600">Gemiddeld is er voor iedere inwoner van Rotterdam 46,1 vierkante meter aan boomkronen. Dit is berekend door de totale oppervlakte van alle boomkronen te delen door het aantal inwoners (672.565 op 1 januari 2025).</p><p className="text-xs text-slate-600">Ter vergelijking: de NHV streeft naar minimaal 30% boomkroonbedekking in woonbuurten.</p><p className="text-xs text-slate-600"><strong>Let op:</strong> dit is een gemiddelde voor heel Rotterdam. De hoeveelheid bomen verschilt sterk per wijk. Niet iedere Rotterdammer heeft dus evenveel bomen in de buurt.</p></div>}>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_M2_PER_INWONER).replace(".", ",")} <span className="text-lg font-semibold text-slate-400">m²</span></div>
+          <div className="mb-1 flex items-center gap-1.5 text-emerald-700"><IconUsers2 className="h-5 w-5" /></div>
+        <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{String(KROON_M2_PER_INWONER).replace(".", ",")} <span className="text-lg font-semibold text-slate-400">m²</span></div>
           <div className="mt-0.5 text-xs font-medium text-slate-500">boomkroon per Rotterdammer</div>
         </div>
         </ClickTooltip>
         <ClickTooltip inhoud={<div className="max-w-xs space-y-1"><p className="text-sm font-semibold text-slate-800">Bomen per Rotterdammer</p><p className="text-xs text-slate-600">In Rotterdam staan naar schatting 683.700 bomen. Dat zijn gemiddeld ongeveer 1 boom per inwoner. Hierbij zijn ook bomen op particulier terrein en in bosplantsoen meegeteld.</p><p className="text-xs text-slate-600">Van deze bomen beheert de gemeente er {nf.format(NHV_NULPUNT.stand)}. Dat zijn gemiddeld <strong className="font-semibold text-slate-800">{(NHV_NULPUNT.stand / INWONERS).toFixed(2).replace(".", ",")} gemeentelijke boom per inwoner</strong>: ongeveer 1 gemeentelijke boom op elke 4 inwoners.</p><p className="text-xs text-slate-600">De berekening is gebaseerd op {nf.format(INWONERS)} inwoners op 1 januari 2025.</p><p className="text-xs text-slate-500">Bronnen: bomenbalans 2025 incl. bosplantsoen (totaal 683.700) · <a href="https://wijkprofiel.rotterdam.nl/" target="_blank" rel="noreferrer" className="font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">OIS/wijkprofiel Rotterdam (1 januari 2025)</a>.</p></div>}>
           <div className="col-span-2 rounded-xl border border-slate-200 bg-white p-4 lg:col-span-1">
-            <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{(BOMEN_TOTAAL_INCL_BOS / INWONERS).toFixed(2).replace(".", ",")}</div>
+            <div className="mb-1 flex items-center gap-1.5 text-emerald-700"><IconLeaf className="h-5 w-5" /></div>
+        <div className="text-2xl font-extrabold tabular-nums text-emerald-700">{(BOMEN_TOTAAL_INCL_BOS / INWONERS).toFixed(2).replace(".", ",")}</div>
             <div className="mt-0.5 text-xs font-medium text-slate-500">bomen per Rotterdammer</div>
           </div>
         </ClickTooltip>
