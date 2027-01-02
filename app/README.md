@@ -48,8 +48,9 @@ De app leest uitsluitend de JSON-bestanden in `src/data/`. Er zit geen data in d
 
 ## Tabbladen
 
-- **Bomen & Groen** (standaard): wijkkaart boomkroon, trendgrafiek, live kaarten. Klik op een wijk → de wijk-KPI's (WijkTab) klappen open direct onder de wijkkaart.
-- **Parkhaven**, **Compensatie** en **NHV** (NHV-doelstellingen, stand t.o.v. nulpunt, boomkroontrend, kaarten en overzicht per wijk/stadsdeel).
+- **Bomenmonitor** (standaard): wijkkaart boomkroon, trendgrafiek, live kaarten. Klik op een wijk → de wijk-KPI's (WijkTab) klappen open direct onder de wijkkaart.
+- **NHV Monitor**: NHV-doelstellingen, stand t.o.v. nulpunt, boomkroontrend, kaarten en overzicht per wijk/stadsdeel.
+- **Parkhaven** en **Compensatie** zijn verborgen in de tabbalk (code blijft paraat in `src/tabs/`).
 
 ## Deployen
 
