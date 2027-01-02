@@ -279,10 +279,10 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
             )}
           </div>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-600">
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#15803d" }} /> ≥ 30% — veel groen (voldoet aan de 30%-norm)</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#D7DE00" }} /> 20–30% — redelijk groen</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#F36A20" }} /> 10–20% — weinig groen</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#dc2626" }} /> &lt; 10% — grote vergroeingsopgave</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#15803d" }} /> ≥ 30% — voldoet aan 30%-norm</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#D7DE00" }} /> 20–30%</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#F36A20" }} /> 10–20%</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#dc2626" }} /> &lt; 10% — vergroeingsopgave</span>
           </div>
           <p className="mt-3 text-xs text-slate-500">
             Klik op een wijk om te zien hoeveel bomen er netto bijkomen of verdwijnen. Volgens de Europese Natuurherstelverordening (EU 2024/1991), artikel 8, mag er tot 2030 geen nettoverlies van stedelijk groen zijn. Vanaf 2031 moet elke zes jaar aantoonbaar sprake zijn van een stijgende trend in stedelijk groen.
