@@ -23,7 +23,7 @@ import {
 } from "@/model/stedelijk";
 import { LIVE_KAP_KAART, LIVE_KAP_MINI } from "@/model/live";
 import { MELDING_KLEUR, MELDING_VORM, MELDINGEN, MELDING_LABEL } from "@/model/meldingen";
-import { Bar, CartesianGrid, ComposedChart, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import WijkTab from "@/tabs/WijkTab";
 
 /* Kleur van een wijk op de kroonkaart naar aanleiding van het percentage */
@@ -302,22 +302,37 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
           </span>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={BOMEN_TREND}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="jaar" />
-              <YAxis yAxisId="links" tickFormatter={(v: number) => `${v / 1000}k`} />
-              <YAxis yAxisId="rechts" orientation="right" domain={[160000, 172000]} tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} />
-              <Tooltip
-                formatter={(value: number, name: string) => [nf.format(value), name === "stand" ? "Bomen in beheer" : name === "geplant" ? "Geplant" : "Kapvergunningen (verleend)"]}
-              />
-              <Legend formatter={(v: string) => (v === "stand" ? "Bomen in beheer (rechts)" : v === "geplant" ? "Geplant" : "Kapvergunningen (verleend)")} />
-              <Bar yAxisId="links" dataKey="geplant" fill={THEME.voor} radius={[4, 4, 0, 0]} />
-              <Bar yAxisId="links" dataKey="gekapt" fill={THEME.tegen} radius={[4, 4, 0, 0]} />
-              <Line yAxisId="rechts" type="monotone" dataKey="stand" stroke={THEME.primair} strokeWidth={3} dot={{ r: 4 }} />
-            </ComposedChart>
-            </ResponsiveContainer>
+                    <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <p className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-500">Geplant vs gekapt per jaar</p>
+              <div className="h-56">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={BOMEN_TREND}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                    <XAxis dataKey="jaar" />
+                    <YAxis tickFormatter={(v: number) => `${v / 1000}k`} />
+                    <Tooltip formatter={(value: number, name: string) => [nf.format(value), name === "geplant" ? "Geplant" : "Kapvergunningen (verleend)"]} />
+                    <Legend formatter={(v: string) => (v === "geplant" ? "Geplant" : "Kapvergunningen (verleend)")} />
+                    <Bar dataKey="geplant" fill={THEME.voor} radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="gekapt" fill={THEME.tegen} radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+            <div>
+              <p className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-500">Totaal in beheer</p>
+              <div className="h-56">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={BOMEN_TREND}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                    <XAxis dataKey="jaar" />
+                    <YAxis domain={[160000, 172000]} tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} />
+                    <Tooltip formatter={(value: number) => [nf.format(value), "Bomen in beheer"]} />
+                    <Line type="monotone" dataKey="stand" stroke={THEME.primair} strokeWidth={3} dot={{ r: 4 }} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
           </div>
           <div className="mt-2">
             <button type="button" onClick={() => setBomenbestandUitlegOpen((v) => !v)} aria-expanded={bomenbestandUitlegOpen} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">
