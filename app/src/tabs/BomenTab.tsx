@@ -23,7 +23,7 @@ import {
 } from "@/model/stedelijk";
 import { LIVE_KAP_KAART, LIVE_KAP_MINI } from "@/model/live";
 import { MELDING_KLEUR, MELDING_VORM, MELDINGEN, MELDING_LABEL } from "@/model/meldingen";
-import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import WijkTab from "@/tabs/WijkTab";
 
 /* Kleur van een wijk op de kroonkaart naar aanleiding van het percentage */
@@ -326,6 +326,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
                   <LineChart data={BOMEN_TREND}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
                     <XAxis dataKey="jaar" />
+                    {BOMEN_TREND.map((d) => <ReferenceLine key={d.jaar} x={d.jaar} stroke="#cbd5e1" strokeWidth={1} strokeDasharray="3 3" />)}
                     <YAxis domain={[160000, 172000]} tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} />
                     <Tooltip formatter={(value: number) => [nf.format(value), "Bomen in beheer"]} />
                     <Line type="monotone" dataKey="stand" stroke={THEME.primair} strokeWidth={3} dot={{ r: 4 }} />
