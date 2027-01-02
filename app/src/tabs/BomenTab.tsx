@@ -218,14 +218,14 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
             <IconMapPin className="h-5 w-5 text-emerald-700" /> Hoe groot is de vergroeningsopgave in jouw wijk?
             <span className="block w-full text-xs font-medium text-slate-600">Bekijk hoeveel ruimte boomkronen innemen in jouw wijk en ontdek waar Rotterdam nog kan vergroenen</span>
             <span className="ml-auto block w-full sm:w-64">
-              <label htmlFor="wijk-kaart-select" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Kies je wijk</label>
+              <label htmlFor="wijk-kaart-select" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Zoek je wijk</label>
               <select
                 id="wijk-kaart-select"
                 value={selWijk ?? ""}
                 onChange={(e) => setSelWijk(e.target.value === "" ? null : e.target.value)}
                 className="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
-                <option value="">Kies een wijk…</option>
+                <option value="">Zoek een wijk…</option>
                 {Object.keys(WIJK_INFO).sort((a, b) => WIJK_INFO[a].naam.localeCompare(WIJK_INFO[b].naam, "nl")).map((key) => (
                   <option key={key} value={key}>{WIJK_INFO[key].naam}</option>
                 ))}
@@ -279,10 +279,10 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
             )}
           </div>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-600">
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#15803d" }} /> ≥ 30% — voldoet aan 30%-norm</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#D7DE00" }} /> 20–30%</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#F36A20" }} /> 10–20%</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#dc2626" }} /> &lt; 10% — vergroeningsopgave</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#15803d" }} /> ≥ 30% — veel groen (voldoet aan de 30%-norm)</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#D7DE00" }} /> 20–30% — redelijk groen</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#F36A20" }} /> 10–20% — weinig groen</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ background: "#dc2626" }} /> &lt; 10% — grote vergroeingsopgave</span>
           </div>
           <p className="mt-3 text-xs text-slate-500">
             Klik op een wijk om te zien hoeveel bomen er netto bijkomen of verdwijnen. Volgens de Europese Natuurherstelverordening (EU 2024/1991), artikel 8, mag er tot 2030 geen nettoverlies van stedelijk groen zijn. Vanaf 2031 moet elke zes jaar aantoonbaar sprake zijn van een stijgende trend in stedelijk groen.
