@@ -40,7 +40,7 @@ Open `dashboard.html` in een browser (dubbelklikken is voldoende). Vanuit GitHub
 
 ### Tabbladen in de React-app
 
-De app op GitHub Pages heeft vier tabbladen: **Bomenmonitor** (standaard; klik op een wijk in de kaart "Netto boomkroonoppervlakte per wijk" voor de wijk-KPI's direct onder de kaart), **Parkhaven**, **Compensatie** en **NHV Monitor**. De tabbladen Overzicht, Stemgedrag, Juridische uitspraken en Over het dashboard zijn uit de app verwijderd; die content staat nog in de legacy bestanden `dashboard.html` / `RotterdamGroenDashboard.tsx`.
+De app op GitHub Pages heeft twee zichtbare tabbladen: **Bomenmonitor** (standaard; klik op een wijk in de kaart "Hoe groot is deInternal groeningsopgave in jouw wijk?" voor de wijk-KPI's direct onder de kaart) en **NHV Monitor**. De tabbladen Parkhaven en Compensatie zijn verborgen in de tabbalk (de code blijft paraat in `app/src/tabs/`); Overzicht, Stemgedrag, Juridische uitspraken en Over het dashboard zijn uit de app verwijderd — die content staat nog in de legacy bestanden `dashboard.html` / `RotterdamGroenDashboard.tsx`.
 
 ### Op een website integreren (iframe)
 
@@ -71,7 +71,7 @@ Kopieer `RotterdamGroenDashboard.tsx` naar je React-project (TypeScript, React 1
 - Bomenregister gemeente Rotterdam (ArcGIS, circa 194.000 geregistreerde bomen).
 - Kapvergunningen voor openbare bomen (ArcGIS FeatureServer, incl. locaties).
 
-**Vernieuwd bij elke update:** de raadsdata wordt handmatig ververst met `laad-raadsdata.py`. Het dashboard toont alleen de datum van de laatste actualatie (zie "Laatst bijgewerkt" bovenaan).
+**Vernieuwd bij elke update:** de raadsdata wordt handmatig ververst met `laad-raadsdata.py`. Het dashboard toont alleen de datum van de laatste actualatie (zie "Laatst bijgewerkt" in de footer).
 
 **Vaste bronnen met datum van meting:**
 
