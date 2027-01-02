@@ -304,7 +304,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
         <CardContent className="space-y-3">
                     <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <p className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-500">Geplant vs kapvergunningen per jaar</p>
+              <p className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-500">Geplant vs kapvergunningen</p>
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={BOMEN_TREND}>
