@@ -309,8 +309,8 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={BOMEN_TREND}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="jaar" />
-                    <YAxis tickFormatter={(v: number) => `${v / 1000}k`} />
+                    <XAxis dataKey="jaar" height={48} label={{ value: "Jaar", position: "insideBottom", offset: 0, fontSize: 11, fill: "#64748b" }} />
+                    <YAxis tickFormatter={(v: number) => `${v / 1000}k`} label={{ value: "Aantal bomen", angle: -90, position: "insideLeft", fontSize: 11, fill: "#64748b" }} />
                     <Tooltip formatter={(value: number, name: string) => [nf.format(value), name === "geplant" ? "Geplant" : "Kapvergunningen (verleend)"]} />
                     <Legend formatter={(v: string) => (v === "geplant" ? "Geplant" : "Kapvergunningen (verleend)")} />
                     <Bar dataKey="geplant" fill={THEME.voor} radius={[4, 4, 0, 0]} />
@@ -325,9 +325,9 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={BOMEN_TREND}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="jaar" />
+                    <XAxis dataKey="jaar" height={48} label={{ value: "Jaar", position: "insideBottom", offset: 0, fontSize: 11, fill: "#64748b" }} />
                     {BOMEN_TREND.map((d) => <ReferenceLine key={d.jaar} x={d.jaar} stroke="#cbd5e1" strokeWidth={1} strokeDasharray="3 3" />)}
-                    <YAxis domain={[160000, 172000]} tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} />
+                    <YAxis domain={[160000, 172000]} tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} label={{ value: "Aantal bomen in beheer", angle: -90, position: "insideLeft", fontSize: 11, fill: "#64748b" }} />
                     <Tooltip formatter={(value: number) => [nf.format(value), "Bomen in beheer"]} />
                     <Line type="monotone" dataKey="stand" stroke={THEME.primair} strokeWidth={3} dot={{ r: 4 }} />
                   </LineChart>
