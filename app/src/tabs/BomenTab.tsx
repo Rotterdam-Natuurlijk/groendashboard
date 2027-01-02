@@ -309,7 +309,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={BOMEN_TREND}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="jaar" height={48} label={{ value: "Jaar", position: "insideBottom", offset: -6, fontSize: 11, fill: "#64748b", textAnchor: "middle" }} />
+                    <XAxis dataKey="jaar" height={30} label={{ value: "Jaar", position: "insideBottom", offset: -6, fontSize: 11, fill: "#64748b", textAnchor: "middle" }} />
                     <YAxis tickFormatter={(v: number) => `${v / 1000}k`} label={{ value: "Aantal bomen", angle: -90, position: "insideLeft", fontSize: 11, fill: "#64748b", verticalAnchor: "middle" }} />
                     <Tooltip formatter={(value: number, name: string) => [nf.format(value), name === "geplant" ? "Geplant" : "Kapvergunningen (verleend)"]} />
                     <Legend formatter={(v: string) => (v === "geplant" ? "Geplant" : "Kapvergunningen (verleend)")} />
@@ -325,7 +325,7 @@ export default function BomenTab({ focus, onFocusHandled, onOpenParkhaven, onOpe
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={BOMEN_TREND}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="jaar" height={48} label={{ value: "Jaar", position: "insideBottom", offset: -6, fontSize: 11, fill: "#64748b", textAnchor: "middle" }} />
+                    <XAxis dataKey="jaar" height={30} label={{ value: "Jaar", position: "insideBottom", offset: -6, fontSize: 11, fill: "#64748b", textAnchor: "middle" }} />
                     {BOMEN_TREND.map((d) => <ReferenceLine key={d.jaar} x={d.jaar} stroke="#cbd5e1" strokeWidth={1} strokeDasharray="3 3" />)}
                     <YAxis domain={[160000, 172000]} tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`} label={{ value: "Aantal bomen in beheer", angle: -90, position: "insideLeft", fontSize: 11, fill: "#64748b", verticalAnchor: "middle" }} />
                     <Tooltip formatter={(value: number) => [nf.format(value), "Bomen in beheer"]} />
