@@ -1,0 +1,41 @@
+name: Single-file HTML download
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - ".github/workflows/singlefile.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  singlefile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        working-directory: app
+        run: npm install
+
+      - name: Build single-file HTML
+        working-directory: app
+        run: npm run build:single
+
+      - name: Publish to download branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan download
+          git rm -rf .
+          cp app/dist-single/index.html groendashboard.html
+          git add groendashboard.html
+          git commit -m "single-file build van het dashboard"
+          git push --force origin download
